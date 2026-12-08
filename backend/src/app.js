@@ -27,30 +27,45 @@ app.set('trust proxy', 1);
 // Security and utility middleware
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
-// CORS configuration for existing frontend
-const allowedOrigins = [
-  ENV.CORS_ORIGIN,
-  ENV.CLIENT_URL,
-  'http://localhost:5173',
-  'http://localhost:3000',
-  'http://127.0.0.1:5173',
-].filter(Boolean);
+// CORS configuration for frontend (Vercel production + local development)
+const parseOrigins = (val) =>
+  (val || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps, curl, server-to-server)
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(null, true); // Permissive in dev to avoid blocking frontend
-      }
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
-  })
+const allowedOrigins = Array.from(
+  new Set([
+    ...parseOrigins(ENV.CORS_ORIGIN),
+    ...parseOrigins(ENV.CLIENT_URL),
+    'https://conferencefrontend.vercel.app',
+    'http://localhost:5173',
+    'http://localhost:3000',
+    'http://localhost:3001',
+    'http://127.0.0.1:5173',
+  ])
 );
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    const cleanOrigin = origin ? origin.replace(/\/+$/, '') : '';
+    // Allow requests with no Origin header (curl, server-to-server, mobile apps)
+    if (!cleanOrigin || allowedOrigins.includes(cleanOrigin)) {
+      return callback(null, true);
+    }
+    if (ENV.NODE_ENV !== 'production') {
+      return callback(null, true);
+    }
+    return callback(new Error(`Origin ${cleanOrigin} is not allowed by CORS`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(morgan(ENV.NODE_ENV === 'development' ? 'dev' : 'combined'));
 

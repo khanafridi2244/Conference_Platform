@@ -5,10 +5,11 @@ import { prisma } from '../config/prisma.js';
 import { replaceInCloudinary, uploadToCloudinary, deleteFromCloudinary } from '../config/cloudinary.js';
 
 // Secure cookie configuration for refresh tokens
+const isProduction = process.env.NODE_ENV === 'production';
 const REFRESH_COOKIE_OPTIONS = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
+  secure: isProduction,
+  sameSite: isProduction ? 'none' : 'lax',
   maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   path: '/',
 };
@@ -43,8 +44,16 @@ export const login = async (req, res, next) => {
 };
 
 export const logout = async (req, res) => {
-  res.clearCookie('token', { path: '/' });
-  res.clearCookie('refreshToken', { path: '/' });
+  res.clearCookie('token', {
+    path: '/',
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax',
+  });
+  res.clearCookie('refreshToken', {
+    path: '/',
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax',
+  });
   return ApiResponse.success(res, 'Logged out successfully');
 };
 

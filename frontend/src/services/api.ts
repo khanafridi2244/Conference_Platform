@@ -1,7 +1,20 @@
 import axios from 'axios';
 
+const resolveApiBaseUrl = (): string => {
+  const configured = import.meta.env.VITE_API_URL?.trim();
+  if (configured) {
+    const clean = configured.replace(/\/+$/, '');
+    return clean.endsWith('/api') ? clean : `${clean}/api`;
+  }
+  return import.meta.env.DEV
+    ? '/api'
+    : 'https://conference-backend-olive.vercel.app/api';
+};
+
+export const API_BASE_URL = resolveApiBaseUrl();
+
 export const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -70,7 +83,11 @@ api.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const res = await axios.post('/api/auth/refresh-token', { refreshToken });
+        const res = await axios.post(
+          `${API_BASE_URL}/auth/refresh-token`,
+          { refreshToken },
+          { withCredentials: true }
+        );
         const newToken = res.data?.data?.token;
 
         if (newToken) {

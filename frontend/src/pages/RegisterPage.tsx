@@ -79,7 +79,7 @@ export const RegisterPage: React.FC = () => {
     } catch (err: any) {
       setError(
         !err.response
-          ? 'Cannot reach backend server. Please verify the backend is running on http://localhost:5000'
+          ? 'Cannot reach backend server. Please verify the backend service is running and reachable.'
           : err.response?.data?.message ||
           (authMode === 'register'
             ? 'Registration failed. Please check inputs.'

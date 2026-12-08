@@ -1,4 +1,7 @@
 import { sendEmail } from '../config/email.js';
+import { ENV } from '../config/env.js';
+
+const getClientBaseUrl = () => (ENV.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, '');
 
 export class EmailService {
   static async sendWelcomeEmail(user) {
@@ -9,7 +12,7 @@ export class EmailService {
         <p>Hi <strong>${user.name}</strong>,</p>
         <p>Thank you for joining the Confera Conference Platform. Your organizer account is now active and ready to use.</p>
         <div style="margin: 24px 0;">
-          <a href="http://localhost:5173/dashboard" style="background-color: #f97316; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
+          <a href="${getClientBaseUrl()}/dashboard" style="background-color: #f97316; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
             Go to Organizer Workspace
           </a>
         </div>
@@ -21,12 +24,12 @@ export class EmailService {
       to: user.email,
       subject,
       html,
-      text: `Hi ${user.name}, welcome to Confera Platform! Access your workspace at http://localhost:5173/dashboard`,
+      text: `Hi ${user.name}, welcome to Confera Platform! Access your workspace at ${getClientBaseUrl()}/dashboard`,
     });
   }
 
   static async sendVerificationEmail({ user, token, verificationUrl }) {
-    const url = verificationUrl || `http://localhost:5173/verify-email?token=${token}`;
+    const url = verificationUrl || `${getClientBaseUrl()}/verify-email?token=${token}`;
     const subject = `Verify Your Email Address - Confera Platform`;
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff; color: #1e293b;">
@@ -53,7 +56,7 @@ export class EmailService {
   }
 
   static async sendPasswordResetEmail({ user, token, resetUrl }) {
-    const url = resetUrl || `http://localhost:5173/reset-password?token=${token}`;
+    const url = resetUrl || `${getClientBaseUrl()}/reset-password?token=${token}`;
     const subject = `Password Reset Request - Confera Platform`;
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff; color: #1e293b;">
