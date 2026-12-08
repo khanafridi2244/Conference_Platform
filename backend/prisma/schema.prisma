@@ -1,0 +1,900 @@
+// =============================================================================
+// Prisma Schema - Multi-Tenant Conference, Event & Webinar Platform
+// PostgreSQL | Prisma ORM
+//
+// Architecture:
+//   - Every Tenant (website) is fully isolated by tenantId on every child table
+//   - Cross-tenant access is blocked at middleware AND at FK constraint level
+//   - Super Admin bypasses tenant ownership checks (see tenant.middleware.js)
+//   - Organizer owns Tenants; members (ADMIN/STAFF/REVIEWER) are granted per-tenant
+//   - Attendee registers publicly; optionally linked to a User account
+//
+// Model Map:
+//   User → Tenant (1:N via TenantOwner)
+//   Tenant → TenantMembership (1:N)
+//   Tenant → Event (1:1)
+//   Tenant → ThemeConfig (1:1)
+//   Tenant → Page (1:N) → Section (1:N)
+//   Tenant → Speaker (1:N)
+//   Tenant → Sponsor (1:N)
+//   Tenant → Session (1:N) ← SessionSpeaker → Speaker (M:N)
+//   Tenant → Registration (1:N)
+//   Tenant → RegistrationForm (1:1) → RegistrationFormField (1:N)
+//   Tenant → Announcement (1:N)
+//   Tenant → Media (1:N)
+//   Tenant → Notification (1:N)
+//   Tenant → AuditLog (1:N)
+//   Tenant → TicketTier (1:N)
+//   Tenant → Payment (1:N)
+//   Tenant → PaymentTransaction (1:N via Payment)
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================================================
+// USERS & AUTHENTICATION
+// Roles: SUPER_ADMIN | ORGANIZER | ATTENDEE
+// Status: ACTIVE | SUSPENDED | PENDING
+// =============================================================================
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  // Platform-level role.
+  // SUPER_ADMIN: can manage all tenants on the platform.
+  // ORGANIZER:   creates and manages their own tenant websites.
+  // ATTENDEE:    registers for events (may or may not hold a User account).
+  role         String    @default("ORGANIZER") // SUPER_ADMIN | ORGANIZER | ATTENDEE
+  status       String    @default("ACTIVE")    // ACTIVE | SUSPENDED | PENDING
+  avatarUrl    String?
+  avatarPublicId String?
+  phone        String?
+  bio          String?
+  timezone     String?   @default("UTC")
+  lastLoginAt  DateTime?
+  // Email verification & Password reset
+  isEmailVerified          Boolean   @default(false)
+  emailVerifiedAt          DateTime?
+  emailVerificationToken   String?
+  emailVerificationExpires DateTime?
+  passwordResetToken       String?
+  passwordResetExpires     DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  // Relations
+  tenantsOwned  Tenant[]           @relation("TenantOwner")
+  memberships   TenantMembership[]
+  registrations Registration[]
+  auditLogs     AuditLog[]
+  notifications Notification[]
+
+  @@index([email])
+  @@index([role])
+  @@index([status])
+  @@map("users")
+}
+
+// =============================================================================
+// TENANTS — Each Tenant = one independently managed Event Website
+// Status: DRAFT | PUBLISHED | ARCHIVED | SUSPENDED
+// =============================================================================
+model Tenant {
+  id          String    @id @default(uuid())
+  ownerUserId String
+  name        String
+  slug        String    @unique  // URL path: /sites/:slug
+  domain      String?   @unique  // Custom domain: conf.example.com
+  eventType   String    @default("CONFERENCE") // CONFERENCE | WEBINAR | EXPO | MEETUP | SYMPOSIUM | FESTIVAL | WORKSHOP
+  status      String    @default("DRAFT")      // DRAFT | PUBLISHED | ARCHIVED | SUSPENDED
+  isPublished Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  owner            User               @relation("TenantOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  members          TenantMembership[]
+  event            Event?
+  themeConfig      ThemeConfig?
+  pages            Page[]
+  speakers         Speaker[]
+  sponsors         Sponsor[]
+  sessions         Session[]
+  registrations    Registration[]
+  registrationForm RegistrationForm?
+  announcements    Announcement[]
+  media            Media[]
+  notifications    Notification[]
+  auditLogs        AuditLog[]
+  contactMessages  ContactMessage[]
+  subscribers      NewsletterSubscriber[]
+  exhibitors       Exhibitor[]
+  ticketTiers      TicketTier[]
+  payments         Payment[]
+
+  @@index([ownerUserId])
+  @@index([slug])
+  @@index([status])
+  @@index([isPublished])
+  @@map("tenants")
+}
+
+// =============================================================================
+// TENANT MEMBERSHIP — Grants team-level access to a tenant website
+// Role: ADMIN | STAFF | REVIEWER
+//   ADMIN    → full edit, publish, delete access within the tenant
+//   STAFF    → edit content (speakers, sessions, announcements)
+//   REVIEWER → read-only preview access
+// =============================================================================
+model TenantMembership {
+  id          String    @id @default(uuid())
+  tenantId    String
+  userId      String
+  role        String    @default("STAFF") // ADMIN | STAFF | REVIEWER
+  invitedById String?   // User.id of who sent the invite
+  invitedAt   DateTime  @default(now())
+  acceptedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, userId])
+  @@index([tenantId])
+  @@index([userId])
+  @@map("tenant_memberships")
+}
+
+// =============================================================================
+// EVENT — 1-to-1 with Tenant (MVP: one event per website)
+// Status: UPCOMING | ONGOING | COMPLETED | CANCELLED
+// =============================================================================
+model Event {
+  id                   String    @id @default(uuid())
+  tenantId             String    @unique  // enforces 1-to-1 with Tenant
+  title                String
+  tagline              String?
+  description          String?
+  type                 String    @default("CONFERENCE") // mirrors Tenant.eventType
+  startAt              DateTime
+  endAt                DateTime
+  timezone             String    @default("UTC")
+  venueName            String?
+  venueAddress         String?
+  venueCity            String?
+  venueCountry         String?
+  venueMapUrl          String?
+  isOnline             Boolean   @default(false)
+  streamUrl            String?
+  capacity             Int       @default(500)
+  registrationDeadline DateTime?
+  coverImageUrl        String?
+  status               String    @default("UPCOMING") // UPCOMING | ONGOING | COMPLETED | CANCELLED
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  // Relations
+  tenant        Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  speakers      Speaker[]
+  sponsors      Sponsor[]
+  sessions      Session[]
+  registrations Registration[]
+  announcements Announcement[]
+  exhibitors    Exhibitor[]
+  ticketTiers   TicketTier[]
+  payments      Payment[]
+
+  @@index([tenantId])
+  @@index([status])
+  @@index([startAt])
+  @@map("events")
+}
+
+// =============================================================================
+// THEME CONFIG — Website Builder: visual & layout settings (1-to-1 with Tenant)
+// Stores all branding, colors, fonts, hero content, section visibility,
+// navigation, footer, SEO, and ticket tier definitions (via sectionsConfig JSON).
+// =============================================================================
+model ThemeConfig {
+  id               String   @id @default(uuid())
+  tenantId         String   @unique
+  templateKey      String   @default("tech-summit")
+  // Colors
+  primaryColor     String   @default("#3b82f6")
+  secondaryColor   String   @default("#1e293b")
+  accentColor      String   @default("#f59e0b")
+  backgroundColor  String   @default("#ffffff")
+  textColor        String   @default("#0f172a")
+  // Typography
+  fontHeading      String   @default("Inter")
+  fontBody         String   @default("Inter")
+  // Branding
+  logoUrl            String?
+  logoPublicId       String?
+  faviconUrl         String?
+  // Hero section content
+  heroTitle          String?
+  heroSubtitle       String?
+  heroCtaText        String?  @default("Register Now")
+  heroBannerUrl      String?
+  heroBannerPublicId String?
+  // Structured JSON configs
+  sectionsConfig   String?  // Array<{ id, name, enabled, order, ...custom }> — section visibility & sort
+  navigationConfig String?  // Array<{ label, href, isExternal }> — nav links
+  footerConfig     String?  // { links, copyright, socials } — footer
+  // Contact Section customization
+  contactHeading    String?
+  contactSubheading String?
+  contactLocation   String?
+  // SEO
+  seoTitle         String?
+  seoDescription   String?
+  seoKeywords      String?
+  ogImageUrl       String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("theme_configs")
+}
+
+// =============================================================================
+// PAGE — Custom content pages for each tenant website
+// e.g. About, Schedule, Venue, Speakers overview, Custom landing sections
+// =============================================================================
+model Page {
+  id          String    @id @default(uuid())
+  tenantId    String
+  title       String
+  slug        String    // unique within tenant, enforced by @@unique below
+  content     String?   // Rich text or JSON content block payload
+  metaTitle   String?
+  metaDesc    String?
+  order       Int       @default(0)
+  isPublished Boolean   @default(true)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  sections Section[]
+
+  @@unique([tenantId, slug])
+  @@index([tenantId])
+  @@index([isPublished])
+  @@map("pages")
+}
+
+// =============================================================================
+// SECTION — Reusable, orderable content blocks within a Page
+// Type: HERO | TEXT | IMAGE | CTA | SPEAKERS | AGENDA | SPONSORS | GALLERY | CUSTOM
+// Settings JSON holds component-specific layout/style overrides.
+// =============================================================================
+model Section {
+  id        String   @id @default(uuid())
+  tenantId  String   // denormalized for fast tenant-scoped queries + isolation
+  pageId    String
+  type      String   @default("TEXT") // HERO | TEXT | IMAGE | CTA | SPEAKERS | AGENDA | SPONSORS | GALLERY | CUSTOM
+  title     String?
+  content   String?  // JSON payload: component-specific fields
+  order     Int      @default(0)
+  isVisible Boolean  @default(true)
+  settings  String?  // JSON: layout, background, padding, alignment options
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([pageId])
+  @@index([order])
+  @@map("sections")
+}
+
+// =============================================================================
+// SPEAKER — Event speakers scoped strictly to tenantId + eventId
+// Cross-tenant isolation enforced by FK on tenantId.
+// =============================================================================
+model Speaker {
+  id         String   @id @default(uuid())
+  tenantId   String
+  eventId    String
+  name       String
+  roleTitle  String
+  company    String?
+  bio            String?
+  avatarUrl      String?
+  avatarPublicId String?
+  twitter        String?
+  linkedin   String?
+  website    String?
+  github     String?
+  isFeatured Boolean  @default(false)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  tenant          Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  event           Event            @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  sessionSpeakers SessionSpeaker[]
+
+  @@index([tenantId])
+  @@index([eventId])
+  @@index([isFeatured])
+  @@map("speakers")
+}
+
+// =============================================================================
+// SPONSOR — Event sponsors scoped to tenantId + eventId
+// Tier: PLATINUM | GOLD | SILVER | BRONZE | MEDIA | COMMUNITY | PARTNER
+// =============================================================================
+model Sponsor {
+  id           String   @id @default(uuid())
+  tenantId     String
+  eventId      String
+  name         String
+  tier         String   @default("SILVER") // PLATINUM | GOLD | SILVER | BRONZE | MEDIA | COMMUNITY | PARTNER
+  logoUrl      String?
+  logoPublicId String?
+  websiteUrl   String?
+  description  String?
+  contactName  String?
+  contactEmail String?
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  event  Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([eventId])
+  @@index([tier])
+  @@map("sponsors")
+}
+
+// =============================================================================
+// EXHIBITOR — Event exhibitors & trade show booths scoped to tenantId + eventId
+// Status: PENDING | APPROVED | REJECTED
+// =============================================================================
+model Exhibitor {
+  id              String    @id @default(uuid())
+  tenantId        String
+  eventId         String
+  name            String    // Contact person / representative name
+  companyName     String    // Exhibiting company / brand name
+  email           String    // Contact email
+  phone           String?   // Contact phone number
+  description     String?   // Company & booth overview
+  boothNumber     String?   // Booth / stand location (e.g. "Booth A-102")
+  hall            String?   // Pavilion or hall name (e.g. "Hall A - Heavy Tech")
+  category        String?   @default("GENERAL") // e.g. Robotics, CleanTech, Enterprise AI, IoT, etc.
+  country         String?   // Country of origin
+  logoUrl         String?   // Company logo image or URL
+  logoPublicId    String?
+  websiteUrl      String?   // Company website URL
+  products        String?   // Comma-separated or JSON array of featured products
+  status          String    @default("APPROVED") // PENDING | APPROVED | REJECTED
+  order           Int       @default(0)
+  approvedAt      DateTime?
+  rejectedAt      DateTime?
+  rejectionReason String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  event  Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([eventId])
+  @@index([status])
+  @@index([category])
+  @@map("exhibitors")
+}
+
+// =============================================================================
+// SESSION / AGENDA ITEM — Talk/workshop/break in event program
+// Type: TALK | KEYNOTE | WORKSHOP | PANEL | BREAK | NETWORKING | LIGHTNING
+// =============================================================================
+model Session {
+  id            String   @id @default(uuid())
+  tenantId      String
+  eventId       String
+  title         String
+  description   String?
+  type          String   @default("TALK") // TALK | KEYNOTE | WORKSHOP | PANEL | BREAK | NETWORKING | LIGHTNING
+  track         String?  @default("Main Track")
+  startAt       DateTime
+  endAt         DateTime
+  room          String?
+  streamUrl     String?
+  // speakerIds: Legacy comma-separated string retained for backward compatibility
+  // with existing session.controller.js. New speaker links use SessionSpeaker.
+  speakerIds    String?
+  maxAttendees  Int?
+  isRecorded    Boolean  @default(false)
+  recordingUrl  String?
+  slidesDeckUrl String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  tenant          Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  event           Event            @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  sessionSpeakers SessionSpeaker[]
+
+  @@index([tenantId])
+  @@index([eventId])
+  @@index([startAt])
+  @@index([track])
+  @@map("sessions")
+}
+
+// =============================================================================
+// SESSION SPEAKER — M:N join table: Session ↔ Speaker
+// Replaces the denormalized speakerIds string on Session for structured queries.
+// =============================================================================
+model SessionSpeaker {
+  id        String   @id @default(uuid())
+  sessionId String
+  speakerId String
+  role      String?  @default("SPEAKER") // SPEAKER | MODERATOR | PANELIST | HOST
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  // Relations
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  speaker Speaker @relation(fields: [speakerId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, speakerId])
+  @@index([sessionId])
+  @@index([speakerId])
+  @@map("session_speakers")
+}
+
+// =============================================================================
+// REGISTRATION FORM — Custom form builder per tenant/event (1-to-1 with Tenant)
+// Defines which custom fields appear on the attendee registration page.
+// =============================================================================
+model RegistrationForm {
+  id               String    @id @default(uuid())
+  tenantId         String    @unique  // 1-to-1 with Tenant
+  eventId          String?
+  title            String    @default("Event Registration")
+  description      String?
+  isActive         Boolean   @default(true)
+  requiresApproval Boolean   @default(false)
+  confirmationMsg  String?
+  limitSubmissions Boolean   @default(false)
+  submissionLimit  Int?
+  closesAt         DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  // Relations
+  tenant Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  fields RegistrationFormField[]
+
+  @@index([tenantId])
+  @@map("registration_forms")
+}
+
+// =============================================================================
+// REGISTRATION FORM FIELD — Individual fields within a RegistrationForm
+// Type: TEXT | EMAIL | PHONE | SELECT | CHECKBOX | RADIO | TEXTAREA | DATE | FILE | NUMBER
+// =============================================================================
+model RegistrationFormField {
+  id           String   @id @default(uuid())
+  formId       String
+  tenantId     String   // denormalized for tenant-scoped queries and isolation
+  label        String
+  fieldKey     String   // snake_case identifier used as key in customResponses JSON
+  type         String   @default("TEXT") // TEXT | EMAIL | PHONE | SELECT | CHECKBOX | RADIO | TEXTAREA | DATE | FILE | NUMBER
+  placeholder  String?
+  helpText     String?
+  options      String?  // JSON array of option strings for SELECT/RADIO/CHECKBOX
+  isRequired   Boolean  @default(false)
+  isHidden     Boolean  @default(false)
+  defaultValue String?
+  validation   String?  // JSON: { min, max, pattern, errorMsg }
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  form RegistrationForm @relation(fields: [formId], references: [id], onDelete: Cascade)
+
+  @@unique([formId, fieldKey])
+  @@index([formId])
+  @@index([tenantId])
+  @@map("registration_form_fields")
+}
+
+// =============================================================================
+// REGISTRATION — Attendee registration records scoped to tenantId + eventId
+// Status: PENDING | CONFIRMED | WAITLISTED | CANCELLED | ATTENDED | NO_SHOW
+// Ticket Types: STANDARD | VIP | EXECUTIVE | EARLY_BIRD | ALL_ACCESS | PRESS | STAFF | COMPLIMENTARY
+// =============================================================================
+model Registration {
+  id               String    @id @default(uuid())
+  tenantId         String
+  eventId          String
+  // attendeeId links to a User account (optional — public registration doesn't require signup)
+  attendeeId       String?
+  attendeeName     String
+  attendeeEmail    String
+  attendeePhone    String?
+  attendeeOrg      String?
+  attendeeJobTitle String?
+  attendeeCity     String?
+  attendeeCountry  String?
+  ticketType       String    @default("STANDARD") // STANDARD | VIP | EXECUTIVE | EARLY_BIRD | ALL_ACCESS | PRESS | STAFF | COMPLIMENTARY
+  ticketCode       String    @unique              // system-generated unique pass code
+  // customResponses: JSON map of { fieldKey: value } matching RegistrationFormField.fieldKey
+  customResponses  String?
+  status           String    @default("CONFIRMED") // PENDING | CONFIRMED | WAITLISTED | CANCELLED | ATTENDED | NO_SHOW
+  checkedIn        Boolean   @default(false)
+  checkedInAt      DateTime?
+  checkedInById    String?   // User.id of staff who checked in the attendee
+  notes            String?   // internal admin notes
+  referralSource   String?
+  // Payment linkage
+  paymentId        String?   // linked Payment record (null for free tickets)
+  amountPaid       Decimal?  @db.Decimal(10, 2)
+  currency         String?   @default("NGN")
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  // Relations
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  event    Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  attendee User?    @relation(fields: [attendeeId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([eventId])
+  @@index([attendeeEmail])
+  @@index([status])
+  @@index([checkedIn])
+  @@index([ticketCode])
+  @@index([paymentId])
+  @@map("registrations")
+}
+
+// =============================================================================
+// ANNOUNCEMENT — Event updates/news broadcast to attendees
+// Type: GENERAL | URGENT | UPDATE | REMINDER | CANCELLATION
+// =============================================================================
+model Announcement {
+  id          String    @id @default(uuid())
+  tenantId    String
+  eventId     String
+  title       String
+  content     String
+  type        String    @default("GENERAL") // GENERAL | URGENT | UPDATE | REMINDER | CANCELLATION
+  isPinned    Boolean   @default(false)
+  isVisible   Boolean   @default(true)
+  publishedAt DateTime  @default(now())
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  event  Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([eventId])
+  @@index([isPinned])
+  @@index([publishedAt])
+  @@map("announcements")
+}
+
+// =============================================================================
+// MEDIA — File/asset library scoped to each tenant
+// Type: IMAGE | VIDEO | DOCUMENT | AUDIO | OTHER
+// Context: LOGO | HERO | SPEAKER | SPONSOR | GALLERY | ATTACHMENT | GENERAL
+// =============================================================================
+model Media {
+  id              String   @id @default(uuid())
+  tenantId        String?
+  uploadedById    String?  // User.id of the uploader (soft reference, no FK to avoid blocking deletes)
+  filename        String
+  originalName    String
+  mimeType        String
+  size            Int      // size in bytes
+  url             String   // CDN / storage public URL
+  thumbnailUrl    String?
+  type            String   @default("IMAGE")   // IMAGE | VIDEO | DOCUMENT | AUDIO | OTHER
+  context         String   @default("GENERAL") // LOGO | HERO | SPEAKER | SPONSOR | GALLERY | ATTACHMENT | GENERAL
+  altText         String?
+  caption         String?
+  width           Int?     // pixels (images/video)
+  height          Int?     // pixels (images/video)
+  duration        Int?     // seconds (video/audio)
+  storageKey      String?  // S3 key / Cloudinary public_id
+  storageProvider String?  @default("cloudinary") // cloudinary | s3 | local
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([type])
+  @@index([context])
+  @@index([uploadedById])
+  @@map("media")
+}
+
+// =============================================================================
+// NOTIFICATION — In-app and email notification records
+// Type: REGISTRATION | ANNOUNCEMENT | REMINDER | SYSTEM | CHECKIN | CANCELLATION | INVITATION
+// Channel: IN_APP | EMAIL | SMS | PUSH
+// Status: PENDING | SENT | DELIVERED | FAILED | READ
+// =============================================================================
+model Notification {
+  id        String    @id @default(uuid())
+  tenantId  String?   // null = platform-level notification
+  userId    String?   // target user (null = broadcast)
+  type      String    @default("SYSTEM") // REGISTRATION | ANNOUNCEMENT | REMINDER | SYSTEM | CHECKIN | CANCELLATION | INVITATION
+  channel   String    @default("IN_APP") // IN_APP | EMAIL | SMS | PUSH
+  title     String
+  body      String
+  data      String?   // JSON: contextual payload (registrationId, tenantId, etc.)
+  isRead    Boolean   @default(false)
+  readAt    DateTime?
+  sentAt    DateTime?
+  status    String    @default("PENDING") // PENDING | SENT | DELIVERED | FAILED | READ
+  errorMsg  String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  // Relations
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([type])
+  @@index([status])
+  @@index([isRead])
+  @@map("notifications")
+}
+
+// =============================================================================
+// AUDIT LOG — Immutable activity trail for security & compliance
+// Action examples: USER_LOGIN | TENANT_PUBLISHED | REGISTRATION_CONFIRMED | etc.
+// =============================================================================
+model AuditLog {
+  id         String   @id @default(uuid())
+  tenantId   String?  // null = platform-level action
+  userId     String?
+  action     String   // e.g. TENANT_CREATED | USER_LOGIN | SPEAKER_ADDED
+  entityType String?  // e.g. Tenant | Speaker | Registration
+  entityId   String?  // the affected record's ID
+  details    String?  // JSON: before/after snapshot or relevant context
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  // Relations
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([action])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// =============================================================================
+// PLATFORM SETTINGS — Central platform-level settings & policies
+// Key categories: general | categories | policies | system
+// =============================================================================
+model PlatformSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String   // JSON string storing the setting group
+  updatedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("platform_settings")
+}
+
+// =============================================================================
+// TEMPLATES — Platform website templates catalogue
+// Categories: Technology | Business | Academic | Creative | Gala | Minimal
+// =============================================================================
+model Template {
+  id           String   @id @default(uuid())
+  key          String   @unique // e.g. bento-grid, neo-brutalism, nestoria-light
+  name         String
+  description  String?
+  category     String   @default("Technology")
+  thumbnailUrl String?
+  previewUrl   String?
+  features     String?  // JSON array of feature highlights
+  config       String?  // JSON string storing default colors, fonts, hero, sections
+  isActive     Boolean  @default(true)
+  isArchived   Boolean  @default(false)
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([category])
+  @@index([isActive])
+  @@map("templates")
+}
+
+// =============================================================================
+// CONTACT MESSAGE — Inquiries submitted via website contact forms
+// Status: UNREAD | READ | RESOLVED | ARCHIVED
+// =============================================================================
+model ContactMessage {
+  id        String   @id @default(uuid())
+  tenantId  String
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  status    String   @default("UNREAD") // UNREAD | READ | RESOLVED | ARCHIVED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+  @@map("contact_messages")
+}
+
+// =============================================================================
+// NEWSLETTER SUBSCRIBER — Email subscribers to website updates
+// Status: SUBSCRIBED | UNSUBSCRIBED
+// =============================================================================
+model NewsletterSubscriber {
+  id             String    @id @default(uuid())
+  tenantId       String
+  email          String
+  status         String    @default("SUBSCRIBED") // SUBSCRIBED | UNSUBSCRIBED
+  subscribedAt   DateTime  @default(now())
+  unsubscribedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, email])
+  @@index([tenantId])
+  @@index([email])
+  @@index([status])
+  @@map("newsletter_subscribers")
+}
+
+// =============================================================================
+// TICKET TIER — Paid and free ticket types defined by organizer per tenant/event
+// price = 0 means free ticket. Organizer sets these in the builder.
+// =============================================================================
+model TicketTier {
+  id          String    @id @default(uuid())
+  tenantId    String
+  eventId     String
+  name        String    // e.g. "Early Bird", "VIP", "Standard", "Free Entry"
+  description String?
+  price       Decimal   @default(0) @db.Decimal(10, 2)  // 0.00 = free
+  currency    String    @default("NGN")
+  capacity    Int?      // null = unlimited
+  sold        Int       @default(0)
+  isActive    Boolean   @default(true)
+  isFree      Boolean   @default(false)  // true when price = 0
+  salesStart  DateTime?
+  salesEnd    DateTime?
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  event    Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  payments Payment[]
+
+  @@index([tenantId])
+  @@index([eventId])
+  @@index([isActive])
+  @@map("ticket_tiers")
+}
+
+// =============================================================================
+// PAYMENT — One payment record per registration attempt
+// Status: PENDING | SUCCESS | FAILED | CANCELLED | REFUNDED
+// Gateway: PAYSTACK | FREE
+// =============================================================================
+model Payment {
+  id             String    @id @default(uuid())
+  tenantId       String
+  eventId        String
+  ticketTierId   String?
+  attendeeName   String
+  attendeeEmail  String
+  attendeePhone  String?
+  attendeeOrg    String?
+  ticketType     String    @default("STANDARD")
+  quantity       Int       @default(1)
+  unitPrice      Decimal   @db.Decimal(10, 2)
+  totalAmount    Decimal   @db.Decimal(10, 2)
+  currency       String    @default("NGN")
+  gateway        String    @default("PAYSTACK")  // PAYSTACK | FREE
+  gatewayRef     String?   @unique               // Paystack reference (unique per transaction)
+  gatewayTxId    String?                          // Paystack internal transaction id after verification
+  authorizationUrl String?                        // Paystack hosted payment page URL
+  status         String    @default("PENDING")   // PENDING | SUCCESS | FAILED | CANCELLED | REFUNDED
+  paidAt         DateTime?
+  failureReason  String?
+  metadata       String?   // JSON: extra context
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  tenant       Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  event        Event                @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketTier   TicketTier?          @relation(fields: [ticketTierId], references: [id], onDelete: SetNull)
+  transactions PaymentTransaction[]
+
+  @@index([tenantId])
+  @@index([eventId])
+  @@index([attendeeEmail])
+  @@index([status])
+  @@index([gatewayRef])
+  @@index([createdAt])
+  @@map("payments")
+}
+
+// =============================================================================
+// PAYMENT TRANSACTION — Webhook event log for every Paystack callback received
+// Every webhook POST creates one record for a full audit trail.
+// =============================================================================
+model PaymentTransaction {
+  id          String   @id @default(uuid())
+  paymentId   String
+  tenantId    String
+  event       String   // charge.success | charge.failed | transfer.success | refund.processed
+  gatewayRef  String?
+  status      String   // SUCCESS | FAILED | PENDING
+  rawPayload  String   // Full JSON webhook body for audit
+  processedAt DateTime @default(now())
+
+  // Relations
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@index([paymentId])
+  @@index([tenantId])
+  @@index([event])
+  @@map("payment_transactions")
+}

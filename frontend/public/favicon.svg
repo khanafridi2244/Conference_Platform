@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#ffffff" />
+  <!-- Top orange swoosh -->
+  <path d="M22 33 C34 14 66 10 86 27 L74 39 C61 27 38 28 22 33 Z" fill="#f97316" />
+  <!-- Dark navy C body -->
+  <path d="M76 35 C63 23 41 23 28 36 C16 49 17 70 31 80 C44 90 66 88 79 75 L69 65 C60 74 45 75 37 68 C29 61 29 48 37 40 C45 32 59 32 68 41 Z" fill="#0f172a" />
+  <!-- Podium & microphone -->
+  <path d="M44 48 H68 V53 H44 Z M48 54 H64 L61 68 H51 Z" fill="#0f172a" />
+  <path d="M55 47 C55 42 58 39 62 38" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+  <circle cx="64" cy="37" r="3.5" fill="#0f172a" />
+  <!-- Bottom orange swoosh -->
+  <path d="M18 54 C12 72 24 85 45 83 C61 81 76 70 87 58 C73 69 57 76 42 76 C26 76 17 67 18 54 Z" fill="#f97316" />
+</svg>

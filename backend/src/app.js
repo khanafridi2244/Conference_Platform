@@ -1,0 +1,100 @@
+import express from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
+import rateLimit from 'express-rate-limit';
+import { ENV } from './config/env.js';
+import healthRoutes from './routes/health.routes.js';
+import authRoutes from './routes/auth.routes.js';
+import tenantRoutes from './routes/tenant.routes.js';
+import publicRoutes from './routes/public.routes.js';
+import adminRoutes from './routes/admin.routes.js';
+import attendeeRoutes from './routes/attendee.routes.js';
+import { handlePaystackWebhook } from './controllers/payment.controller.js';
+import { errorHandler, notFoundHandler } from './middlewares/error.middleware.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+
+// Security and utility middleware
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+
+// CORS configuration for existing frontend
+const allowedOrigins = [
+  ENV.CORS_ORIGIN,
+  ENV.CLIENT_URL,
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'http://127.0.0.1:5173',
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps, curl, server-to-server)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(null, true); // Permissive in dev to avoid blocking frontend
+      }
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  })
+);
+
+app.use(morgan(ENV.NODE_ENV === 'development' ? 'dev' : 'combined'));
+
+// ─── IMPORTANT: Paystack webhook needs the raw body for signature verification ───
+// Mount webhook BEFORE express.json() so we can capture the raw payload.
+app.post(
+  '/api/payments/webhook/paystack',
+  express.raw({ type: 'application/json' }),
+  (req, _res, next) => {
+    // Store raw body string on req so the controller can verify HMAC-SHA512
+    req.rawBody = req.body.toString('utf8');
+    // Re-parse as JSON for convenience
+    try { req.body = JSON.parse(req.rawBody); } catch { req.body = {}; }
+    next();
+  },
+  handlePaystackWebhook
+);
+
+app.use(express.json({ limit: '25mb' }));
+app.use(express.urlencoded({ extended: true, limit: '25mb' }));
+app.use(cookieParser());
+
+// Serve uploaded media files if using local fallback storage
+app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
+
+// Rate Limiting for security
+const generalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 1000,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+app.use('/api', generalLimiter);
+
+// Mount API routes
+app.use('/api', healthRoutes);
+app.use('/api', publicRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/tenants', tenantRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/attendee', attendeeRoutes);
+
+// Root health check convenience
+app.get('/health', (req, res) => res.redirect('/api/health'));
+
+// Error handlers
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+export default app;

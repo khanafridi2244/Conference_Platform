@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@layer base {
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+    color: #101114;
+    background-color: #ffffff;
+    min-height: 100vh;
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: #7132f5;
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #101114;
+    font-weight: 700;
+  }
+}
+
+/* Custom Design Tokens & Utilities */
+.btn-primary-purple {
+  background-color: #7132f5;
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.15s ease-in-out;
+}
+.btn-primary-purple:hover {
+  background-color: #5741d8;
+}
+
+.btn-purple-outlined {
+  background-color: #ffffff;
+  color: #5741d8;
+  border: 1px solid #5741d8;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.15s ease-in-out;
+}
+.btn-purple-outlined:hover {
+  background-color: rgba(133, 91, 251, 0.06);
+}
+
+.btn-purple-subtle {
+  background-color: rgba(133, 91, 251, 0.12);
+  color: #7132f5;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.15s ease-in-out;
+}
+.btn-purple-subtle:hover {
+  background-color: rgba(133, 91, 251, 0.20);
+}
+
+.btn-white-card {
+  background-color: #ffffff;
+  color: #101114;
+  border: 1px solid #dedee5;
+  border-radius: 12px;
+  font-weight: 500;
+  box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.03);
+  transition: all 0.15s ease-in-out;
+}
+.btn-white-card:hover {
+  background-color: #fafafc;
+  border-color: #cfcfe0;
+}
+
+.btn-secondary-gray {
+  background-color: rgba(148, 151, 169, 0.08);
+  color: #101114;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: all 0.15s ease-in-out;
+}
+.btn-secondary-gray:hover {
+  background-color: rgba(148, 151, 169, 0.15);
+}
+
+/* Badge styles */
+.badge-success {
+  background-color: rgba(20, 158, 97, 0.16);
+  color: #026b3f;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.badge-neutral {
+  background-color: rgba(104, 107, 130, 0.12);
+  color: #484b5e;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.badge-purple {
+  background-color: rgba(133, 91, 251, 0.12);
+  color: #5741d8;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+/* Clean Card Surface */
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid #dedee5;
+  border-radius: 14px;
+  box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.03);
+}
+
+/* Floating animations for Who We Are statistic cards */
+@keyframes floatGentle1 {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatGentle2 {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.animate-float-card-1 {
+  animation: floatGentle1 4s ease-in-out infinite;
+}
+
+.animate-float-card-2 {
+  animation: floatGentle2 4.6s ease-in-out infinite 0.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-card-1,
+  .animate-float-card-2 {
+    animation: none !important;
+  }
+}
+

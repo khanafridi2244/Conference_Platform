@@ -1,0 +1,176 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { Navbar } from './components/layout/Navbar';
+import { HomePage } from './pages/HomePage';
+import { LoginPage } from './pages/LoginPage';
+import { RegisterPage } from './pages/RegisterPage';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { BuilderPage } from './pages/BuilderPage';
+import { PublicSitePage } from './pages/PublicSitePage';
+import { PaymentVerifyPage } from './pages/PaymentVerifyPage';
+import { FindMyTicketPage } from './pages/FindMyTicketPage';
+import { Conference } from './templates/conference/Conference';
+import { MusicFestival } from './templates/music-festival/MusicFestival';
+import { EducationSummit } from './templates/education-summit/EducationSummit';
+import { ExhibitionTradeShow } from './templates/exhibition-trade-show/ExhibitionTradeShow';
+
+// Super Admin Layout and Pages
+import { AdminLayout } from './components/admin/AdminLayout';
+import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
+import { AdminOrganizersPage } from './pages/admin/AdminOrganizersPage';
+import { AdminWebsitesPage } from './pages/admin/AdminWebsitesPage';
+import { AdminTemplatesPage } from './pages/admin/AdminTemplatesPage';
+import { AdminReportsPage } from './pages/admin/AdminReportsPage';
+import { AdminAuditLogsPage } from './pages/admin/AdminAuditLogsPage';
+import { AdminNotificationsPage } from './pages/admin/AdminNotificationsPage';
+import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
+import { AdminProfilePage } from './pages/admin/AdminProfilePage';
+import { AdminPaymentsPage } from './pages/admin/AdminPaymentsPage';
+
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-surface-page">
+        <div className="w-8 h-8 border-3 border-orange-500 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+};
+
+const SuperAdminRoute = ({ children }: { children: React.ReactNode }) => {
+  const { isAuthenticated, isSuperAdmin, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-surface-page">
+        <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (!isSuperAdmin) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return <>{children}</>;
+};
+
+const PlatformLayout: React.FC = () => {
+  const location = useLocation();
+  // Home, Register, Login, Dashboard, and Password Recovery pages use the cohesive Confera style
+  const isCustomHeaderPage =
+    location.pathname === '/' ||
+    location.pathname === '/register' ||
+    location.pathname === '/login' ||
+    location.pathname === '/forgot-password' ||
+    location.pathname === '/reset-password' ||
+    location.pathname === '/dashboard';
+
+  return (
+    <div className="min-h-screen flex flex-col bg-surface-page">
+      {/* Hide the top global navbar on pages with their own dedicated Confera navbar */}
+      {!isCustomHeaderPage && <Navbar />}
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </div>
+  );
+};
+
+const ScrollToTop: React.FC = () => {
+  const { pathname, search } = useLocation();
+  React.useEffect(() => {
+    // Only scroll to top if there is no hash
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [pathname, search]);
+  return null;
+};
+
+export const App: React.FC = () => {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <ScrollToTop />
+        <Routes>
+          {/* Public standalone event site views */}
+          <Route path="/sites/:slug" element={<PublicSitePage />} />
+          <Route path="/sites/:slug/find-my-ticket" element={<FindMyTicketPage />} />
+          <Route path="/payment/verify" element={<PaymentVerifyPage />} />
+          <Route path="/find-my-ticket" element={<FindMyTicketPage />} />
+          <Route path="/templates/design-conference" element={<Conference isLivePreview={true} />} />
+          <Route path="/templates/music-festival" element={<MusicFestival isLivePreview={true} />} />
+          <Route path="/templates/education-summit" element={<EducationSummit isLivePreview={true} />} />
+          <Route path="/templates/exhibition-trade-show" element={<ExhibitionTradeShow isLivePreview={true} />} />
+
+          {/* Dedicated Fullscreen Website Builder Studio Workspace */}
+          <Route
+            path="/builder/:tenantId"
+            element={
+              <ProtectedRoute>
+                <BuilderPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Dedicated Super Admin Dashboard Workspace */}
+          <Route
+            path="/admin"
+            element={
+              <SuperAdminRoute>
+                <AdminLayout />
+              </SuperAdminRoute>
+            }
+          >
+            <Route index element={<AdminOverviewPage />} />
+            <Route path="organizers" element={<AdminOrganizersPage />} />
+            <Route path="websites" element={<AdminWebsitesPage />} />
+            <Route path="templates" element={<AdminTemplatesPage />} />
+            <Route path="reports" element={<AdminReportsPage />} />
+            <Route path="payments" element={<AdminPaymentsPage />} />
+            <Route path="audit-logs" element={<AdminAuditLogsPage />} />
+            <Route path="notifications" element={<AdminNotificationsPage />} />
+            <Route path="settings" element={<AdminSettingsPage />} />
+            <Route path="profile" element={<AdminProfilePage />} />
+          </Route>
+
+          {/* Central Platform Views with standard navigation & footer */}
+          <Route path="/*" element={<PlatformLayout />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
+  );
+};
+
+export default App;

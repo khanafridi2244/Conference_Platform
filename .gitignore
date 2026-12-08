@@ -1,0 +1,19 @@
+node_modules/
+.env
+.env.local
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+*.db
+*.db-journal
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local environment files
+backend/.env
+frontend/.env

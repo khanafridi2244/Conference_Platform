@@ -1,0 +1,11 @@
+{
+  "name": "conference-event-webinar-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-tenant SaaS website-builder platform for conferences, events, and webinars",
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend"
+  }
+}
