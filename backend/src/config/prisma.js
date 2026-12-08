@@ -6,8 +6,7 @@ export const prisma = globalForPrisma.prisma || new PrismaClient({
   log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error']
 });
 
-if (process.env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = prisma;
-}
+// Cache PrismaClient across warm serverless invocations (Vercel) and dev reloads
+globalForPrisma.prisma = prisma;
 
 export default prisma;

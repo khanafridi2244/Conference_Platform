@@ -21,6 +21,9 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+// Trust Vercel / reverse-proxy headers for accurate client IP & rate limiting
+app.set('trust proxy', 1);
+
 // Security and utility middleware
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
@@ -90,7 +93,15 @@ app.use('/api/tenants', tenantRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/attendee', attendeeRoutes);
 
-// Root health check convenience
+// Root & health check endpoints
+app.get('/', (req, res) => {
+  return res.status(200).json({
+    success: true,
+    message: 'Confera Backend API is running',
+    health: '/api/health',
+  });
+});
+app.get('/favicon.ico', (_req, res) => res.status(204).end());
 app.get('/health', (req, res) => res.redirect('/api/health'));
 
 // Error handlers
