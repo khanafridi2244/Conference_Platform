@@ -8,7 +8,7 @@ const resolveApiBaseUrl = (): string => {
   }
   return import.meta.env.DEV
     ? '/api'
-    : 'https://conference-backend-olive.vercel.app/api';
+    : 'https://conferencebackend.vercel.app/api';
 };
 
 export const API_BASE_URL = resolveApiBaseUrl();
