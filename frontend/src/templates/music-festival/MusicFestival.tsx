@@ -583,42 +583,6 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
       }}
     >
       {/* =================================================================== */}
-      {/* 1. TOP CONTACT STRIP                                                */}
-      {/* =================================================================== */}
-      <div className="bg-[#040409] border-b border-white/5 py-2 px-4 sm:px-6 lg:px-8 text-xs text-slate-400">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          {/* Left: Contact Info */}
-          <div className="flex items-center space-x-6 text-[11px]">
-            <a href={`tel:${conf.phone}`} className="flex items-center space-x-1.5 hover:text-fuchsia-400 transition">
-              <Phone className="w-3.5 h-3.5 text-fuchsia-500" />
-              <span>{conf.phone}</span>
-            </a>
-            <a href={`mailto:${conf.email}`} className="flex items-center space-x-1.5 hover:text-fuchsia-400 transition">
-              <Mail className="w-3.5 h-3.5 text-fuchsia-500" />
-              <span>{conf.email}</span>
-            </a>
-          </div>
-
-          {/* Right: Social Media Icons */}
-          <div className="flex items-center space-x-3 text-slate-400">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 hidden md:inline">Follow Festival</span>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center hover:bg-fuchsia-600 hover:text-white transition" aria-label="Instagram">
-              <Instagram className="w-3.5 h-3.5" />
-            </a>
-            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center hover:bg-fuchsia-600 hover:text-white transition" aria-label="Twitter">
-              <Twitter className="w-3.5 h-3.5" />
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center hover:bg-fuchsia-600 hover:text-white transition" aria-label="Facebook">
-              <Facebook className="w-3.5 h-3.5" />
-            </a>
-            <a href="https://youtube.com" target="_blank" rel="noreferrer" className="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center hover:bg-fuchsia-600 hover:text-white transition" aria-label="YouTube">
-              <Youtube className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* =================================================================== */}
       {/* 2. NAVBAR (Sticky & Responsive)                                     */}
       {/* =================================================================== */}
       <header className="sticky top-0 z-40 bg-[#070710]/95 backdrop-blur-md border-b border-white/10 shadow-md">

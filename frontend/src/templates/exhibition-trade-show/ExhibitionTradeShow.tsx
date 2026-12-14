@@ -763,37 +763,6 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-slate-900 font-sans selection:bg-[#FF6B00] selection:text-white">
       {/* ========================================================= */}
-      {/* 1. TOP BAR (Contact, Venue & Social Links)               */}
-      {/* ========================================================= */}
-      <div className="bg-slate-900 text-slate-300 text-xs py-2 px-4 sm:px-8 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 sm:gap-6 text-[11px] sm:text-xs">
-            <span className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#FF6B00]" />
-              <span>{conf.displayDates}</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#FF6B00]" />
-              <span className="truncate max-w-[280px]">{conf.venue}</span>
-            </span>
-            <span className="hidden lg:flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-[#FF6B00]" />
-              <span>{conf.contactPhone}</span>
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-[11px] sm:text-xs">
-            <span className="hidden sm:inline text-slate-400">Hall Hours: 09:00 AM – 06:00 PM Daily</span>
-            <span className="text-slate-600">|</span>
-            <div className="flex items-center gap-2.5 text-slate-400">
-              <a href="#" className="hover:text-[#FF6B00] transition">Twitter</a>
-              <a href="#" className="hover:text-[#FF6B00] transition">LinkedIn</a>
-              <a href="#" className="hover:text-[#FF6B00] transition">YouTube</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================= */}
       {/* 2. NAVBAR (Logo, Navigation & Register Button)            */}
       {/* ========================================================= */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">

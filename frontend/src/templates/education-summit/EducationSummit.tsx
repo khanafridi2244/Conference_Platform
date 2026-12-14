@@ -554,35 +554,6 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
       style={{ fontFamily: "'Inter', system-ui, -apple-system, sans-serif" }}
     >
       {/* =================================================================== */}
-      {/* 1. TOP CONTACT STRIP (Clean, Light Institutional Header)            */}
-      {/* =================================================================== */}
-      <div className="bg-slate-900 text-slate-300 py-2.5 px-4 sm:px-8 border-b border-slate-800 text-xs font-medium">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-6">
-            <a href={`tel:${conf.contactPhone}`} className="flex items-center space-x-1.5 hover:text-white transition">
-              <Phone className="w-3.5 h-3.5 text-blue-400" />
-              <span>{conf.contactPhone}</span>
-            </a>
-            <a href={`mailto:${conf.contactEmail}`} className="flex items-center space-x-1.5 hover:text-white transition">
-              <Mail className="w-3.5 h-3.5 text-blue-400" />
-              <span>{conf.contactEmail}</span>
-            </a>
-            <div className="hidden md:flex items-center space-x-1.5 text-slate-400">
-              <MapPin className="w-3.5 h-3.5 text-amber-400" />
-              <span>Cambridge, MA • USA</span>
-            </div>
-          </div>
-          <div className="flex items-center space-x-4">
-            <span className="text-[11px] text-slate-400">Accredited by Higher Ed Consortium</span>
-            <div className="flex items-center space-x-2 text-slate-400">
-              <a href="#" className="hover:text-blue-400 transition" aria-label="Global Web"><Globe className="w-3.5 h-3.5" /></a>
-              <a href="#" className="hover:text-blue-400 transition" aria-label="Academic Portal"><ExternalLink className="w-3.5 h-3.5" /></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* =================================================================== */}
       {/* 2. STICKY NAVBAR (Light Theme, Clear Navigation & CTA)             */}
       {/* =================================================================== */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
