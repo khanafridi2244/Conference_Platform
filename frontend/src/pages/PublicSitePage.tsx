@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
-import { useAutoHideNavbar } from '../hooks/useAutoHideNavbar';
 import { TicketActionButtons, TicketPassData } from '../components/tickets/TicketPassCard';
 import { Conference } from '../templates/conference/Conference';
 import { MusicFestival } from '../templates/music-festival/MusicFestival';
@@ -203,9 +202,7 @@ const DigitalTicketPass: React.FC<DigitalTicketProps> = ({
 export const PublicSitePage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [searchParams, setSearchParams] = useSearchParams();  // ← MUST be at top, before any early return
-  const headerRef = useRef<HTMLElement>(null);
   const ticketCardRef = useRef<HTMLDivElement>(null);
-  const navbarVisible = useAutoHideNavbar(headerRef);
   const [site, setSite] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -535,11 +532,8 @@ export const PublicSitePage: React.FC = () => {
       >
       {/* Sticky Event Navbar */}
       <header
-        ref={headerRef}
-        className={`sticky top-0 z-30 backdrop-blur-md border-b transition-transform duration-300 ease-in-out ${
-          navbarVisible ? 'translate-y-0' : '-translate-y-full'
-        } ${
-          isDark ? 'bg-black/80 border-white/10' : 'bg-white/95 border-slate-200/80 shadow-xs'
+        className={`sticky top-0 z-30 backdrop-blur-md border-b shadow-sm ${
+          isDark ? 'bg-black/85 border-white/10' : 'bg-white/95 border-slate-200/80'
         }`}
       >
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">

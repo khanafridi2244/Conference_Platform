@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAutoHideNavbar } from '../../hooks/useAutoHideNavbar';
 import {
   TicketPassCard,
   TicketPassData,
@@ -168,9 +167,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
   const [expandAll, setExpandAll] = useState(false);
   const [expandedSessionIds, setExpandedSessionIds] = useState<Record<string, boolean>>({});
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
   const ticketCardRef = useRef<HTMLDivElement>(null);
-  const navbarVisible = useAutoHideNavbar(headerRef, { isMenuOpen: mobileMenuOpen });
 
   // Registration modal state
   const [regModalOpen, setRegModalOpen] = useState(false);
@@ -456,12 +453,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
       {/* =================================================================== */}
       {/* A. HEADER / NAVIGATION                                              */}
       {/* =================================================================== */}
-      <header
-        ref={headerRef}
-        className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-transform duration-300 ease-in-out ${
-          navbarVisible ? 'translate-y-0' : '-translate-y-full'
-        }`}
-      >
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           {/* Logo / Brand Name */}
           <a href="#home" className="flex items-center space-x-3 group">

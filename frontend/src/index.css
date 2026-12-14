@@ -4,13 +4,13 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
 @layer base {
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
     color: #101114;
     background-color: #ffffff;

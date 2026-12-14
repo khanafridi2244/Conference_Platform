@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { useAutoHideNavbar } from '../../hooks/useAutoHideNavbar';
 import {
   TicketPassCard,
   TicketPassData,
@@ -329,9 +328,7 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
   const [activeDay, setActiveDay] = useState<string>('day1');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
   const ticketCardRef = useRef<HTMLDivElement>(null);
-  const navbarVisible = useAutoHideNavbar(headerRef, { isMenuOpen: mobileMenuOpen });
   const [testimonialIndex, setTestimonialIndex] = useState(0);
 
   // Registration Modal State
@@ -624,12 +621,7 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
       {/* =================================================================== */}
       {/* 2. NAVBAR (Sticky & Responsive)                                     */}
       {/* =================================================================== */}
-      <header
-        ref={headerRef}
-        className={`sticky top-0 z-40 bg-[#070710]/95 backdrop-blur-md border-b border-white/10 transition-transform duration-300 ease-in-out ${
-          navbarVisible ? 'translate-y-0' : '-translate-y-full'
-        }`}
-      >
+      <header className="sticky top-0 z-40 bg-[#070710]/95 backdrop-blur-md border-b border-white/10 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           {/* Left: Music Festival Logo & Event Name */}
           <button

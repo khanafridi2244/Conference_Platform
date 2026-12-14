@@ -1,7 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { useAutoHideNavbar } from '../../hooks/useAutoHideNavbar';
 import { PrimaryButton } from '../ui/Buttons';
 import {
   LogOut,
@@ -20,8 +19,6 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const { user, isAuthenticated, isSuperAdmin, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
-  const navbarVisible = useAutoHideNavbar(headerRef, { isMenuOpen: mobileMenuOpen });
 
   const handleLogout = async () => {
     await logout();
@@ -52,12 +49,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header
-      ref={headerRef}
-      className={`sticky top-0 z-50 w-full transition-transform duration-300 ease-in-out shadow-md ${
-        navbarVisible ? 'translate-y-0' : '-translate-y-full'
-      }`}
-    >
+    <header className="sticky top-0 z-50 w-full shadow-md">
       {/* Main Navigation Bar */}
       <div className="bg-[#191e24] text-white backdrop-blur-md border-b border-white/10">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between">

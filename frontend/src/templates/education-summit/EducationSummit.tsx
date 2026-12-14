@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { useAutoHideNavbar } from '../../hooks/useAutoHideNavbar';
 import {
   TicketPassCard,
   TicketPassData,
@@ -318,9 +317,7 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
   const currentSchedule = dynamicScheduleMap[resolvedDay] || [];
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
   const ticketCardRef = useRef<HTMLDivElement>(null);
-  const navbarVisible = useAutoHideNavbar(headerRef, { isMenuOpen: mobileMenuOpen });
   const [testimonialIndex, setTestimonialIndex] = useState(0);
 
   // Registration Modal State
@@ -588,12 +585,7 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
       {/* =================================================================== */}
       {/* 2. STICKY NAVBAR (Light Theme, Clear Navigation & CTA)             */}
       {/* =================================================================== */}
-      <header
-        ref={headerRef}
-        className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-transform duration-300 ease-in-out ${
-          navbarVisible ? 'translate-y-0' : '-translate-y-full'
-        }`}
-      >
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
           {/* Logo & University Brand */}
           <button
