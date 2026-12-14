@@ -2,6 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { TicketActionButtons, TicketPassData } from '../components/tickets/TicketPassCard';
+import {
+  isSiteRegistrationLocked,
+  RegistrationLockedNotice,
+} from '../components/tickets/RegistrationLockedNotice';
 import { Conference } from '../templates/conference/Conference';
 import { MusicFestival } from '../templates/music-festival/MusicFestival';
 import { EducationSummit } from '../templates/education-summit/EducationSummit';
@@ -269,8 +273,11 @@ export const PublicSitePage: React.FC = () => {
     fetchSite();
   }, [slug]);
 
+  const registrationLocked = isSiteRegistrationLocked(false, site);
+
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (registrationLocked) return;
     setSubmitting(true);
     try {
       const matchedTier = (site?.ticketTiers || []).find(
@@ -1018,6 +1025,8 @@ export const PublicSitePage: React.FC = () => {
                   </Link>
                 </div>
               </div>
+            ) : registrationLocked ? (
+              <RegistrationLockedNotice dark={isDark} />
             ) : (
               <>
                 <div className="text-center mb-8">

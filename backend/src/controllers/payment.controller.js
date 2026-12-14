@@ -109,6 +109,14 @@ export const initiatePayment = async (req, res, next) => {
     const tenant = await resolveTenant(slug);
     if (!tenant) return ApiResponse.error(res, 'Event website not found', 404);
 
+    if (!tenant.isPublished || tenant.status !== 'PUBLISHED') {
+      return ApiResponse.error(
+        res,
+        'Registration is currently unavailable. Please check back when the organizer officially publishes this conference website.',
+        403
+      );
+    }
+
     const eventId = await ensureEvent(tenant);
     const cleanEmail = attendeeEmail.toLowerCase().trim();
 
@@ -711,6 +719,14 @@ export const getPublicTicketTiers = async (req, res, next) => {
     const { slug } = req.params;
     const tenant = await resolveTenant(slug);
     if (!tenant) return ApiResponse.error(res, 'Event website not found', 404);
+
+    if (!tenant.isPublished || tenant.status !== 'PUBLISHED') {
+      return ApiResponse.error(
+        res,
+        'Registration is currently unavailable. Please check back when the organizer officially publishes this conference website.',
+        403
+      );
+    }
 
     const tiers = await prisma.ticketTier.findMany({
       where: { tenantId: tenant.id, isActive: true },

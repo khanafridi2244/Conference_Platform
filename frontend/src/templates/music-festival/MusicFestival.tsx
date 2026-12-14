@@ -7,6 +7,10 @@ import {
   PrintableTicketContainer,
 } from '../../components/tickets/TicketPassCard';
 import {
+  isSiteRegistrationLocked,
+  RegistrationLockedNotice,
+} from '../../components/tickets/RegistrationLockedNotice';
+import {
   Music,
   Calendar,
   MapPin,
@@ -381,18 +385,12 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const registrationLocked = isSiteRegistrationLocked(isLivePreview, site);
+
   // Registration Submission Handler
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isLivePreview) {
-      setTicketSuccess({
-        ticketCode: `SWF-${Math.floor(100000 + Math.random() * 900000)}`,
-        ticketType: selectedTier,
-        attendeeName: regName || 'Music Festival Delegate',
-        attendeeEmail: regEmail || 'fan@soundwave.com',
-        quantity: ticketQuantity,
-        eventTitle: conf.festivalName
-      });
+    if (registrationLocked) {
       return;
     }
 
@@ -2045,6 +2043,8 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
                   </div>
                 );
               })()
+            ) : registrationLocked ? (
+              <RegistrationLockedNotice dark onClose={() => setRegModalOpen(false)} />
             ) : (
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 <div>

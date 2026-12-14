@@ -7,6 +7,10 @@ import {
   PrintableTicketContainer,
 } from '../../components/tickets/TicketPassCard';
 import {
+  isSiteRegistrationLocked,
+  RegistrationLockedNotice,
+} from '../../components/tickets/RegistrationLockedNotice';
+import {
   Calendar,
   Clock,
   MapPin,
@@ -369,19 +373,12 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const registrationLocked = isSiteRegistrationLocked(isLivePreview, site);
+
   // Registration Submission Handler
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isLivePreview) {
-      setTicketSuccess({
-        ticketCode: `EDU-${Math.floor(100000 + Math.random() * 900000)}`,
-        ticketType: selectedTier,
-        attendeeName: regName || 'Academic Delegate',
-        attendeeEmail: regEmail || 'scholar@university.edu',
-        institution: regInst || 'Global Institute',
-        quantity: ticketQuantity,
-        eventTitle: conf.summitName
-      });
+    if (registrationLocked) {
       return;
     }
 
@@ -2108,6 +2105,8 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                   </div>
                 );
               })()
+            ) : registrationLocked ? (
+              <RegistrationLockedNotice onClose={() => setRegModalOpen(false)} />
             ) : (
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 <div className="space-y-1">

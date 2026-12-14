@@ -7,6 +7,10 @@ import {
   PrintableTicketContainer,
 } from '../../components/tickets/TicketPassCard';
 import {
+  isSiteRegistrationLocked,
+  RegistrationLockedNotice,
+} from '../../components/tickets/RegistrationLockedNotice';
+import {
   Calendar,
   Clock,
   MapPin,
@@ -564,9 +568,12 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
     setRegModalOpen(true);
   };
 
+  const registrationLocked = isSiteRegistrationLocked(isLivePreview, site);
+
   // Handle Registration Submit
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (registrationLocked) return;
     if (!regName || !regEmail) {
       alert('Please fill in your name and corporate email address.');
       return;
@@ -2195,6 +2202,9 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
             </button>
 
             {!ticketSuccess ? (
+              registrationLocked ? (
+                <RegistrationLockedNotice onClose={() => setRegModalOpen(false)} />
+              ) : (
               <div className="space-y-6">
                 <div>
                   <div className="text-xs font-bold uppercase text-[#FF6B00] tracking-wider">TRADE CREDENTIAL REGISTRATION</div>
@@ -2257,6 +2267,7 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
                   </button>
                 </form>
               </div>
+              )
             ) : (
               /* Digital Pass Result Card */
               (() => {

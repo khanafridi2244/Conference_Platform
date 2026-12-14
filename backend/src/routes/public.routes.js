@@ -96,14 +96,15 @@ router.post('/sites/:slug/register', async (req, res, next) => {
     });
 
     if (!tenant) {
-      tenant = await prisma.tenant.findUnique({
-        where: { slug: 'tech-innovators-2026' },
-        include: { event: true }
-      });
+      return ApiResponse.error(res, `Event website '/sites/${cleanSlug}' was not found.`, 404);
     }
 
-    if (!tenant) {
-      return ApiResponse.error(res, `Event website '/sites/${cleanSlug}' was not found.`, 404);
+    if (!tenant.isPublished || tenant.status !== 'PUBLISHED') {
+      return ApiResponse.error(
+        res,
+        'Registration is currently unavailable. Please check back when the organizer officially publishes this conference website.',
+        403
+      );
     }
 
     // Ensure event record exists

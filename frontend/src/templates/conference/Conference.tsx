@@ -7,6 +7,10 @@ import {
   PrintableTicketContainer,
 } from '../../components/tickets/TicketPassCard';
 import {
+  isSiteRegistrationLocked,
+  RegistrationLockedNotice,
+} from '../../components/tickets/RegistrationLockedNotice';
+import {
   Calendar,
   MapPin,
   Clock,
@@ -278,16 +282,12 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
     }
   };
 
+  const registrationLocked = isSiteRegistrationLocked(isLivePreview, site);
+
   // Registration handler
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isLivePreview) {
-      setTicketSuccess({
-        ticketCode: 'TKT-SAMPLE-2026',
-        ticketType: selectedTier,
-        attendeeName: regName || 'Registered Delegate',
-        attendeeOrg: regOrg || 'Creative Studio',
-      });
+    if (registrationLocked) {
       return;
     }
     setSubmitting(true);
@@ -1382,6 +1382,8 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                   </div>
                 );
               })()
+            ) : registrationLocked ? (
+              <RegistrationLockedNotice onClose={() => setRegModalOpen(false)} />
             ) : (
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 <div>
