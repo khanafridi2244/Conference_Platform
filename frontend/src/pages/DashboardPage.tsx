@@ -181,10 +181,10 @@ export const DashboardPage: React.FC = () => {
       <Navbar />
 
       {/* Hero / Overview Header */}
-      <section className="bg-[#fafafc] border-b border-[#dedee5] py-10 sm:py-14">
+      <section className="bg-[#fafafc] border-b border-[#dedee5] py-5 sm:py-6">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
               {!isSuperAdmin && (
                 <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-[6px] bg-[rgba(133,91,251,0.12)] text-[#7132f5] text-xs font-semibold">
                   <span>Organizer Workspace</span>
@@ -241,33 +241,33 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Quick Metrics Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-[#dedee5]">
-            <div className="p-4 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-[#dedee5]">
+            <div className="p-3.5 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
               <div className="text-xs font-medium text-[#686b82]">Total Websites</div>
-              <div className="text-2xl font-bold text-[#101114] mt-1">{tenants.length}</div>
+              <div className="text-2xl font-bold text-[#101114] mt-0.5">{tenants.length}</div>
             </div>
-            <div className="p-4 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
+            <div className="p-3.5 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
               <div className="text-xs font-medium text-[#686b82]">Published Live</div>
-              <div className="text-2xl font-bold text-[#149e61] mt-1">{publishedCount}</div>
+              <div className="text-2xl font-bold text-[#149e61] mt-0.5">{publishedCount}</div>
             </div>
-            <div className="p-4 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
+            <div className="p-3.5 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
               <div className="text-xs font-medium text-[#686b82]">Draft Sites</div>
-              <div className="text-2xl font-bold text-[#686b82] mt-1">{draftCount}</div>
+              <div className="text-2xl font-bold text-[#686b82] mt-0.5">{draftCount}</div>
             </div>
-            <div className="p-4 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
+            <div className="p-3.5 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
               <div className="text-xs font-medium text-[#686b82]">Total Registrations</div>
-              <div className="text-2xl font-bold text-[#7132f5] mt-1">{totalAttendees}</div>
+              <div className="text-2xl font-bold text-[#7132f5] mt-0.5">{totalAttendees}</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Main Content Area */}
-      <main className="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 w-full flex-1">
+      <main className="max-w-[1240px] mx-auto px-4 sm:px-6 py-5 sm:py-6 w-full flex-1">
         {/* Global Action Feedback (Success or Error Alert) */}
         {actionFeedback && (
           <div
-            className={`mb-6 p-4 rounded-[14px] border flex items-center justify-between text-xs font-semibold shadow-sm transition-all animate-in fade-in duration-200 ${
+            className={`mb-4 p-3.5 rounded-[14px] border flex items-center justify-between text-xs font-semibold shadow-sm transition-all animate-in fade-in duration-200 ${
               actionFeedback.type === 'success'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-red-50 border-red-200 text-red-800'
@@ -291,7 +291,7 @@ export const DashboardPage: React.FC = () => {
           </div>
         )}
         {/* Search & Filter Toolbar */}
-        <div className="bg-white rounded-[14px] border border-[#dedee5] p-4 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
+        <div className="bg-white rounded-[14px] border border-[#dedee5] p-3 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
           {/* Search Box */}
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-[#9497a9] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -381,7 +381,7 @@ export const DashboardPage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredTenants.map((site) => (
               <div
                 key={site.id}

@@ -12,6 +12,7 @@ import {
   Globe,
   Users,
   ShieldCheck,
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Mic,
@@ -454,6 +455,7 @@ export const HomePage: React.FC = () => {
         <div className="absolute top-1/3 -right-20 w-80 h-96 bg-gradient-to-l from-[#ffedd5]/50 via-[#fed7aa]/20 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 relative z-10">
+
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-[#F97316] block">

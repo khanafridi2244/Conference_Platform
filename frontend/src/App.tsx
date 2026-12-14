@@ -16,6 +16,7 @@ import { Conference } from './templates/conference/Conference';
 import { MusicFestival } from './templates/music-festival/MusicFestival';
 import { EducationSummit } from './templates/education-summit/EducationSummit';
 import { ExhibitionTradeShow } from './templates/exhibition-trade-show/ExhibitionTradeShow';
+import { TemplatePreviewShell } from './components/layout/TemplatePreviewShell';
 
 // Super Admin Layout and Pages
 import { AdminLayout } from './components/admin/AdminLayout';
@@ -129,10 +130,38 @@ export const App: React.FC = () => {
           <Route path="/sites/:slug/find-my-ticket" element={<FindMyTicketPage />} />
           <Route path="/payment/verify" element={<PaymentVerifyPage />} />
           <Route path="/find-my-ticket" element={<FindMyTicketPage />} />
-          <Route path="/templates/design-conference" element={<Conference isLivePreview={true} />} />
-          <Route path="/templates/music-festival" element={<MusicFestival isLivePreview={true} />} />
-          <Route path="/templates/education-summit" element={<EducationSummit isLivePreview={true} />} />
-          <Route path="/templates/exhibition-trade-show" element={<ExhibitionTradeShow isLivePreview={true} />} />
+          <Route
+            path="/templates/design-conference"
+            element={
+              <TemplatePreviewShell templateKey="design-conference" templateName="Design Conference">
+                <Conference isLivePreview={true} />
+              </TemplatePreviewShell>
+            }
+          />
+          <Route
+            path="/templates/music-festival"
+            element={
+              <TemplatePreviewShell templateKey="music-festival" templateName="Music Festival">
+                <MusicFestival isLivePreview={true} />
+              </TemplatePreviewShell>
+            }
+          />
+          <Route
+            path="/templates/education-summit"
+            element={
+              <TemplatePreviewShell templateKey="education-summit" templateName="Education Summit">
+                <EducationSummit isLivePreview={true} />
+              </TemplatePreviewShell>
+            }
+          />
+          <Route
+            path="/templates/exhibition-trade-show"
+            element={
+              <TemplatePreviewShell templateKey="exhibition-trade-show" templateName="Exhibition & Trade Show">
+                <ExhibitionTradeShow isLivePreview={true} />
+              </TemplatePreviewShell>
+            }
+          />
 
           {/* Dedicated Fullscreen Website Builder Studio Workspace */}
           <Route
