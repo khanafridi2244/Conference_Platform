@@ -489,7 +489,7 @@ export const BuilderPage: React.FC = () => {
   const handleRemoveImage = async (key: string) => {
     const publicId = imagePublicIds[key];
     if (publicId && tenantId) {
-      await deleteTenantImageByPublicId(tenantId, publicId).catch(() => {});
+      await deleteTenantImageByPublicId(tenantId, publicId).catch(() => { });
     }
     setTemplateImages((prev: any) => ({
       ...prev,
@@ -1077,10 +1077,10 @@ export const BuilderPage: React.FC = () => {
           activeTemplateKey === 'music-festival'
             ? 'Riverside Park Amphitheater, Austin TX'
             : activeTemplateKey === 'education-summit'
-            ? 'Harvard Science Center, Cambridge MA'
-            : activeTemplateKey === 'exhibition-trade-show'
-            ? 'McCormick Place Convention & Exhibition Center'
-            : 'San Diego Convention Center, CA'
+              ? 'Harvard Science Center, Cambridge MA'
+              : activeTemplateKey === 'exhibition-trade-show'
+                ? 'McCormick Place Convention & Exhibition Center'
+                : 'San Diego Convention Center, CA'
         ),
         venueAddress: eventDetails.venueAddress || '',
         capacity: eventDetails.capacity || 1000,
@@ -1218,22 +1218,20 @@ export const BuilderPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setMobilePanel('editor')}
-          className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${
-            mobilePanel === 'editor'
+          className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${mobilePanel === 'editor'
               ? 'bg-[#7132f5] text-white shadow-sm'
               : 'bg-white border border-[#dedee5] text-[#686b82]'
-          }`}
+            }`}
         >
           Editor Controls
         </button>
         <button
           type="button"
           onClick={() => setMobilePanel('preview')}
-          className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${
-            mobilePanel === 'preview'
+          className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${mobilePanel === 'preview'
               ? 'bg-[#7132f5] text-white shadow-sm'
               : 'bg-white border border-[#dedee5] text-[#686b82]'
-          }`}
+            }`}
         >
           Live Preview
         </button>
@@ -1571,11 +1569,10 @@ export const BuilderPage: React.FC = () => {
 
                 {/* 1. Design Conference (First Complete Confera Template) */}
                 <div
-                  className={`p-4 rounded-2xl border transition-all ${
-                    themeConfig.templateKey === 'design-conference'
+                  className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'design-conference'
                       ? 'border-[#7132f5] bg-[#f5f0ff]/40 ring-2 ring-[#7132f5]/20 shadow-md'
                       : 'border-[#dedee5] bg-white hover:border-[#7132f5]/60'
-                  }`}
+                    }`}
                 >
                   <div className="relative h-36 rounded-xl overflow-hidden bg-slate-900 mb-3 border border-slate-200">
                     <img
@@ -1639,11 +1636,10 @@ export const BuilderPage: React.FC = () => {
                           gallery6: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery6,
                         });
                       }}
-                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
-                        themeConfig.templateKey === 'design-conference'
+                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${themeConfig.templateKey === 'design-conference'
                           ? 'bg-emerald-600 text-white cursor-default'
                           : 'bg-[#7132f5] hover:bg-[#6020e0] text-white shadow-sm'
-                      }`}
+                        }`}
                     >
                       {themeConfig.templateKey === 'design-conference' ? (
                         <>
@@ -1659,11 +1655,10 @@ export const BuilderPage: React.FC = () => {
 
                 {/* 2. Music Festival Template */}
                 <div
-                  className={`p-4 rounded-2xl border transition-all ${
-                    themeConfig.templateKey === 'music-festival'
+                  className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'music-festival'
                       ? 'border-[#c026d3] bg-[#fdf4ff] ring-2 ring-[#c026d3]/20 shadow-md'
                       : 'border-[#dedee5] bg-white hover:border-[#c026d3]/60'
-                  }`}
+                    }`}
                 >
                   <div className="relative h-36 rounded-xl overflow-hidden bg-slate-900 mb-3 border border-slate-200">
                     <img
@@ -1727,11 +1722,10 @@ export const BuilderPage: React.FC = () => {
                           gallery6: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery6,
                         });
                       }}
-                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
-                        themeConfig.templateKey === 'music-festival'
+                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${themeConfig.templateKey === 'music-festival'
                           ? 'bg-emerald-600 text-white cursor-default'
                           : 'bg-[#c026d3] hover:bg-[#a21caf] text-white shadow-sm'
-                      }`}
+                        }`}
                     >
                       {themeConfig.templateKey === 'music-festival' ? (
                         <>
@@ -1812,11 +1806,10 @@ export const BuilderPage: React.FC = () => {
                           gallery6: DEFAULT_EDUCATION_SUMMIT_IMAGES.gallery6,
                         });
                       }}
-                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
-                        themeConfig.templateKey === 'education-summit'
+                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${themeConfig.templateKey === 'education-summit'
                           ? 'bg-emerald-600 text-white cursor-default'
                           : 'bg-blue-700 hover:bg-blue-800 text-white shadow-sm'
-                      }`}
+                        }`}
                     >
                       {themeConfig.templateKey === 'education-summit' ? (
                         <>
@@ -1889,11 +1882,10 @@ export const BuilderPage: React.FC = () => {
                           gallery6: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery6,
                         });
                       }}
-                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
-                        themeConfig.templateKey === 'exhibition-trade-show'
+                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${themeConfig.templateKey === 'exhibition-trade-show'
                           ? 'bg-emerald-600 text-white cursor-default'
                           : 'bg-[#FF6B00] hover:bg-[#e05e00] text-white shadow-sm'
-                      }`}
+                        }`}
                     >
                       {themeConfig.templateKey === 'exhibition-trade-show' ? (
                         <>
@@ -1932,11 +1924,10 @@ export const BuilderPage: React.FC = () => {
                       key={cat.id}
                       type="button"
                       onClick={() => setActiveImageCategory(cat.id as any)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                        activeImageCategory === cat.id
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${activeImageCategory === cat.id
                           ? 'bg-[#7132f5] text-white shadow-sm'
                           : 'text-[#686b82] hover:text-[#101114]'
-                      }`}
+                        }`}
                     >
                       {cat.label}
                     </button>
@@ -2021,19 +2012,19 @@ export const BuilderPage: React.FC = () => {
                             {themeConfig.templateKey === 'music-festival'
                               ? 'Full-Width Promo CTA Banner'
                               : themeConfig.templateKey === 'education-summit'
-                              ? 'Hands-on Learning Lab / Secondary Image'
-                              : themeConfig.templateKey === 'exhibition-trade-show'
-                              ? 'Exhibition Hall Floor / Showcase Display'
-                              : 'Hero Secondary / Graphic Image'}
+                                ? 'Hands-on Learning Lab / Secondary Image'
+                                : themeConfig.templateKey === 'exhibition-trade-show'
+                                  ? 'Exhibition Hall Floor / Showcase Display'
+                                  : 'Hero Secondary / Graphic Image'}
                           </h4>
                           <p className="text-[11px] text-[#9497a9]">
                             {themeConfig.templateKey === 'music-festival'
                               ? 'Concert sunset stage visual behind secondary ticket CTA banner'
                               : themeConfig.templateKey === 'education-summit'
-                              ? 'Students engaged in collaborative research lab or classroom workshop'
-                              : themeConfig.templateKey === 'exhibition-trade-show'
-                              ? 'Interactive exhibition hall booths, networking floor, or presentation visual'
-                              : 'Featured stage auditorium / keynote visual'}
+                                ? 'Students engaged in collaborative research lab or classroom workshop'
+                                : themeConfig.templateKey === 'exhibition-trade-show'
+                                  ? 'Interactive exhibition hall booths, networking floor, or presentation visual'
+                                  : 'Featured stage auditorium / keynote visual'}
                           </p>
                         </div>
                         <span className="text-[10px] font-mono text-slate-400">1200 x 800</span>
@@ -2250,8 +2241,8 @@ export const BuilderPage: React.FC = () => {
                                 const defUrl = themeConfig.templateKey === 'music-festival'
                                   ? (DEFAULT_MUSIC_FESTIVAL_CONFIG.artists[idx % DEFAULT_MUSIC_FESTIVAL_CONFIG.artists.length]?.image || DEFAULT_MUSIC_FESTIVAL_IMAGES.feature1)
                                   : themeConfig.templateKey === 'education-summit'
-                                  ? (DEFAULT_EDUCATION_SUMMIT_CONFIG.speakers[idx % DEFAULT_EDUCATION_SUMMIT_CONFIG.speakers.length]?.avatarUrl || DEFAULT_EDUCATION_SUMMIT_IMAGES.feature1)
-                                  : DEFAULT_CONFERENCE_IMAGES.speakers[idx % DEFAULT_CONFERENCE_IMAGES.speakers.length];
+                                    ? (DEFAULT_EDUCATION_SUMMIT_CONFIG.speakers[idx % DEFAULT_EDUCATION_SUMMIT_CONFIG.speakers.length]?.avatarUrl || DEFAULT_EDUCATION_SUMMIT_IMAGES.feature1)
+                                    : DEFAULT_CONFERENCE_IMAGES.speakers[idx % DEFAULT_CONFERENCE_IMAGES.speakers.length];
                                 setSpeakers((prev) =>
                                   prev.map((s, i) => (i === idx ? { ...s, avatarUrl: defUrl } : s))
                                 );
@@ -2340,10 +2331,10 @@ export const BuilderPage: React.FC = () => {
                         {themeConfig.templateKey === 'music-festival'
                           ? 'Festival Moments Gallery (6 Photos)'
                           : themeConfig.templateKey === 'education-summit'
-                          ? 'Campus & Academic Sessions Gallery (6 Photos)'
-                          : themeConfig.templateKey === 'exhibition-trade-show'
-                          ? 'Exhibition & Trade Show Highlights Gallery (6 Photos)'
-                          : 'Event Highlights Gallery Photos (4 Photos)'}
+                            ? 'Campus & Academic Sessions Gallery (6 Photos)'
+                            : themeConfig.templateKey === 'exhibition-trade-show'
+                              ? 'Exhibition & Trade Show Highlights Gallery (6 Photos)'
+                              : 'Event Highlights Gallery Photos (4 Photos)'}
                       </h4>
                       <div className="grid grid-cols-2 gap-3">
                         {(themeConfig.templateKey === 'music-festival' ? [
@@ -2415,1894 +2406,1893 @@ export const BuilderPage: React.FC = () => {
               </div>
             )}
 
-                {/* 4. STYLE & FONTS & BUTTONS TAB */}
-                {activeTab === 'style' && (
-                  <div className="space-y-6">
-                    <div>
-                      <h3 className="text-sm font-bold text-[#101114] mb-1">Color Palette, Fonts & Button Styling</h3>
-                      <p className="text-xs text-[#9497a9]">Complete visual system customization</p>
-                    </div>
+            {/* 4. STYLE & FONTS & BUTTONS TAB */}
+            {activeTab === 'style' && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-sm font-bold text-[#101114] mb-1">Color Palette, Fonts & Button Styling</h3>
+                  <p className="text-xs text-[#9497a9]">Complete visual system customization</p>
+                </div>
 
-                    {/* Colors */}
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-2">Primary Accent Color</label>
-                      <div className="grid grid-cols-2 gap-2">
-                        {colorPresets.map((preset) => (
-                          <button
-                            key={preset.color}
-                            onClick={() => setThemeConfig({ ...themeConfig, primaryColor: preset.color })}
-                            className={`flex items-center space-x-2 p-2 rounded-xl border text-xs transition ${themeConfig.primaryColor === preset.color
-                              ? 'border-blue-400 bg-[#f0f0f5] font-semibold'
-                              : 'border-[#dedee5] hover:border-[#dedee5] text-[#9497a9]'
-                              }`}
-                          >
-                            <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: preset.color }} />
-                            <span className="text-[11px] text-[#101114] truncate">{preset.label}</span>
-                          </button>
-                        ))}
-                      </div>
-                      <div className="mt-3 flex items-center space-x-3">
-                        <input
-                          type="color"
-                          value={themeConfig.primaryColor}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, primaryColor: e.target.value })}
-                          className="w-8 h-8 rounded border border-[#dedee5] bg-transparent cursor-pointer"
-                        />
-                        <input
-                          type="text"
-                          value={themeConfig.primaryColor}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, primaryColor: e.target.value })}
-                          className="flex-1 min-w-0 max-w-[160px] px-2.5 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] font-mono text-xs text-[#101114]"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Typography */}
-                    <div className="border-t border-[#dedee5] pt-5">
-                      <label className="block text-xs font-semibold text-[#686b82] mb-2">Heading Typography Font</label>
-                      <select
-                        value={themeConfig.fontHeading}
-                        onChange={(e) => setThemeConfig({ ...themeConfig, fontHeading: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] font-medium"
+                {/* Colors */}
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-2">Primary Accent Color</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {colorPresets.map((preset) => (
+                      <button
+                        key={preset.color}
+                        onClick={() => setThemeConfig({ ...themeConfig, primaryColor: preset.color })}
+                        className={`flex items-center space-x-2 p-2 rounded-xl border text-xs transition ${themeConfig.primaryColor === preset.color
+                          ? 'border-blue-400 bg-[#f0f0f5] font-semibold'
+                          : 'border-[#dedee5] hover:border-[#dedee5] text-[#9497a9]'
+                          }`}
                       >
-                        {fontOptions.map((f) => (
-                          <option key={f.value} value={f.value}>{f.label}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    {/* Button Style */}
-                    <div className="border-t border-[#dedee5] pt-5">
-                      <label className="block text-xs font-semibold text-[#686b82] mb-2">Button Shape & Corners</label>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        {[
-                          { label: 'Pill Round', val: 'rounded-full' },
-                          { label: 'Modern Smooth', val: 'rounded-xl' },
-                          { label: 'Classic Box', val: 'rounded-md' },
-                        ].map((b) => (
-                          <button
-                            key={b.val}
-                            onClick={() => setThemeConfig({ ...themeConfig, buttonRadius: b.val })}
-                            className={`p-2.5 border text-xs text-center transition ${themeConfig.buttonRadius === b.val
-                              ? 'border-blue-500 bg-blue-950/40 text-blue-300 font-bold'
-                              : 'border-[#dedee5] bg-[#f0f0f5]/40 text-[#9497a9]'
-                              } ${b.val}`}
-                          >
-                            {b.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Section Visibility Controls */}
-                    <div className="border-t border-[#dedee5] pt-5 space-y-2.5">
-                      <label className="block text-xs font-semibold text-[#686b82]">Section Visibility Toggles</label>
-                      {[
-                        { key: 'showHero', label: 'Hero Banner Section' },
-                        { key: 'showSponsors', label: 'Sponsors & Partners Strip' },
-                        { key: 'showAbout', label: 'About & Metrics Section' },
-                        { key: 'showFeatures', label: 'The Experience You\'ll Gain' },
-                        { key: 'showSpeakers', label: 'Keynote Speakers Grid' },
-                        { key: 'showAgenda', label: 'Schedule Agenda Timetable' },
-                        { key: 'showTickets', label: 'Choose Your Ticket Pricing' },
-                        { key: 'showRegistration', label: 'Registration Pass Intake' },
-                      ].map((s) => (
-                        <label key={s.key} className="flex items-center justify-between p-2 rounded-lg bg-[#f0f0f5]/50 text-xs text-[#686b82] cursor-pointer">
-                          <span>{s.label}</span>
-                          <input
-                            type="checkbox"
-                            checked={themeConfig[s.key] !== false}
-                            onChange={(e) => setThemeConfig({ ...themeConfig, [s.key]: e.target.checked })}
-                            className="rounded border-[#dedee5] text-blue-600 focus:ring-0"
-                          />
-                        </label>
-                      ))}
-                    </div>
+                        <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: preset.color }} />
+                        <span className="text-[11px] text-[#101114] truncate">{preset.label}</span>
+                      </button>
+                    ))}
                   </div>
-                )}
+                  <div className="mt-3 flex items-center space-x-3">
+                    <input
+                      type="color"
+                      value={themeConfig.primaryColor}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, primaryColor: e.target.value })}
+                      className="w-8 h-8 rounded border border-[#dedee5] bg-transparent cursor-pointer"
+                    />
+                    <input
+                      type="text"
+                      value={themeConfig.primaryColor}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, primaryColor: e.target.value })}
+                      className="flex-1 min-w-0 max-w-[160px] px-2.5 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] font-mono text-xs text-[#101114]"
+                    />
+                  </div>
+                </div>
 
-                {/* 5. HERO SECTION EDITOR */}
-                {activeTab === 'hero' && (
-                  <div className="space-y-4">
-                    <div>
-                      <h3 className="text-sm font-bold text-[#101114] mb-1">Hero Banner Component</h3>
-                      <p className="text-xs text-[#9497a9]">Headlines, dates, backdrop photo, and call-to-actions</p>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-1">Date & Location Badge</label>
-                      <input
-                        type="text"
-                        value={themeConfig.heroBadge || ''}
-                        placeholder="25-28 November • San Francisco"
-                        onChange={(e) => setThemeConfig({ ...themeConfig, heroBadge: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-1">Hero Section Heading</label>
-                      <input
-                        type="text"
-                        value={themeConfig.heroTitle || ''}
-                        placeholder="Where Visionaries Meet the Future"
-                        onChange={(e) => setThemeConfig({ ...themeConfig, heroTitle: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-1">Hero Subtitle</label>
-                      <textarea
-                        rows={2}
-                        value={themeConfig.heroSubtitle || ''}
-                        placeholder="At the intersection of artificial intelligence, biotechnology, and deep tech innovation."
-                        onChange={(e) => setThemeConfig({ ...themeConfig, heroSubtitle: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-xs font-semibold text-[#686b82] mb-1">Primary CTA Button</label>
-                        <input
-                          type="text"
-                          value={themeConfig.heroCtaText || 'Get Tickets'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, heroCtaText: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-[#686b82] mb-1">Secondary CTA Button</label>
-                        <input
-                          type="text"
-                          value={themeConfig.secondaryCtaText || 'Watch Teaser'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, secondaryCtaText: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-1">Hero Backdrop Photography</label>
-                      <select
-                        value={themeConfig.heroBannerUrl || '/images/conference-hero-bg.jpg'}
-                        onChange={(e) => setThemeConfig({ ...themeConfig, heroBannerUrl: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                {/* Typography */}
+                <div className="border-t border-[#dedee5] pt-5">
+                  <label className="block text-xs font-semibold text-[#686b82] mb-2">Heading Typography Font</label>
+                  <select
+                    value={themeConfig.fontHeading}
+                    onChange={(e) => setThemeConfig({ ...themeConfig, fontHeading: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] font-medium"
+                  >
+                    {fontOptions.map((f) => (
+                      <option key={f.value} value={f.value}>{f.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Button Style */}
+                <div className="border-t border-[#dedee5] pt-5">
+                  <label className="block text-xs font-semibold text-[#686b82] mb-2">Button Shape & Corners</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {[
+                      { label: 'Pill Round', val: 'rounded-full' },
+                      { label: 'Modern Smooth', val: 'rounded-xl' },
+                      { label: 'Classic Box', val: 'rounded-md' },
+                    ].map((b) => (
+                      <button
+                        key={b.val}
+                        onClick={() => setThemeConfig({ ...themeConfig, buttonRadius: b.val })}
+                        className={`p-2.5 border text-xs text-center transition ${themeConfig.buttonRadius === b.val
+                          ? 'border-blue-500 bg-blue-950/40 text-blue-300 font-bold'
+                          : 'border-[#dedee5] bg-[#f0f0f5]/40 text-[#9497a9]'
+                          } ${b.val}`}
                       >
-                        <option value="/images/conference-hero-bg.jpg">Keynote Auditorium & Stage (Picture 1)</option>
-                        <option value="/images/solutions-organizer.jpg">Corporate Convention Floor (Picture 2)</option>
-                        <option value="/images/sarah-jenkins.jpg">Research Symposium Lead</option>
-                        <option value="/images/elena-rostova.jpg">Masterclass Broadcaster</option>
-                      </select>
-                    </div>
+                        {b.label}
+                      </button>
+                    ))}
                   </div>
-                )}
+                </div>
 
-                {/* 6. ABOUT & STATS EDITOR */}
-                {activeTab === 'about' && (
-                  <div className="space-y-4">
-                    <div>
-                      <h3 className="text-sm font-bold text-[#101114] mb-1">About & 4 Key Metric Counters</h3>
-                      <p className="text-xs text-[#9497a9]">Conference introduction, quote, stats, schedule dates, and contact details</p>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-1">About Section Heading (H2)</label>
+                {/* Section Visibility Controls */}
+                <div className="border-t border-[#dedee5] pt-5 space-y-2.5">
+                  <label className="block text-xs font-semibold text-[#686b82]">Section Visibility Toggles</label>
+                  {[
+                    { key: 'showHero', label: 'Hero Banner Section' },
+                    { key: 'showSponsors', label: 'Sponsors & Partners Strip' },
+                    { key: 'showAbout', label: 'About & Metrics Section' },
+                    { key: 'showFeatures', label: 'The Experience You\'ll Gain' },
+                    { key: 'showSpeakers', label: 'Keynote Speakers Grid' },
+                    { key: 'showAgenda', label: 'Schedule Agenda Timetable' },
+                    { key: 'showTickets', label: 'Choose Your Ticket Pricing' },
+                    { key: 'showRegistration', label: 'Registration Pass Intake' },
+                  ].map((s) => (
+                    <label key={s.key} className="flex items-center justify-between p-2 rounded-lg bg-[#f0f0f5]/50 text-xs text-[#686b82] cursor-pointer">
+                      <span>{s.label}</span>
                       <input
-                        type="text"
-                        value={themeConfig.aboutHeading || ''}
-                        placeholder="The Premier Gathering for Creative Minds & Design Leaders"
-                        onChange={(e) => setThemeConfig({ ...themeConfig, aboutHeading: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                        type="checkbox"
+                        checked={themeConfig[s.key] !== false}
+                        onChange={(e) => setThemeConfig({ ...themeConfig, [s.key]: e.target.checked })}
+                        className="rounded border-[#dedee5] text-blue-600 focus:ring-0"
                       />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-1">About Section Headline</label>
-                      <input
-                        type="text"
-                        value={themeConfig.aboutTitle || ''}
-                        placeholder="Empowering Next-Gen Leaders & Pioneers"
-                        onChange={(e) => setThemeConfig({ ...themeConfig, aboutTitle: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-1">About Narrative Overview</label>
-                      <textarea
-                        rows={3}
-                        value={themeConfig.aboutDescription || ''}
-                        onChange={(e) => setThemeConfig({ ...themeConfig, aboutDescription: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-1">Featured Quote</label>
-                      <textarea
-                        rows={2}
-                        value={themeConfig.aboutQuote || ''}
-                        placeholder='"Design creates culture. Culture shapes values..."'
-                        onChange={(e) => setThemeConfig({ ...themeConfig, aboutQuote: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#686b82] mb-1">Quote Author / Attribution</label>
-                      <input
-                        type="text"
-                        value={themeConfig.aboutQuoteAuthor || ''}
-                        placeholder="— Curators, Design Conference 2026"
-                        onChange={(e) => setThemeConfig({ ...themeConfig, aboutQuoteAuthor: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                      />
-                    </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
 
-                    {/* Schedule Date Labels */}
-                    <div className="pt-2 border-t border-[#dedee5]">
-                      <label className="block text-xs font-bold text-[#686b82] mb-2 uppercase tracking-wide">Schedule Display Dates</label>
-                      <div className="mb-2">
-                        <label className="block text-[10px] text-[#9497a9] mb-1">Conference Date Range (shown in Hero)</label>
-                        <input
-                          type="text"
-                          value={themeConfig.displayDates || ''}
-                          placeholder="Jul 19 – 22, 2026"
-                          onChange={(e) => setThemeConfig({ ...themeConfig, displayDates: e.target.value })}
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                        />
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {[
-                          { key: 'day1Date', label: 'Day 1 Date', placeholder: 'Jul 19, 2026' },
-                          { key: 'day2Date', label: 'Day 2 Date', placeholder: 'Jul 20, 2026' },
-                          { key: 'day3Date', label: 'Day 3 Date', placeholder: 'Jul 21, 2026' },
-                          { key: 'day4Date', label: 'Day 4 Date', placeholder: 'Jul 22, 2026' },
-                        ].map((d) => (
-                          <div key={d.key} className="p-2 rounded-lg bg-[#f0f0f5]/60 border border-[#dedee5]">
-                            <label className="block text-[10px] text-[#9497a9] mb-1">{d.label}</label>
-                            <input
-                              type="text"
-                              value={themeConfig[d.key] || ''}
-                              placeholder={d.placeholder}
-                              onChange={(e) => setThemeConfig({ ...themeConfig, [d.key]: e.target.value })}
-                              className="w-full px-2 py-1 rounded bg-white border border-[#dedee5] text-[11px] text-[#101114]"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Sponsors & Contact */}
-                    <div className="pt-2 border-t border-[#dedee5]">
-                      <label className="block text-xs font-bold text-[#686b82] mb-2 uppercase tracking-wide">Sponsors & Contact</label>
-                      <div className="mb-2">
-                        <label className="block text-[10px] text-[#9497a9] mb-1">Sponsors Section Tagline</label>
-                        <input
-                          type="text"
-                          value={themeConfig.sponsorsTagline || ''}
-                          placeholder="Trusted by over 150 organizations in more than 50 countries"
-                          onChange={(e) => setThemeConfig({ ...themeConfig, sponsorsTagline: e.target.value })}
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                        />
-                      </div>
-                      <div className="mb-2">
-                        <label className="block text-[10px] text-[#9497a9] mb-1">Contact Section Heading</label>
-                        <input
-                          type="text"
-                          value={themeConfig.contactHeading || ''}
-                          placeholder="Contact Us"
-                          onChange={(e) => setThemeConfig({ ...themeConfig, contactHeading: e.target.value })}
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                        />
-                      </div>
-                      <div className="mb-2">
-                        <label className="block text-[10px] text-[#9497a9] mb-1">Contact Section Subheading</label>
-                        <input
-                          type="text"
-                          value={themeConfig.contactSubheading || ''}
-                          placeholder="We'd love to hear from you"
-                          onChange={(e) => setThemeConfig({ ...themeConfig, contactSubheading: e.target.value })}
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                        />
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <div>
-                          <label className="block text-[10px] text-[#9497a9] mb-1">Contact Email</label>
-                          <input
-                            type="text"
-                            value={themeConfig.contactEmail || ''}
-                            placeholder="support@confera.io"
-                            onChange={(e) => setThemeConfig({ ...themeConfig, contactEmail: e.target.value })}
-                            className="w-full px-2 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] text-[#101114]"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[10px] text-[#9497a9] mb-1">Contact Phone</label>
-                          <input
-                            type="text"
-                            value={themeConfig.contactPhone || ''}
-                            placeholder="+1 (800) 555-CONF"
-                            onChange={(e) => setThemeConfig({ ...themeConfig, contactPhone: e.target.value })}
-                            className="w-full px-2 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] text-[#101114]"
-                          />
-                        </div>
-                      </div>
-                      <div className="mt-2">
-                        <label className="block text-[10px] text-[#9497a9] mb-1">Contact Location / Address</label>
-                        <input
-                          type="text"
-                          value={themeConfig.contactLocation || ''}
-                          placeholder="123 Convention Ave, San Diego, CA"
-                          onChange={(e) => setThemeConfig({ ...themeConfig, contactLocation: e.target.value })}
-                          className="w-full px-2 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] text-[#101114]"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Stats grid */}
-                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#dedee5]">
-                      <label className="col-span-2 block text-xs font-bold text-[#686b82] uppercase tracking-wide">Conference Stats</label>
-                      <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
-                        <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 01</label>
-                        <input
-                          type="text"
-                          value={themeConfig.stat1Val || '35+'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, stat1Val: e.target.value })}
-                          className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
-                        />
-                        <input
-                          type="text"
-                          value={themeConfig.stat1Label || 'Keynote Speakers'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, stat1Label: e.target.value })}
-                          className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
-                        />
-                      </div>
-                      <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
-                        <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 02</label>
-                        <input
-                          type="text"
-                          value={themeConfig.stat2Val || '1,200'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, stat2Val: e.target.value })}
-                          className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
-                        />
-                        <input
-                          type="text"
-                          value={themeConfig.stat2Label || 'Global Delegates'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, stat2Label: e.target.value })}
-                          className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
-                        />
-                      </div>
-                      <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
-                        <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 03</label>
-                        <input
-                          type="text"
-                          value={themeConfig.stat3Val || '18'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, stat3Val: e.target.value })}
-                          className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
-                        />
-                        <input
-                          type="text"
-                          value={themeConfig.stat3Label || 'Masterclasses'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, stat3Label: e.target.value })}
-                          className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
-                        />
-                      </div>
-                      <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
-                        <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 04</label>
-                        <input
-                          type="text"
-                          value={themeConfig.stat4Val || '4'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, stat4Val: e.target.value })}
-                          className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
-                        />
-                        <input
-                          type="text"
-                          value={themeConfig.stat4Label || 'Parallel Tracks'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, stat4Label: e.target.value })}
-                          className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
-                        />
-                      </div>
-                    </div>
+            {/* 5. HERO SECTION EDITOR */}
+            {activeTab === 'hero' && (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-[#101114] mb-1">Hero Banner Component</h3>
+                  <p className="text-xs text-[#9497a9]">Headlines, dates, backdrop photo, and call-to-actions</p>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Date & Location Badge</label>
+                  <input
+                    type="text"
+                    value={themeConfig.heroBadge || ''}
+                    placeholder="25-28 November • San Francisco"
+                    onChange={(e) => setThemeConfig({ ...themeConfig, heroBadge: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Hero Section Heading</label>
+                  <input
+                    type="text"
+                    value={themeConfig.heroTitle || ''}
+                    placeholder="Where Visionaries Meet the Future"
+                    onChange={(e) => setThemeConfig({ ...themeConfig, heroTitle: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Hero Subtitle</label>
+                  <textarea
+                    rows={2}
+                    value={themeConfig.heroSubtitle || ''}
+                    placeholder="At the intersection of artificial intelligence, biotechnology, and deep tech innovation."
+                    onChange={(e) => setThemeConfig({ ...themeConfig, heroSubtitle: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#686b82] mb-1">Primary CTA Button</label>
+                    <input
+                      type="text"
+                      value={themeConfig.heroCtaText || 'Get Tickets'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, heroCtaText: e.target.value })}
+                      className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
                   </div>
-                )}
+                  <div>
+                    <label className="block text-xs font-semibold text-[#686b82] mb-1">Secondary CTA Button</label>
+                    <input
+                      type="text"
+                      value={themeConfig.secondaryCtaText || 'Watch Teaser'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, secondaryCtaText: e.target.value })}
+                      className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Hero Backdrop Photography</label>
+                  <select
+                    value={themeConfig.heroBannerUrl || '/images/conference-hero-bg.jpg'}
+                    onChange={(e) => setThemeConfig({ ...themeConfig, heroBannerUrl: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  >
+                    <option value="/images/conference-hero-bg.jpg">Keynote Auditorium & Stage (Picture 1)</option>
+                    <option value="/images/solutions-organizer.jpg">Corporate Convention Floor (Picture 2)</option>
+                    <option value="/images/sarah-jenkins.jpg">Research Symposium Lead</option>
+                    <option value="/images/elena-rostova.jpg">Masterclass Broadcaster</option>
+                  </select>
+                </div>
+              </div>
+            )}
 
-                {/* 7. VALUE GAIN PILLARS */}
-                {activeTab === 'features' && (
-                  <div className="space-y-4">
-                    <div>
-                      <h3 className="text-sm font-bold text-[#101114] mb-1">
-                        {themeConfig.templateKey === 'music-festival'
-                          ? 'Festival Highlights (6 Feature Cards)'
-                          : themeConfig.templateKey === 'education-summit'
-                          ? 'Why Attend Educational Pillars (6 Feature Cards)'
-                          : themeConfig.templateKey === 'exhibition-trade-show'
-                          ? 'Why Attend Expo Pillars (6 Feature Cards)'
-                          : 'What You Will Get (4 Feature Cards)'}
-                      </h3>
-                      <p className="text-xs text-[#9497a9]">
-                        {themeConfig.templateKey === 'music-festival'
-                          ? '6 festival experience pillars (01-06) displayed on the Music Festival homepage — all editable live.'
-                          : themeConfig.templateKey === 'education-summit'
-                          ? '6 educational value cards (01-06) displayed on the Education Summit homepage — all editable live.'
-                          : themeConfig.templateKey === 'exhibition-trade-show'
-                          ? '6 exhibition value cards (01-06) displayed on the Exhibition & Trade Show homepage — all editable live.'
-                          : '4 feature cards shown in the Design Conference template — all fully editable.'}
-                      </p>
-                    </div>
-                    {(themeConfig.templateKey === 'music-festival' ? [
-                      { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'World-Class Artists' },
-                      { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Live Music Experiences' },
-                      { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Multiple Music Stages' },
-                      { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Food and Entertainment' },
-                      { num: '05', titleKey: 'feat5Title', descKey: 'feat5Desc', titleDef: 'Meet Music Lovers' },
-                      { num: '06', titleKey: 'feat6Title', descKey: 'feat6Desc', titleDef: 'VIP Sound Arenas' },
-                    ] : themeConfig.templateKey === 'education-summit' ? [
-                      { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'Interactive Learning Labs' },
-                      { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Global Academic Networking' },
-                      { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Expert Guidance & Mentorship' },
-                      { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Emerging EdTech & AI Masterclasses' },
-                      { num: '05', titleKey: 'feat5Title', descKey: 'feat5Desc', titleDef: 'Accredited Certifications' },
-                      { num: '06', titleKey: 'feat6Title', descKey: 'feat6Desc', titleDef: 'Career Development & Placement' },
-                    ] : themeConfig.templateKey === 'exhibition-trade-show' ? [
-                      { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'High-Impact Networking' },
-                      { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Global Market Sourcing' },
-                      { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Live Product Launches' },
-                      { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Executive Keynotes' },
-                      { num: '05', titleKey: 'feat5Title', descKey: 'feat5Desc', titleDef: 'B2B Matchmaking Deals' },
-                      { num: '06', titleKey: 'feat6Title', descKey: 'feat6Desc', titleDef: 'Investor Demo Day' },
-                    ] : [
-                      { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'Visionary Speakers' },
-                      { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Worldwide Events' },
-                      { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Level-up Your Skills' },
-                      { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Find Your Tribe' },
-                    ]).map((f) => (
-                      <div key={f.num} className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-2">
-                        <div className="font-bold text-xs text-lime-400">Card {f.num}</div>
+            {/* 6. ABOUT & STATS EDITOR */}
+            {activeTab === 'about' && (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-[#101114] mb-1">About & 4 Key Metric Counters</h3>
+                  <p className="text-xs text-[#9497a9]">Conference introduction, quote, stats, schedule dates, and contact details</p>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">About Section Heading (H2)</label>
+                  <input
+                    type="text"
+                    value={themeConfig.aboutHeading || ''}
+                    placeholder="The Premier Gathering for Creative Minds & Design Leaders"
+                    onChange={(e) => setThemeConfig({ ...themeConfig, aboutHeading: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">About Section Headline</label>
+                  <input
+                    type="text"
+                    value={themeConfig.aboutTitle || ''}
+                    placeholder="Empowering Next-Gen Leaders & Pioneers"
+                    onChange={(e) => setThemeConfig({ ...themeConfig, aboutTitle: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">About Narrative Overview</label>
+                  <textarea
+                    rows={3}
+                    value={themeConfig.aboutDescription || ''}
+                    onChange={(e) => setThemeConfig({ ...themeConfig, aboutDescription: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Featured Quote</label>
+                  <textarea
+                    rows={2}
+                    value={themeConfig.aboutQuote || ''}
+                    placeholder='"Design creates culture. Culture shapes values..."'
+                    onChange={(e) => setThemeConfig({ ...themeConfig, aboutQuote: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Quote Author / Attribution</label>
+                  <input
+                    type="text"
+                    value={themeConfig.aboutQuoteAuthor || ''}
+                    placeholder="— Curators, Design Conference 2026"
+                    onChange={(e) => setThemeConfig({ ...themeConfig, aboutQuoteAuthor: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+
+                {/* Schedule Date Labels */}
+                <div className="pt-2 border-t border-[#dedee5]">
+                  <label className="block text-xs font-bold text-[#686b82] mb-2 uppercase tracking-wide">Schedule Display Dates</label>
+                  <div className="mb-2">
+                    <label className="block text-[10px] text-[#9497a9] mb-1">Conference Date Range (shown in Hero)</label>
+                    <input
+                      type="text"
+                      value={themeConfig.displayDates || ''}
+                      placeholder="Jul 19 – 22, 2026"
+                      onChange={(e) => setThemeConfig({ ...themeConfig, displayDates: e.target.value })}
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {[
+                      { key: 'day1Date', label: 'Day 1 Date', placeholder: 'Jul 19, 2026' },
+                      { key: 'day2Date', label: 'Day 2 Date', placeholder: 'Jul 20, 2026' },
+                      { key: 'day3Date', label: 'Day 3 Date', placeholder: 'Jul 21, 2026' },
+                      { key: 'day4Date', label: 'Day 4 Date', placeholder: 'Jul 22, 2026' },
+                    ].map((d) => (
+                      <div key={d.key} className="p-2 rounded-lg bg-[#f0f0f5]/60 border border-[#dedee5]">
+                        <label className="block text-[10px] text-[#9497a9] mb-1">{d.label}</label>
                         <input
                           type="text"
-                          value={themeConfig[f.titleKey] || ''}
-                          placeholder={f.titleDef}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, [f.titleKey]: e.target.value })}
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
-                        />
-                        <textarea
-                          rows={2}
-                          value={themeConfig[f.descKey] || ''}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, [f.descKey]: e.target.value })}
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                          value={themeConfig[d.key] || ''}
+                          placeholder={d.placeholder}
+                          onChange={(e) => setThemeConfig({ ...themeConfig, [d.key]: e.target.value })}
+                          className="w-full px-2 py-1 rounded bg-white border border-[#dedee5] text-[11px] text-[#101114]"
                         />
                       </div>
                     ))}
                   </div>
-                )}
+                </div>
 
-                {/* 8. TICKET PACKAGES */}
-                {activeTab === 'tickets' && (
-                  <div className="space-y-4">
+                {/* Sponsors & Contact */}
+                <div className="pt-2 border-t border-[#dedee5]">
+                  <label className="block text-xs font-bold text-[#686b82] mb-2 uppercase tracking-wide">Sponsors & Contact</label>
+                  <div className="mb-2">
+                    <label className="block text-[10px] text-[#9497a9] mb-1">Sponsors Section Tagline</label>
+                    <input
+                      type="text"
+                      value={themeConfig.sponsorsTagline || ''}
+                      placeholder="Trusted by over 150 organizations in more than 50 countries"
+                      onChange={(e) => setThemeConfig({ ...themeConfig, sponsorsTagline: e.target.value })}
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                  </div>
+                  <div className="mb-2">
+                    <label className="block text-[10px] text-[#9497a9] mb-1">Contact Section Heading</label>
+                    <input
+                      type="text"
+                      value={themeConfig.contactHeading || ''}
+                      placeholder="Contact Us"
+                      onChange={(e) => setThemeConfig({ ...themeConfig, contactHeading: e.target.value })}
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                  </div>
+                  <div className="mb-2">
+                    <label className="block text-[10px] text-[#9497a9] mb-1">Contact Section Subheading</label>
+                    <input
+                      type="text"
+                      value={themeConfig.contactSubheading || ''}
+                      placeholder="We'd love to hear from you"
+                      onChange={(e) => setThemeConfig({ ...themeConfig, contactSubheading: e.target.value })}
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-[#101114] mb-1">Ticket Tiers & Pricing</h3>
-                      <p className="text-xs text-[#9497a9]">Configure pass tiers, pricing, and perks. Enter perks as a comma-separated list (e.g. "All 4 days, VIP lounge, Dinner invite")</p>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="font-bold text-xs text-[#686b82]">Tier 1 (Standard Pass)</span>
-                        <input
-                          type="text"
-                          value={themeConfig.tier1Price || '$149'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, tier1Price: e.target.value })}
-                          className="w-20 px-2 py-0.5 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114] text-right"
-                        />
-                      </div>
+                      <label className="block text-[10px] text-[#9497a9] mb-1">Contact Email</label>
                       <input
                         type="text"
-                        value={themeConfig.tier1Name || 'Standard Pass'}
-                        onChange={(e) => setThemeConfig({ ...themeConfig, tier1Name: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
-                      />
-                      <input
-                        type="text"
-                        value={themeConfig.tier1Perks || ''}
-                        onChange={(e) => setThemeConfig({ ...themeConfig, tier1Perks: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                        value={themeConfig.contactEmail || ''}
+                        placeholder="support@confera.io"
+                        onChange={(e) => setThemeConfig({ ...themeConfig, contactEmail: e.target.value })}
+                        className="w-full px-2 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] text-[#101114]"
                       />
                     </div>
-
-                    <div className="p-3.5 rounded-xl bg-lime-950/30 border border-lime-700/60 space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="font-bold text-xs text-lime-400">Tier 2 (Featured VIP)</span>
-                        <input
-                          type="text"
-                          value={themeConfig.tier2Price || '$249'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, tier2Price: e.target.value })}
-                          className="w-20 px-2 py-0.5 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-lime-400 text-right"
-                        />
-                      </div>
+                    <div>
+                      <label className="block text-[10px] text-[#9497a9] mb-1">Contact Phone</label>
                       <input
                         type="text"
-                        value={themeConfig.tier2Name || 'VIP Delegate'}
-                        onChange={(e) => setThemeConfig({ ...themeConfig, tier2Name: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114] font-semibold"
-                      />
-                      <input
-                        type="text"
-                        value={themeConfig.tier2Perks || ''}
-                        onChange={(e) => setThemeConfig({ ...themeConfig, tier2Perks: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
-                      />
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="font-bold text-xs text-[#686b82]">Tier 3 (All-Access Executive)</span>
-                        <input
-                          type="text"
-                          value={themeConfig.tier3Price || '$399'}
-                          onChange={(e) => setThemeConfig({ ...themeConfig, tier3Price: e.target.value })}
-                          className="w-20 px-2 py-0.5 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114] text-right"
-                        />
-                      </div>
-                      <input
-                        type="text"
-                        value={themeConfig.tier3Name || 'All-Access Executive'}
-                        onChange={(e) => setThemeConfig({ ...themeConfig, tier3Name: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
-                      />
-                      <input
-                        type="text"
-                        value={themeConfig.tier3Perks || ''}
-                        onChange={(e) => setThemeConfig({ ...themeConfig, tier3Perks: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                        value={themeConfig.contactPhone || ''}
+                        placeholder="+1 (800) 555-CONF"
+                        onChange={(e) => setThemeConfig({ ...themeConfig, contactPhone: e.target.value })}
+                        className="w-full px-2 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] text-[#101114]"
                       />
                     </div>
                   </div>
-                )}
-
-                {/* 9. SPEAKERS */}
-                {activeTab === 'speakers' && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#101114]">Keynote Speakers</h3>
-                        <p className="text-xs text-[#9497a9]">Manage speaker directory, bios, and portraits</p>
-                      </div>
-                      <button
-                        onClick={() => setShowAddSpeaker(true)}
-                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[#101114] text-xs font-semibold"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Add Speaker</span>
-                      </button>
-                    </div>
-
-                    {speakers.length === 0 ? (
-                      <div className="py-12 text-center text-[#686b82] text-xs">No speakers added yet.</div>
-                    ) : (
-                      <div className="space-y-3">
-                        {speakers.map((sp: any) => (
-                          <div
-                            key={sp.id}
-                            className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60"
-                          >
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center space-x-3">
-                                {/* Avatar with clickable upload overlay */}
-                                <div className="relative group/avatar flex-shrink-0">
-                                  <img
-                                    src={sp.avatarUrl || '/images/sarah-jenkins.jpg'}
-                                    alt={sp.name}
-                                    className="w-12 h-12 rounded-full object-cover ring-2 ring-[#dedee5] group-hover/avatar:ring-blue-500 transition"
-                                  />
-                                  {/* Upload overlay on avatar hover */}
-                                  <label
-                                    htmlFor={`avatar-upload-${sp.id}`}
-                                    className="absolute inset-0 rounded-full bg-black/60 flex items-center justify-center cursor-pointer opacity-0 group-hover/avatar:opacity-100 transition"
-                                    title="Click to change photo"
-                                  >
-                                    {speakerUploadLoading === sp.id ? (
-                                      <Loader2 className="w-4 h-4 text-[#101114] animate-spin" />
-                                    ) : (
-                                      <Camera className="w-4 h-4 text-[#101114]" />
-                                    )}
-                                  </label>
-                                  <input
-                                    id={`avatar-upload-${sp.id}`}
-                                    type="file"
-                                    accept="image/png,image/jpg,image/jpeg,image/webp,image/gif"
-                                    className="hidden"
-                                    onChange={async (e) => {
-                                      const file = e.target.files?.[0];
-                                      if (!file || !tenantId) return;
-                                      setSpeakerUploadLoading(sp.id);
-                                      try {
-                                        const uploaded = await uploadTenantImage(tenantId, file, {
-                                          context: 'SPEAKER',
-                                          oldPublicId: sp.avatarPublicId,
-                                        });
-                                        await handleUpdateSpeakerPhoto(sp.id, uploaded.url, uploaded.publicId);
-                                      } catch (err: any) {
-                                        alert(err.response?.data?.message || err.message || 'Failed to upload speaker photo');
-                                      } finally {
-                                        setSpeakerUploadLoading(null);
-                                        e.target.value = '';
-                                      }
-                                    }}
-                                  />
-                                </div>
-                                <div>
-                                  <div className="font-bold text-[#101114] text-xs">{sp.name}</div>
-                                  <div className="text-[11px] text-blue-400">{sp.roleTitle}</div>
-                                  <div className="text-[10px] text-[#9497a9]">{sp.company}</div>
-                                  <div className="text-[10px] text-[#686b82] mt-0.5 italic">Hover avatar to change photo</div>
-                                </div>
-                              </div>
-                              <div className="flex items-center space-x-1">
-                                <button
-                                  onClick={() => setEditingSpeaker({ ...sp })}
-                                  className="p-1.5 text-[#9497a9] hover:text-blue-400 rounded-lg hover:bg-[#e8e8f0]/50"
-                                  title="Edit speaker details"
-                                >
-                                  <Edit3 className="w-4 h-4" />
-                                </button>
-                                <button
-                                  onClick={() => handleDeleteSpeaker(sp.id)}
-                                  className="p-1.5 text-[#9497a9] hover:text-red-400 rounded-lg hover:bg-[#e8e8f0]/50"
-                                  title="Remove speaker"
-                                >
-                                  <Trash2 className="w-4 h-4" />
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                  <div className="mt-2">
+                    <label className="block text-[10px] text-[#9497a9] mb-1">Contact Location / Address</label>
+                    <input
+                      type="text"
+                      value={themeConfig.contactLocation || ''}
+                      placeholder="123 Convention Ave, San Diego, CA"
+                      onChange={(e) => setThemeConfig({ ...themeConfig, contactLocation: e.target.value })}
+                      className="w-full px-2 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] text-[#101114]"
+                    />
                   </div>
-                )}
+                </div>
 
-                {/* 10. AGENDA */}
-                {activeTab === 'agenda' && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#101114]">Timetable & Schedule Agenda</h3>
-                        <p className="text-xs text-[#9497a9]">Track numbered sessions (01, 02, 03...)</p>
-                      </div>
-                      <button
-                        onClick={() => setShowAddSession(true)}
-                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[#101114] text-xs font-semibold"
+                {/* Stats grid */}
+                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#dedee5]">
+                  <label className="col-span-2 block text-xs font-bold text-[#686b82] uppercase tracking-wide">Conference Stats</label>
+                  <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
+                    <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 01</label>
+                    <input
+                      type="text"
+                      value={themeConfig.stat1Val || '35+'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, stat1Val: e.target.value })}
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
+                    />
+                    <input
+                      type="text"
+                      value={themeConfig.stat1Label || 'Keynote Speakers'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, stat1Label: e.target.value })}
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
+                    />
+                  </div>
+                  <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
+                    <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 02</label>
+                    <input
+                      type="text"
+                      value={themeConfig.stat2Val || '1,200'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, stat2Val: e.target.value })}
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
+                    />
+                    <input
+                      type="text"
+                      value={themeConfig.stat2Label || 'Global Delegates'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, stat2Label: e.target.value })}
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
+                    />
+                  </div>
+                  <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
+                    <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 03</label>
+                    <input
+                      type="text"
+                      value={themeConfig.stat3Val || '18'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, stat3Val: e.target.value })}
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
+                    />
+                    <input
+                      type="text"
+                      value={themeConfig.stat3Label || 'Masterclasses'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, stat3Label: e.target.value })}
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
+                    />
+                  </div>
+                  <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
+                    <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 04</label>
+                    <input
+                      type="text"
+                      value={themeConfig.stat4Val || '4'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, stat4Val: e.target.value })}
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
+                    />
+                    <input
+                      type="text"
+                      value={themeConfig.stat4Label || 'Parallel Tracks'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, stat4Label: e.target.value })}
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 7. VALUE GAIN PILLARS */}
+            {activeTab === 'features' && (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-[#101114] mb-1">
+                    {themeConfig.templateKey === 'music-festival'
+                      ? 'Festival Highlights (6 Feature Cards)'
+                      : themeConfig.templateKey === 'education-summit'
+                        ? 'Why Attend Educational Pillars (6 Feature Cards)'
+                        : themeConfig.templateKey === 'exhibition-trade-show'
+                          ? 'Why Attend Expo Pillars (6 Feature Cards)'
+                          : 'What You Will Get (4 Feature Cards)'}
+                  </h3>
+                  <p className="text-xs text-[#9497a9]">
+                    {themeConfig.templateKey === 'music-festival'
+                      ? '6 festival experience pillars (01-06) displayed on the Music Festival homepage — all editable live.'
+                      : themeConfig.templateKey === 'education-summit'
+                        ? '6 educational value cards (01-06) displayed on the Education Summit homepage — all editable live.'
+                        : themeConfig.templateKey === 'exhibition-trade-show'
+                          ? '6 exhibition value cards (01-06) displayed on the Exhibition & Trade Show homepage — all editable live.'
+                          : '4 feature cards shown in the Design Conference template — all fully editable.'}
+                  </p>
+                </div>
+                {(themeConfig.templateKey === 'music-festival' ? [
+                  { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'World-Class Artists' },
+                  { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Live Music Experiences' },
+                  { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Multiple Music Stages' },
+                  { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Food and Entertainment' },
+                  { num: '05', titleKey: 'feat5Title', descKey: 'feat5Desc', titleDef: 'Meet Music Lovers' },
+                  { num: '06', titleKey: 'feat6Title', descKey: 'feat6Desc', titleDef: 'VIP Sound Arenas' },
+                ] : themeConfig.templateKey === 'education-summit' ? [
+                  { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'Interactive Learning Labs' },
+                  { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Global Academic Networking' },
+                  { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Expert Guidance & Mentorship' },
+                  { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Emerging EdTech & AI Masterclasses' },
+                  { num: '05', titleKey: 'feat5Title', descKey: 'feat5Desc', titleDef: 'Accredited Certifications' },
+                  { num: '06', titleKey: 'feat6Title', descKey: 'feat6Desc', titleDef: 'Career Development & Placement' },
+                ] : themeConfig.templateKey === 'exhibition-trade-show' ? [
+                  { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'High-Impact Networking' },
+                  { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Global Market Sourcing' },
+                  { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Live Product Launches' },
+                  { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Executive Keynotes' },
+                  { num: '05', titleKey: 'feat5Title', descKey: 'feat5Desc', titleDef: 'B2B Matchmaking Deals' },
+                  { num: '06', titleKey: 'feat6Title', descKey: 'feat6Desc', titleDef: 'Investor Demo Day' },
+                ] : [
+                  { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'Visionary Speakers' },
+                  { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Worldwide Events' },
+                  { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Level-up Your Skills' },
+                  { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Find Your Tribe' },
+                ]).map((f) => (
+                  <div key={f.num} className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-2">
+                    <div className="font-bold text-xs text-lime-400">Card {f.num}</div>
+                    <input
+                      type="text"
+                      value={themeConfig[f.titleKey] || ''}
+                      placeholder={f.titleDef}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, [f.titleKey]: e.target.value })}
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                    <textarea
+                      rows={2}
+                      value={themeConfig[f.descKey] || ''}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, [f.descKey]: e.target.value })}
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* 8. TICKET PACKAGES */}
+            {activeTab === 'tickets' && (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-[#101114] mb-1">Ticket Tiers & Pricing</h3>
+                  <p className="text-xs text-[#9497a9]">Configure pass tiers, pricing, and perks. Enter perks as a comma-separated list (e.g. "All 4 days, VIP lounge, Dinner invite")</p>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-xs text-[#686b82]">Tier 1 (Standard Pass)</span>
+                    <input
+                      type="text"
+                      value={themeConfig.tier1Price || '$149'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, tier1Price: e.target.value })}
+                      className="w-20 px-2 py-0.5 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114] text-right"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={themeConfig.tier1Name || 'Standard Pass'}
+                    onChange={(e) => setThemeConfig({ ...themeConfig, tier1Name: e.target.value })}
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                  <input
+                    type="text"
+                    value={themeConfig.tier1Perks || ''}
+                    onChange={(e) => setThemeConfig({ ...themeConfig, tier1Perks: e.target.value })}
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                  />
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-lime-950/30 border border-lime-700/60 space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-xs text-lime-400">Tier 2 (Featured VIP)</span>
+                    <input
+                      type="text"
+                      value={themeConfig.tier2Price || '$249'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, tier2Price: e.target.value })}
+                      className="w-20 px-2 py-0.5 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-lime-400 text-right"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={themeConfig.tier2Name || 'VIP Delegate'}
+                    onChange={(e) => setThemeConfig({ ...themeConfig, tier2Name: e.target.value })}
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114] font-semibold"
+                  />
+                  <input
+                    type="text"
+                    value={themeConfig.tier2Perks || ''}
+                    onChange={(e) => setThemeConfig({ ...themeConfig, tier2Perks: e.target.value })}
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                  />
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-xs text-[#686b82]">Tier 3 (All-Access Executive)</span>
+                    <input
+                      type="text"
+                      value={themeConfig.tier3Price || '$399'}
+                      onChange={(e) => setThemeConfig({ ...themeConfig, tier3Price: e.target.value })}
+                      className="w-20 px-2 py-0.5 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114] text-right"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={themeConfig.tier3Name || 'All-Access Executive'}
+                    onChange={(e) => setThemeConfig({ ...themeConfig, tier3Name: e.target.value })}
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                  <input
+                    type="text"
+                    value={themeConfig.tier3Perks || ''}
+                    onChange={(e) => setThemeConfig({ ...themeConfig, tier3Perks: e.target.value })}
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* 9. SPEAKERS */}
+            {activeTab === 'speakers' && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#101114]">Keynote Speakers</h3>
+                    <p className="text-xs text-[#9497a9]">Manage speaker directory, bios, and portraits</p>
+                  </div>
+                  <button
+                    onClick={() => setShowAddSpeaker(true)}
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[#101114] text-xs font-semibold"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Speaker</span>
+                  </button>
+                </div>
+
+                {speakers.length === 0 ? (
+                  <div className="py-12 text-center text-[#686b82] text-xs">No speakers added yet.</div>
+                ) : (
+                  <div className="space-y-3">
+                    {speakers.map((sp: any) => (
+                      <div
+                        key={sp.id}
+                        className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60"
                       >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Add Session</span>
-                      </button>
-                    </div>
-
-                    {sessions.length === 0 ? (
-                      <div className="py-12 text-center text-[#686b82] text-xs">No sessions programmed yet.</div>
-                    ) : (
-                      <div className="space-y-2.5">
-                        {sessions.map((se, idx) => (
-                          <div
-                            key={se.id}
-                            className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60 flex items-start justify-between"
-                          >
-                            <div className="flex items-start space-x-3">
-                              <span className="w-6 h-6 rounded bg-lime-400 text-black font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
-                                {idx < 9 ? `0${idx + 1}` : idx + 1}
-                              </span>
-                              <div>
-                                <div className="font-bold text-[#101114] text-xs">{se.title}</div>
-                                <div className="text-[11px] text-[#9497a9] mt-0.5 flex items-center space-x-2">
-                                  <span className="text-lime-400 font-mono">{se.track || 'Day 01'}</span>
-                                  <span>&bull;</span>
-                                  <span>{se.room || 'Main Hall'}</span>
-                                  <span>&bull;</span>
-                                  <span>{new Date(se.startAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                                </div>
-                              </div>
-                            </div>
-                            <div className="flex items-center space-x-1 shrink-0">
-                              <button
-                                onClick={() => {
-                                  const toLocal = (iso?: string) => {
-                                    if (!iso) return '2026-11-25T09:00';
-                                    const d = new Date(iso);
-                                    if (Number.isNaN(d.getTime())) return '2026-11-25T09:00';
-                                    const pad = (n: number) => String(n).padStart(2, '0');
-                                    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-                                  };
-                                  setEditingSession({
-                                    ...se,
-                                    startAt: toLocal(se.startAt),
-                                    endAt: toLocal(se.endAt),
-                                  });
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-3">
+                            {/* Avatar with clickable upload overlay */}
+                            <div className="relative group/avatar flex-shrink-0">
+                              <img
+                                src={sp.avatarUrl || '/images/sarah-jenkins.jpg'}
+                                alt={sp.name}
+                                className="w-12 h-12 rounded-full object-cover ring-2 ring-[#dedee5] group-hover/avatar:ring-blue-500 transition"
+                              />
+                              {/* Upload overlay on avatar hover */}
+                              <label
+                                htmlFor={`avatar-upload-${sp.id}`}
+                                className="absolute inset-0 rounded-full bg-black/60 flex items-center justify-center cursor-pointer opacity-0 group-hover/avatar:opacity-100 transition"
+                                title="Click to change photo"
+                              >
+                                {speakerUploadLoading === sp.id ? (
+                                  <Loader2 className="w-4 h-4 text-[#101114] animate-spin" />
+                                ) : (
+                                  <Camera className="w-4 h-4 text-[#101114]" />
+                                )}
+                              </label>
+                              <input
+                                id={`avatar-upload-${sp.id}`}
+                                type="file"
+                                accept="image/png,image/jpg,image/jpeg,image/webp,image/gif"
+                                className="hidden"
+                                onChange={async (e) => {
+                                  const file = e.target.files?.[0];
+                                  if (!file || !tenantId) return;
+                                  setSpeakerUploadLoading(sp.id);
+                                  try {
+                                    const uploaded = await uploadTenantImage(tenantId, file, {
+                                      context: 'SPEAKER',
+                                      oldPublicId: sp.avatarPublicId,
+                                    });
+                                    await handleUpdateSpeakerPhoto(sp.id, uploaded.url, uploaded.publicId);
+                                  } catch (err: any) {
+                                    alert(err.response?.data?.message || err.message || 'Failed to upload speaker photo');
+                                  } finally {
+                                    setSpeakerUploadLoading(null);
+                                    e.target.value = '';
+                                  }
                                 }}
-                                className="p-1.5 text-[#9497a9] hover:text-blue-500 rounded-lg hover:bg-[#e8e8f0]/50"
-                                title="Edit session"
-                              >
-                                <Edit3 className="w-4 h-4" />
-                              </button>
-                              <button
-                                onClick={() => handleDeleteSession(se.id)}
-                                className="p-1.5 text-[#9497a9] hover:text-red-400 rounded-lg hover:bg-[#e8e8f0]/50"
-                                title="Delete session"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
+                              />
+                            </div>
+                            <div>
+                              <div className="font-bold text-[#101114] text-xs">{sp.name}</div>
+                              <div className="text-[11px] text-blue-400">{sp.roleTitle}</div>
+                              <div className="text-[10px] text-[#9497a9]">{sp.company}</div>
+                              <div className="text-[10px] text-[#686b82] mt-0.5 italic">Hover avatar to change photo</div>
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* 11. SPONSORS */}
-                {activeTab === 'sponsors' && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#101114]">Powered by Our Sponsors</h3>
-                        <p className="text-xs text-[#9497a9]">Add corporate brand partners</p>
-                      </div>
-                      <button
-                        onClick={() => setShowAddSponsor(true)}
-                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[#101114] text-xs font-semibold"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Add Sponsor</span>
-                      </button>
-                    </div>
-
-                    {sponsors.length === 0 ? (
-                      <div className="py-12 text-center text-[#686b82] text-xs">No sponsors listed yet.</div>
-                    ) : (
-                      <div className="space-y-2.5">
-                        {sponsors.map((sp) => (
-                          <div
-                            key={sp.id}
-                            className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60 flex items-center justify-between"
-                          >
-                            <div className="flex items-center space-x-3">
-                              <div className="w-8 h-8 rounded-lg bg-[#e8e8f0] flex items-center justify-center font-bold text-xs text-[#101114]">
-                                {sp.name[0]}
-                              </div>
-                              <div>
-                                <div className="font-bold text-[#101114] text-xs">{sp.name}</div>
-                                <span className="text-[10px] font-semibold text-amber-400 uppercase tracking-wider">
-                                  {sp.tier} Tier
-                                </span>
-                              </div>
-                            </div>
+                          <div className="flex items-center space-x-1">
                             <button
-                              onClick={() => handleDeleteSponsor(sp.id)}
+                              onClick={() => setEditingSpeaker({ ...sp })}
+                              className="p-1.5 text-[#9497a9] hover:text-blue-400 rounded-lg hover:bg-[#e8e8f0]/50"
+                              title="Edit speaker details"
+                            >
+                              <Edit3 className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() => handleDeleteSpeaker(sp.id)}
                               className="p-1.5 text-[#9497a9] hover:text-red-400 rounded-lg hover:bg-[#e8e8f0]/50"
+                              title="Remove speaker"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* 11.5. EXHIBITORS & TRADE BOOTHS TAB */}
-                {activeTab === 'exhibitors' && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#101114]">Exhibitor Directory & Stands</h3>
-                        <p className="text-xs text-[#9497a9]">
-                          Manage trade show booths, pavilion partners, and review incoming booth applications
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => setShowAddExhibitor(true)}
-                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#FF6B00] hover:bg-[#e05e00] text-white text-xs font-semibold shadow-sm transition"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Add Exhibitor</span>
-                      </button>
-                    </div>
-
-                    {/* Stats Strip */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <span className="block font-bold text-slate-900 text-sm">{exhibitorCounts.total || exhibitors.length}</span>
-                        <span className="text-[10px] text-slate-500 font-semibold uppercase">Total</span>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
-                        <span className="block font-bold text-emerald-900 text-sm">
-                          {exhibitorCounts.approved || exhibitors.filter(e => e.status === 'APPROVED').length}
-                        </span>
-                        <span className="text-[10px] font-semibold uppercase">Approved</span>
-                      </div>
-                      <div className={`p-2.5 rounded-xl border text-xs ${exhibitorCounts.pending > 0
-                        ? 'bg-amber-50 border-amber-300 text-amber-900 font-bold'
-                        : 'bg-slate-50 border-slate-200 text-slate-600'
-                        }`}>
-                        <span className="block font-bold text-sm">
-                          {exhibitorCounts.pending || exhibitors.filter(e => e.status === 'PENDING').length}
-                        </span>
-                        <span className="text-[10px] font-semibold uppercase">Pending</span>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600">
-                        <span className="block font-bold text-slate-800 text-sm">
-                          {exhibitorCounts.rejected || exhibitors.filter(e => e.status === 'REJECTED').length}
-                        </span>
-                        <span className="text-[10px] font-semibold uppercase">Rejected</span>
-                      </div>
-                    </div>
-
-                    {/* Search and Filters */}
-                    <div className="space-y-2">
-                      <div className="relative">
-                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9497a9]" />
-                        <input
-                          type="text"
-                          value={searchExhibitor}
-                          onChange={(e) => setSearchExhibitor(e.target.value)}
-                          placeholder="Search exhibitors by company, booth, category, rep name..."
-                          className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1 text-[11px]">
-                        <div className="flex items-center space-x-1">
-                          {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((st) => (
-                            <button
-                              key={st}
-                              onClick={() => setExhibitorStatusFilter(st)}
-                              className={`px-2.5 py-1 rounded-lg font-semibold transition whitespace-nowrap ${exhibitorStatusFilter === st
-                                ? 'bg-[#FF6B00] text-white shadow-sm'
-                                : 'bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0]'
-                                }`}
-                            >
-                              {st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}
-                              {st === 'PENDING' && exhibitorCounts.pending > 0 && ` (${exhibitorCounts.pending})`}
-                            </button>
-                          ))}
                         </div>
-
-                        <select
-                          value={exhibitorCategoryFilter}
-                          onChange={(e) => setExhibitorCategoryFilter(e.target.value)}
-                          className="px-2.5 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] font-semibold text-slate-700 focus:outline-none shrink-0"
-                        >
-                          <option value="ALL">All Sectors</option>
-                          <option value="Robotics">Robotics & Automation</option>
-                          <option value="CleanTech">CleanTech & Energy</option>
-                          <option value="Enterprise AI">Enterprise AI & Cloud</option>
-                          <option value="IoT">IoT & Manufacturing</option>
-                          <option value="MedTech">Healthcare & MedTech</option>
-                          <option value="SupplyChain">Supply Chain & Logistics</option>
-                          <option value="GENERAL">General Trade</option>
-                        </select>
                       </div>
-                    </div>
-
-                    {/* Exhibitor Cards List */}
-                    {filteredExhibitorsList.length === 0 ? (
-                      <div className="text-center py-12 bg-slate-50/70 border border-dashed border-slate-200 rounded-xl p-6">
-                        <Store className="w-8 h-8 mx-auto text-slate-300 mb-2" />
-                        <p className="text-xs font-semibold text-slate-700">No exhibitors match your criteria</p>
-                        <p className="text-[11px] text-slate-400 mt-0.5">
-                          Click "Add Exhibitor" above or approve incoming booth applications.
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="space-y-2.5">
-                        {filteredExhibitorsList.map((ex) => {
-                          const isPending = ex.status === 'PENDING';
-                          const isApproved = ex.status === 'APPROVED';
-                          return (
-                            <div
-                              key={ex.id}
-                              className={`p-3.5 rounded-xl border transition text-xs ${isPending
-                                ? 'bg-amber-50/40 border-amber-200/90 shadow-sm'
-                                : isApproved
-                                  ? 'bg-white border-slate-200'
-                                  : 'bg-red-50/30 border-red-200/60'
-                                }`}
-                            >
-                              <div className="flex items-start justify-between gap-2 mb-2">
-                                <div className="flex items-start space-x-3">
-                                  <div className="w-10 h-10 rounded-xl bg-orange-100/80 border border-orange-200/60 flex items-center justify-center font-bold text-sm text-[#FF6B00] shrink-0 overflow-hidden">
-                                    {ex.logoUrl ? (
-                                      <img src={ex.logoUrl} alt={ex.companyName} className="w-full h-full object-cover" />
-                                    ) : (
-                                      ex.companyName?.substring(0, 2).toUpperCase() || 'EX'
-                                    )}
-                                  </div>
-                                  <div>
-                                    <div className="flex items-center space-x-2">
-                                      <span className="font-bold text-[#101114] text-xs">{ex.companyName}</span>
-                                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold text-[10px]">
-                                        {ex.category || 'General'}
-                                      </span>
-                                    </div>
-                                    <div className="text-[11px] text-[#686b82] mt-0.5">
-                                      Rep: <span className="font-medium text-slate-900">{ex.name}</span> &bull; {ex.email}
-                                    </div>
-                                    {(ex.boothNumber || ex.hall) && (
-                                      <div className="text-[10px] font-mono text-orange-600 mt-0.5">
-                                        📍 {ex.boothNumber || 'Booth Pending'} {ex.hall ? `(${ex.hall})` : ''}
-                                      </div>
-                                    )}
-                                  </div>
-                                </div>
-
-                                <div className="text-right shrink-0">
-                                  <span
-                                    className={`inline-block px-2 py-0.5 rounded-md font-semibold text-[10px] uppercase tracking-wide ${isPending
-                                      ? 'bg-amber-100 text-amber-800 animate-pulse'
-                                      : isApproved
-                                        ? 'bg-emerald-100 text-emerald-800'
-                                        : 'bg-red-100 text-red-800'
-                                      }`}
-                                  >
-                                    {ex.status}
-                                  </span>
-                                  <div className="text-[10px] text-[#9497a9] mt-0.5">
-                                    {ex.createdAt ? new Date(ex.createdAt).toLocaleDateString() : ''}
-                                  </div>
-                                </div>
-                              </div>
-
-                              {ex.description && (
-                                <p className="text-slate-600 text-[11px] line-clamp-2 leading-relaxed mb-2.5">
-                                  {ex.description}
-                                </p>
-                              )}
-
-                              {/* Card Action Toolbar */}
-                              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
-                                <div className="flex items-center space-x-2">
-                                  <button
-                                    onClick={() => setSelectedExhibitorDetails(ex)}
-                                    className="font-semibold text-[#FF6B00] hover:underline inline-flex items-center space-x-1"
-                                  >
-                                    <Eye className="w-3 h-3" />
-                                    <span>Details</span>
-                                  </button>
-                                  <button
-                                    onClick={() => setEditingExhibitor({ ...ex })}
-                                    className="font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center space-x-1"
-                                  >
-                                    <Edit3 className="w-3 h-3" />
-                                    <span>Edit</span>
-                                  </button>
-                                </div>
-
-                                <div className="flex items-center space-x-1.5">
-                                  {isPending && (
-                                    <>
-                                      <button
-                                        onClick={() => handleUpdateExhibitorStatus(ex.id, 'APPROVED')}
-                                        className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-[10px] shadow-sm transition"
-                                      >
-                                        Approve
-                                      </button>
-                                      <button
-                                        onClick={() => handleUpdateExhibitorStatus(ex.id, 'REJECTED')}
-                                        className="px-2 py-1 rounded-lg bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 font-semibold text-[10px] transition"
-                                      >
-                                        Reject
-                                      </button>
-                                    </>
-                                  )}
-                                  {!isPending && (
-                                    <select
-                                      value={ex.status}
-                                      onChange={(e) => handleUpdateExhibitorStatus(ex.id, e.target.value)}
-                                      className="px-2 py-1 bg-[#f0f0f5] border border-slate-200 rounded-lg text-[10px] font-semibold text-slate-700 focus:outline-none"
-                                    >
-                                      <option value="APPROVED">Approved</option>
-                                      <option value="PENDING">Pending</option>
-                                      <option value="REJECTED">Rejected</option>
-                                    </select>
-                                  )}
-                                  <button
-                                    onClick={() => handleDeleteExhibitor(ex.id)}
-                                    className="p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
-                                    title="Remove Exhibitor"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
+                    ))}
                   </div>
-                )}
-
-                {/* 12. ATTENDEES ROSTER */}
-                {activeTab === 'attendees' && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#101114]">Attendee Roster & Passes</h3>
-                        <p className="text-xs text-[#9497a9]">
-                          {regStats.checkedIn} of {regStats.total} checked in
-                        </p>
-                      </div>
-                      <button
-                        onClick={handleExportCsv}
-                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#f0f0f5] hover:bg-[#e8e8f0] text-[#101114] text-xs font-semibold border border-[#dedee5]"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Export CSV</span>
-                      </button>
-                    </div>
-
-                    <div className="relative">
-                      <Search className="w-4 h-4 text-[#9497a9] absolute left-3 top-2.5" />
-                      <input
-                        type="text"
-                        value={searchAttendee}
-                        onChange={(e) => setSearchAttendee(e.target.value)}
-                        placeholder="Search attendee, ticket code, or email..."
-                        className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-slate-400 focus:outline-none"
-                      />
-                    </div>
-
-                    {filteredRegistrations.length === 0 ? (
-                      <div className="py-12 text-center text-[#686b82] text-xs">No registrations found.</div>
-                    ) : (
-                      <div className="space-y-2">
-                        {filteredRegistrations.map((reg) => (
-                          <div
-                            key={reg.id}
-                            className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60 flex items-center justify-between text-xs"
-                          >
-                            <div>
-                              <div className="font-bold text-[#101114]">{reg.attendeeName}</div>
-                              <div className="text-[11px] text-[#9497a9]">{reg.attendeeEmail}</div>
-                              <div className="text-[10px] font-mono text-lime-400 mt-0.5">{reg.ticketCode}</div>
-                            </div>
-                            <button
-                              onClick={() => handleToggleCheckIn(reg.id, reg.checkedIn)}
-                              className={`px-3 py-1.5 rounded-lg font-semibold text-[11px] transition ${reg.checkedIn
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-[#e8e8f0] text-[#686b82] hover:bg-blue-600 hover:text-white'
-                                }`}
-                            >
-                              {reg.checkedIn ? 'Checked In' : 'Check In'}
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* 14. CONTACT INQUIRIES TAB */}
-                {activeTab === 'inquiries' && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#101114]">Website Inquiries</h3>
-                        <p className="text-xs text-[#9497a9]">
-                          Manage messages submitted through your website's contact form
-                        </p>
-                      </div>
-                      <div className="flex items-center space-x-1.5 text-[11px]">
-                        <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">
-                          Total: {contactMessages.length}
-                        </span>
-                        {unreadContactsCount > 0 && (
-                          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold animate-pulse">
-                            {unreadContactsCount} Unread
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Search & Status Filters */}
-                    <div className="space-y-2">
-                      <div className="relative">
-                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9497a9]" />
-                        <input
-                          type="text"
-                          value={searchInquiry}
-                          onChange={(e) => setSearchInquiry(e.target.value)}
-                          placeholder="Search inquiries by name, email, subject..."
-                          className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#7132f5]"
-                        />
-                      </div>
-
-                      <div className="flex items-center space-x-1 overflow-x-auto pb-1 text-[11px]">
-                        {(['ALL', 'UNREAD', 'READ', 'RESOLVED', 'ARCHIVED'] as const).map((st) => (
-                          <button
-                            key={st}
-                            onClick={() => setInquiryFilter(st)}
-                            className={`px-2.5 py-1 rounded-lg font-semibold transition whitespace-nowrap ${inquiryFilter === st
-                              ? 'bg-[#7132f5] text-white shadow-sm'
-                              : 'bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0]'
-                              }`}
-                          >
-                            {st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}
-                            {st === 'UNREAD' && unreadContactsCount > 0 && ` (${unreadContactsCount})`}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Inquiry Message List */}
-                    {filteredContacts.length === 0 ? (
-                      <div className="text-center py-10 bg-slate-50/70 border border-dashed border-slate-200 rounded-xl p-6">
-                        <MessageSquare className="w-8 h-8 mx-auto text-slate-300 mb-2" />
-                        <p className="text-xs font-semibold text-slate-700">No inquiry messages found</p>
-                        <p className="text-[11px] text-slate-400 mt-0.5">
-                          Inquiries submitted from your website templates will appear here in real time.
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="space-y-2.5">
-                        {filteredContacts.map((msg) => {
-                          const isUnread = msg.status === 'UNREAD';
-                          const isResolved = msg.status === 'RESOLVED';
-                          return (
-                            <div
-                              key={msg.id}
-                              className={`p-3.5 rounded-xl border transition text-xs ${isUnread
-                                ? 'bg-amber-50/40 border-amber-200/80 shadow-sm'
-                                : isResolved
-                                  ? 'bg-emerald-50/30 border-emerald-200/60'
-                                  : 'bg-white border-slate-200'
-                                }`}
-                            >
-                              <div className="flex items-start justify-between gap-2 mb-1.5">
-                                <div>
-                                  <div className="flex items-center space-x-2">
-                                    <span className="font-bold text-[#101114] text-xs">{msg.name}</span>
-                                    {isUnread && (
-                                      <span className="inline-block w-2 h-2 rounded-full bg-amber-500" title="Unread" />
-                                    )}
-                                  </div>
-                                  <div className="text-[11px] text-[#686b82]">{msg.email}</div>
-                                  {msg.phone && (
-                                    <div className="text-[10px] text-[#9497a9]">{msg.phone}</div>
-                                  )}
-                                </div>
-                                <div className="text-right shrink-0">
-                                  <span
-                                    className={`inline-block px-2 py-0.5 rounded-md font-semibold text-[10px] uppercase tracking-wide ${msg.status === 'UNREAD'
-                                      ? 'bg-amber-100 text-amber-800'
-                                      : msg.status === 'READ'
-                                        ? 'bg-blue-100 text-blue-800'
-                                        : msg.status === 'RESOLVED'
-                                          ? 'bg-emerald-100 text-emerald-800'
-                                          : 'bg-slate-100 text-slate-600'
-                                      }`}
-                                  >
-                                    {msg.status}
-                                  </span>
-                                  <div className="text-[10px] text-[#9497a9] mt-0.5">
-                                    {msg.createdAt ? new Date(msg.createdAt).toLocaleDateString() : ''}
-                                  </div>
-                                </div>
-                              </div>
-
-                              {msg.subject && (
-                                <div className="font-semibold text-slate-800 text-[11px] mb-1 line-clamp-1">
-                                  {msg.subject}
-                                </div>
-                              )}
-
-                              <p className="text-slate-600 text-[11px] line-clamp-2 leading-relaxed mb-2.5">
-                                {msg.message}
-                              </p>
-
-                              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
-                                <button
-                                  onClick={() => setSelectedMessage(msg)}
-                                  className="font-semibold text-[#7132f5] hover:underline inline-flex items-center space-x-1"
-                                >
-                                  <Eye className="w-3 h-3" />
-                                  <span>View Message</span>
-                                </button>
-
-                                <div className="flex items-center space-x-1.5">
-                                  <select
-                                    value={msg.status}
-                                    onChange={(e) => handleUpdateContactStatus(msg.id, e.target.value)}
-                                    className="px-2 py-1 bg-[#f0f0f5] border border-slate-200 rounded-lg text-[10px] font-semibold text-slate-700 focus:outline-none"
-                                  >
-                                    <option value="UNREAD">Unread</option>
-                                    <option value="READ">Read</option>
-                                    <option value="RESOLVED">Resolved</option>
-                                    <option value="ARCHIVED">Archived</option>
-                                  </select>
-                                  <button
-                                    onClick={() => handleDeleteContact(msg.id)}
-                                    className="p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
-                                    title="Delete Message"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* 15. NEWSLETTER SUBSCRIBERS TAB */}
-                {activeTab === 'subscribers' && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#101114]">Newsletter Subscribers</h3>
-                        <p className="text-xs text-[#9497a9]">
-                          Manage email leads collected from all template newsletter forms
-                        </p>
-                      </div>
-                      <button
-                        onClick={handleExportSubscribersCsv}
-                        className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f0f0f5] text-[#101114] hover:bg-[#e8e8f0] transition"
-                        title="Download CSV of all subscribers"
-                      >
-                        <Download className="w-3.5 h-3.5 text-slate-600" />
-                        <span>Export CSV</span>
-                      </button>
-                    </div>
-
-                    {/* Stats strip */}
-                    <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <span className="block font-bold text-slate-900 text-sm">{subscriberCounts.total || subscribers.length}</span>
-                        <span className="text-[10px] text-slate-500 font-semibold uppercase">Total</span>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
-                        <span className="block font-bold text-emerald-900 text-sm">
-                          {subscriberCounts.subscribed || subscribers.filter(s => s.status === 'SUBSCRIBED').length}
-                        </span>
-                        <span className="text-[10px] font-semibold uppercase">Active</span>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600">
-                        <span className="block font-bold text-slate-800 text-sm">
-                          {subscriberCounts.unsubscribed || subscribers.filter(s => s.status === 'UNSUBSCRIBED').length}
-                        </span>
-                        <span className="text-[10px] font-semibold uppercase">Opted Out</span>
-                      </div>
-                    </div>
-
-                    {/* Search & Filter */}
-                    <div className="space-y-2">
-                      <div className="relative">
-                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9497a9]" />
-                        <input
-                          type="text"
-                          value={searchSubscriber}
-                          onChange={(e) => setSearchSubscriber(e.target.value)}
-                          placeholder="Search subscribers by email..."
-                          className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#7132f5]"
-                        />
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                        {(['ALL', 'SUBSCRIBED', 'UNSUBSCRIBED'] as const).map((st) => (
-                          <button
-                            key={st}
-                            onClick={() => setSubscriberFilter(st)}
-                            className={`px-2.5 py-1 rounded-lg font-semibold transition ${subscriberFilter === st
-                              ? 'bg-[#7132f5] text-white shadow-sm'
-                              : 'bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0]'
-                              }`}
-                          >
-                            {st === 'ALL' ? 'All' : st === 'SUBSCRIBED' ? 'Active Subscribed' : 'Unsubscribed'}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Subscribers List */}
-                    {filteredSubscribers.length === 0 ? (
-                      <div className="text-center py-10 bg-slate-50/70 border border-dashed border-slate-200 rounded-xl p-6">
-                        <Send className="w-8 h-8 mx-auto text-slate-300 mb-2" />
-                        <p className="text-xs font-semibold text-slate-700">No subscribers found</p>
-                        <p className="text-[11px] text-slate-400 mt-0.5">
-                          Visitors who enter their email into the newsletter form will appear here.
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="space-y-2">
-                        {filteredSubscribers.map((sub) => {
-                          const isActive = sub.status === 'SUBSCRIBED';
-                          return (
-                            <div
-                              key={sub.id}
-                              className="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs"
-                            >
-                              <div className="truncate mr-2">
-                                <div className="font-bold text-slate-900 truncate">{sub.email}</div>
-                                <div className="text-[10px] text-slate-400">
-                                  Joined: {sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleDateString() : 'N/A'}
-                                </div>
-                              </div>
-                              <div className="flex items-center space-x-2 shrink-0">
-                                <button
-                                  onClick={() => handleToggleSubscriberStatus(sub.id, sub.status)}
-                                  className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold transition ${isActive
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
-                                    : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200'
-                                    }`}
-                                  title={isActive ? 'Click to mark as unsubscribed' : 'Click to re-activate'}
-                                >
-                                  {isActive ? 'Subscribed' : 'Unsubscribed'}
-                                </button>
-                                <button
-                                  onClick={() => handleDeleteSubscriber(sub.id)}
-                                  className="p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
-                                  title="Delete Subscriber"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* 17. PAYMENTS & TICKET TIERS */}
-                {activeTab === 'payments' && tenantId && (
-                  <OrganizerPaymentsTab tenantId={tenantId} />
                 )}
               </div>
-            </div>
+            )}
 
-            {/* ========================================================= */}
-            {/* RIGHT SIDE: INSTANT LIVE PREVIEW WITH VIEWPORT TOGGLE     */}
-            {/* ========================================================= */}
-            <div className={`${mobilePanel === 'preview' ? 'flex' : 'hidden md:flex'} flex-1 h-full min-h-0 min-w-0 bg-white p-2 sm:p-4 lg:p-6 items-center justify-center overflow-hidden`}>
-              <div
-                className={`transition-all duration-300 rounded-2xl shadow-2xl border border-[#dedee5] overflow-hidden flex flex-col bg-white text-slate-900 max-w-full min-h-0 ${
-                  viewport === 'desktop'
-                    ? 'w-full h-full'
-                    : viewport === 'tablet'
-                      ? 'w-[768px] max-w-full h-full max-h-[820px]'
-                      : 'w-[375px] max-w-full h-full max-h-[720px]'
-                }`}
-              >
-                {/* Viewport Top Bezel / Address Bar */}
-                <div className="h-9 px-3 sm:px-4 flex items-center justify-between shrink-0 border-b bg-slate-100 border-slate-200 gap-2">
-                  <div className="flex items-center space-x-1.5 shrink-0">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+            {/* 10. AGENDA */}
+            {activeTab === 'agenda' && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#101114]">Timetable & Schedule Agenda</h3>
+                    <p className="text-xs text-[#9497a9]">Track numbered sessions (01, 02, 03...)</p>
                   </div>
-                  <div className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] sm:text-[11px] font-mono text-[#9497a9] truncate min-w-0 flex-1 max-w-xs">
-                    https://conference.io/sites/{eventDetails.slug || tenant?.slug || 'preview'}
+                  <button
+                    onClick={() => setShowAddSession(true)}
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[#101114] text-xs font-semibold"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Session</span>
+                  </button>
+                </div>
+
+                {sessions.length === 0 ? (
+                  <div className="py-12 text-center text-[#686b82] text-xs">No sessions programmed yet.</div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {sessions.map((se, idx) => (
+                      <div
+                        key={se.id}
+                        className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60 flex items-start justify-between"
+                      >
+                        <div className="flex items-start space-x-3">
+                          <span className="w-6 h-6 rounded bg-lime-400 text-black font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                            {idx < 9 ? `0${idx + 1}` : idx + 1}
+                          </span>
+                          <div>
+                            <div className="font-bold text-[#101114] text-xs">{se.title}</div>
+                            <div className="text-[11px] text-[#9497a9] mt-0.5 flex items-center space-x-2">
+                              <span className="text-lime-400 font-mono">{se.track || 'Day 01'}</span>
+                              <span>&bull;</span>
+                              <span>{se.room || 'Main Hall'}</span>
+                              <span>&bull;</span>
+                              <span>{new Date(se.startAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-1 shrink-0">
+                          <button
+                            onClick={() => {
+                              const toLocal = (iso?: string) => {
+                                if (!iso) return '2026-11-25T09:00';
+                                const d = new Date(iso);
+                                if (Number.isNaN(d.getTime())) return '2026-11-25T09:00';
+                                const pad = (n: number) => String(n).padStart(2, '0');
+                                return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+                              };
+                              setEditingSession({
+                                ...se,
+                                startAt: toLocal(se.startAt),
+                                endAt: toLocal(se.endAt),
+                              });
+                            }}
+                            className="p-1.5 text-[#9497a9] hover:text-blue-500 rounded-lg hover:bg-[#e8e8f0]/50"
+                            title="Edit session"
+                          >
+                            <Edit3 className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteSession(se.id)}
+                            className="p-1.5 text-[#9497a9] hover:text-red-400 rounded-lg hover:bg-[#e8e8f0]/50"
+                            title="Delete session"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#f97316] shrink-0 whitespace-nowrap">
-                    Live Preview
+                )}
+              </div>
+            )}
+
+            {/* 11. SPONSORS */}
+            {activeTab === 'sponsors' && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#101114]">Powered by Our Sponsors</h3>
+                    <p className="text-xs text-[#9497a9]">Add corporate brand partners</p>
+                  </div>
+                  <button
+                    onClick={() => setShowAddSponsor(true)}
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[#101114] text-xs font-semibold"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Sponsor</span>
+                  </button>
+                </div>
+
+                {sponsors.length === 0 ? (
+                  <div className="py-12 text-center text-[#686b82] text-xs">No sponsors listed yet.</div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {sponsors.map((sp) => (
+                      <div
+                        key={sp.id}
+                        className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60 flex items-center justify-between"
+                      >
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 rounded-lg bg-[#e8e8f0] flex items-center justify-center font-bold text-xs text-[#101114]">
+                            {sp.name[0]}
+                          </div>
+                          <div>
+                            <div className="font-bold text-[#101114] text-xs">{sp.name}</div>
+                            <span className="text-[10px] font-semibold text-amber-400 uppercase tracking-wider">
+                              {sp.tier} Tier
+                            </span>
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => handleDeleteSponsor(sp.id)}
+                          className="p-1.5 text-[#9497a9] hover:text-red-400 rounded-lg hover:bg-[#e8e8f0]/50"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 11.5. EXHIBITORS & TRADE BOOTHS TAB */}
+            {activeTab === 'exhibitors' && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#101114]">Exhibitor Directory & Stands</h3>
+                    <p className="text-xs text-[#9497a9]">
+                      Manage trade show booths, pavilion partners, and review incoming booth applications
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setShowAddExhibitor(true)}
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#FF6B00] hover:bg-[#e05e00] text-white text-xs font-semibold shadow-sm transition"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Exhibitor</span>
+                  </button>
+                </div>
+
+                {/* Stats Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <span className="block font-bold text-slate-900 text-sm">{exhibitorCounts.total || exhibitors.length}</span>
+                    <span className="text-[10px] text-slate-500 font-semibold uppercase">Total</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+                    <span className="block font-bold text-emerald-900 text-sm">
+                      {exhibitorCounts.approved || exhibitors.filter(e => e.status === 'APPROVED').length}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase">Approved</span>
+                  </div>
+                  <div className={`p-2.5 rounded-xl border text-xs ${exhibitorCounts.pending > 0
+                    ? 'bg-amber-50 border-amber-300 text-amber-900 font-bold'
+                    : 'bg-slate-50 border-slate-200 text-slate-600'
+                    }`}>
+                    <span className="block font-bold text-sm">
+                      {exhibitorCounts.pending || exhibitors.filter(e => e.status === 'PENDING').length}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase">Pending</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600">
+                    <span className="block font-bold text-slate-800 text-sm">
+                      {exhibitorCounts.rejected || exhibitors.filter(e => e.status === 'REJECTED').length}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase">Rejected</span>
                   </div>
                 </div>
 
-                {/* LIVE RENDERED PREVIEW */}
-                {(() => {
-                  const key = themeConfig.templateKey;
-                  if (key === 'music-festival') {
-                    return (
-                      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#070710]">
-                        <MusicFestival site={buildPreviewSite('music-festival')} isLivePreview={true} />
-                      </div>
-                    );
-                  }
-                  if (key === 'education-summit') {
-                    return (
-                      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white">
-                        <EducationSummit site={buildPreviewSite('education-summit')} isLivePreview={true} />
-                      </div>
-                    );
-                  }
-                  if (key === 'exhibition-trade-show') {
-                    return (
-                      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white">
-                        <ExhibitionTradeShow site={buildPreviewSite('exhibition-trade-show')} isLivePreview={true} />
-                      </div>
-                    );
-                  }
-                  // Default starter layout: Design Conference
-                  return (
-                    <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white">
-                      <Conference site={buildPreviewSite('design-conference')} isLivePreview={true} />
+                {/* Search and Filters */}
+                <div className="space-y-2">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9497a9]" />
+                    <input
+                      type="text"
+                      value={searchExhibitor}
+                      onChange={(e) => setSearchExhibitor(e.target.value)}
+                      placeholder="Search exhibitors by company, booth, category, rep name..."
+                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1 text-[11px]">
+                    <div className="flex items-center space-x-1">
+                      {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((st) => (
+                        <button
+                          key={st}
+                          onClick={() => setExhibitorStatusFilter(st)}
+                          className={`px-2.5 py-1 rounded-lg font-semibold transition whitespace-nowrap ${exhibitorStatusFilter === st
+                            ? 'bg-[#FF6B00] text-white shadow-sm'
+                            : 'bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0]'
+                            }`}
+                        >
+                          {st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}
+                          {st === 'PENDING' && exhibitorCounts.pending > 0 && ` (${exhibitorCounts.pending})`}
+                        </button>
+                      ))}
                     </div>
-                  );
-                })()}
+
+                    <select
+                      value={exhibitorCategoryFilter}
+                      onChange={(e) => setExhibitorCategoryFilter(e.target.value)}
+                      className="px-2.5 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] font-semibold text-slate-700 focus:outline-none shrink-0"
+                    >
+                      <option value="ALL">All Sectors</option>
+                      <option value="Robotics">Robotics & Automation</option>
+                      <option value="CleanTech">CleanTech & Energy</option>
+                      <option value="Enterprise AI">Enterprise AI & Cloud</option>
+                      <option value="IoT">IoT & Manufacturing</option>
+                      <option value="MedTech">Healthcare & MedTech</option>
+                      <option value="SupplyChain">Supply Chain & Logistics</option>
+                      <option value="GENERAL">General Trade</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Exhibitor Cards List */}
+                {filteredExhibitorsList.length === 0 ? (
+                  <div className="text-center py-12 bg-slate-50/70 border border-dashed border-slate-200 rounded-xl p-6">
+                    <Store className="w-8 h-8 mx-auto text-slate-300 mb-2" />
+                    <p className="text-xs font-semibold text-slate-700">No exhibitors match your criteria</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">
+                      Click "Add Exhibitor" above or approve incoming booth applications.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {filteredExhibitorsList.map((ex) => {
+                      const isPending = ex.status === 'PENDING';
+                      const isApproved = ex.status === 'APPROVED';
+                      return (
+                        <div
+                          key={ex.id}
+                          className={`p-3.5 rounded-xl border transition text-xs ${isPending
+                            ? 'bg-amber-50/40 border-amber-200/90 shadow-sm'
+                            : isApproved
+                              ? 'bg-white border-slate-200'
+                              : 'bg-red-50/30 border-red-200/60'
+                            }`}
+                        >
+                          <div className="flex items-start justify-between gap-2 mb-2">
+                            <div className="flex items-start space-x-3">
+                              <div className="w-10 h-10 rounded-xl bg-orange-100/80 border border-orange-200/60 flex items-center justify-center font-bold text-sm text-[#FF6B00] shrink-0 overflow-hidden">
+                                {ex.logoUrl ? (
+                                  <img src={ex.logoUrl} alt={ex.companyName} className="w-full h-full object-cover" />
+                                ) : (
+                                  ex.companyName?.substring(0, 2).toUpperCase() || 'EX'
+                                )}
+                              </div>
+                              <div>
+                                <div className="flex items-center space-x-2">
+                                  <span className="font-bold text-[#101114] text-xs">{ex.companyName}</span>
+                                  <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold text-[10px]">
+                                    {ex.category || 'General'}
+                                  </span>
+                                </div>
+                                <div className="text-[11px] text-[#686b82] mt-0.5">
+                                  Rep: <span className="font-medium text-slate-900">{ex.name}</span> &bull; {ex.email}
+                                </div>
+                                {(ex.boothNumber || ex.hall) && (
+                                  <div className="text-[10px] font-mono text-orange-600 mt-0.5">
+                                    📍 {ex.boothNumber || 'Booth Pending'} {ex.hall ? `(${ex.hall})` : ''}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="text-right shrink-0">
+                              <span
+                                className={`inline-block px-2 py-0.5 rounded-md font-semibold text-[10px] uppercase tracking-wide ${isPending
+                                  ? 'bg-amber-100 text-amber-800 animate-pulse'
+                                  : isApproved
+                                    ? 'bg-emerald-100 text-emerald-800'
+                                    : 'bg-red-100 text-red-800'
+                                  }`}
+                              >
+                                {ex.status}
+                              </span>
+                              <div className="text-[10px] text-[#9497a9] mt-0.5">
+                                {ex.createdAt ? new Date(ex.createdAt).toLocaleDateString() : ''}
+                              </div>
+                            </div>
+                          </div>
+
+                          {ex.description && (
+                            <p className="text-slate-600 text-[11px] line-clamp-2 leading-relaxed mb-2.5">
+                              {ex.description}
+                            </p>
+                          )}
+
+                          {/* Card Action Toolbar */}
+                          <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
+                            <div className="flex items-center space-x-2">
+                              <button
+                                onClick={() => setSelectedExhibitorDetails(ex)}
+                                className="font-semibold text-[#FF6B00] hover:underline inline-flex items-center space-x-1"
+                              >
+                                <Eye className="w-3 h-3" />
+                                <span>Details</span>
+                              </button>
+                              <button
+                                onClick={() => setEditingExhibitor({ ...ex })}
+                                className="font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center space-x-1"
+                              >
+                                <Edit3 className="w-3 h-3" />
+                                <span>Edit</span>
+                              </button>
+                            </div>
+
+                            <div className="flex items-center space-x-1.5">
+                              {isPending && (
+                                <>
+                                  <button
+                                    onClick={() => handleUpdateExhibitorStatus(ex.id, 'APPROVED')}
+                                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-[10px] shadow-sm transition"
+                                  >
+                                    Approve
+                                  </button>
+                                  <button
+                                    onClick={() => handleUpdateExhibitorStatus(ex.id, 'REJECTED')}
+                                    className="px-2 py-1 rounded-lg bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 font-semibold text-[10px] transition"
+                                  >
+                                    Reject
+                                  </button>
+                                </>
+                              )}
+                              {!isPending && (
+                                <select
+                                  value={ex.status}
+                                  onChange={(e) => handleUpdateExhibitorStatus(ex.id, e.target.value)}
+                                  className="px-2 py-1 bg-[#f0f0f5] border border-slate-200 rounded-lg text-[10px] font-semibold text-slate-700 focus:outline-none"
+                                >
+                                  <option value="APPROVED">Approved</option>
+                                  <option value="PENDING">Pending</option>
+                                  <option value="REJECTED">Rejected</option>
+                                </select>
+                              )}
+                              <button
+                                onClick={() => handleDeleteExhibitor(ex.id)}
+                                className="p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
+                                title="Remove Exhibitor"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 12. ATTENDEES ROSTER */}
+            {activeTab === 'attendees' && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#101114]">Attendee Roster & Passes</h3>
+                    <p className="text-xs text-[#9497a9]">
+                      {regStats.checkedIn} of {regStats.total} checked in
+                    </p>
+                  </div>
+                  <button
+                    onClick={handleExportCsv}
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#f0f0f5] hover:bg-[#e8e8f0] text-[#101114] text-xs font-semibold border border-[#dedee5]"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Export CSV</span>
+                  </button>
+                </div>
+
+                <div className="relative">
+                  <Search className="w-4 h-4 text-[#9497a9] absolute left-3 top-2.5" />
+                  <input
+                    type="text"
+                    value={searchAttendee}
+                    onChange={(e) => setSearchAttendee(e.target.value)}
+                    placeholder="Search attendee, ticket code, or email..."
+                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-slate-400 focus:outline-none"
+                  />
+                </div>
+
+                {filteredRegistrations.length === 0 ? (
+                  <div className="py-12 text-center text-[#686b82] text-xs">No registrations found.</div>
+                ) : (
+                  <div className="space-y-2">
+                    {filteredRegistrations.map((reg) => (
+                      <div
+                        key={reg.id}
+                        className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60 flex items-center justify-between text-xs"
+                      >
+                        <div>
+                          <div className="font-bold text-[#101114]">{reg.attendeeName}</div>
+                          <div className="text-[11px] text-[#9497a9]">{reg.attendeeEmail}</div>
+                          <div className="text-[10px] font-mono text-lime-400 mt-0.5">{reg.ticketCode}</div>
+                        </div>
+                        <button
+                          onClick={() => handleToggleCheckIn(reg.id, reg.checkedIn)}
+                          className={`px-3 py-1.5 rounded-lg font-semibold text-[11px] transition ${reg.checkedIn
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            : 'bg-[#e8e8f0] text-[#686b82] hover:bg-blue-600 hover:text-white'
+                            }`}
+                        >
+                          {reg.checkedIn ? 'Checked In' : 'Check In'}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 14. CONTACT INQUIRIES TAB */}
+            {activeTab === 'inquiries' && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#101114]">Website Inquiries</h3>
+                    <p className="text-xs text-[#9497a9]">
+                      Manage messages submitted through your website's contact form
+                    </p>
+                  </div>
+                  <div className="flex items-center space-x-1.5 text-[11px]">
+                    <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">
+                      Total: {contactMessages.length}
+                    </span>
+                    {unreadContactsCount > 0 && (
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold animate-pulse">
+                        {unreadContactsCount} Unread
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Search & Status Filters */}
+                <div className="space-y-2">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9497a9]" />
+                    <input
+                      type="text"
+                      value={searchInquiry}
+                      onChange={(e) => setSearchInquiry(e.target.value)}
+                      placeholder="Search inquiries by name, email, subject..."
+                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#7132f5]"
+                    />
+                  </div>
+
+                  <div className="flex items-center space-x-1 overflow-x-auto pb-1 text-[11px]">
+                    {(['ALL', 'UNREAD', 'READ', 'RESOLVED', 'ARCHIVED'] as const).map((st) => (
+                      <button
+                        key={st}
+                        onClick={() => setInquiryFilter(st)}
+                        className={`px-2.5 py-1 rounded-lg font-semibold transition whitespace-nowrap ${inquiryFilter === st
+                          ? 'bg-[#7132f5] text-white shadow-sm'
+                          : 'bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0]'
+                          }`}
+                      >
+                        {st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}
+                        {st === 'UNREAD' && unreadContactsCount > 0 && ` (${unreadContactsCount})`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Inquiry Message List */}
+                {filteredContacts.length === 0 ? (
+                  <div className="text-center py-10 bg-slate-50/70 border border-dashed border-slate-200 rounded-xl p-6">
+                    <MessageSquare className="w-8 h-8 mx-auto text-slate-300 mb-2" />
+                    <p className="text-xs font-semibold text-slate-700">No inquiry messages found</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">
+                      Inquiries submitted from your website templates will appear here in real time.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {filteredContacts.map((msg) => {
+                      const isUnread = msg.status === 'UNREAD';
+                      const isResolved = msg.status === 'RESOLVED';
+                      return (
+                        <div
+                          key={msg.id}
+                          className={`p-3.5 rounded-xl border transition text-xs ${isUnread
+                            ? 'bg-amber-50/40 border-amber-200/80 shadow-sm'
+                            : isResolved
+                              ? 'bg-emerald-50/30 border-emerald-200/60'
+                              : 'bg-white border-slate-200'
+                            }`}
+                        >
+                          <div className="flex items-start justify-between gap-2 mb-1.5">
+                            <div>
+                              <div className="flex items-center space-x-2">
+                                <span className="font-bold text-[#101114] text-xs">{msg.name}</span>
+                                {isUnread && (
+                                  <span className="inline-block w-2 h-2 rounded-full bg-amber-500" title="Unread" />
+                                )}
+                              </div>
+                              <div className="text-[11px] text-[#686b82]">{msg.email}</div>
+                              {msg.phone && (
+                                <div className="text-[10px] text-[#9497a9]">{msg.phone}</div>
+                              )}
+                            </div>
+                            <div className="text-right shrink-0">
+                              <span
+                                className={`inline-block px-2 py-0.5 rounded-md font-semibold text-[10px] uppercase tracking-wide ${msg.status === 'UNREAD'
+                                  ? 'bg-amber-100 text-amber-800'
+                                  : msg.status === 'READ'
+                                    ? 'bg-blue-100 text-blue-800'
+                                    : msg.status === 'RESOLVED'
+                                      ? 'bg-emerald-100 text-emerald-800'
+                                      : 'bg-slate-100 text-slate-600'
+                                  }`}
+                              >
+                                {msg.status}
+                              </span>
+                              <div className="text-[10px] text-[#9497a9] mt-0.5">
+                                {msg.createdAt ? new Date(msg.createdAt).toLocaleDateString() : ''}
+                              </div>
+                            </div>
+                          </div>
+
+                          {msg.subject && (
+                            <div className="font-semibold text-slate-800 text-[11px] mb-1 line-clamp-1">
+                              {msg.subject}
+                            </div>
+                          )}
+
+                          <p className="text-slate-600 text-[11px] line-clamp-2 leading-relaxed mb-2.5">
+                            {msg.message}
+                          </p>
+
+                          <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
+                            <button
+                              onClick={() => setSelectedMessage(msg)}
+                              className="font-semibold text-[#7132f5] hover:underline inline-flex items-center space-x-1"
+                            >
+                              <Eye className="w-3 h-3" />
+                              <span>View Message</span>
+                            </button>
+
+                            <div className="flex items-center space-x-1.5">
+                              <select
+                                value={msg.status}
+                                onChange={(e) => handleUpdateContactStatus(msg.id, e.target.value)}
+                                className="px-2 py-1 bg-[#f0f0f5] border border-slate-200 rounded-lg text-[10px] font-semibold text-slate-700 focus:outline-none"
+                              >
+                                <option value="UNREAD">Unread</option>
+                                <option value="READ">Read</option>
+                                <option value="RESOLVED">Resolved</option>
+                                <option value="ARCHIVED">Archived</option>
+                              </select>
+                              <button
+                                onClick={() => handleDeleteContact(msg.id)}
+                                className="p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
+                                title="Delete Message"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 15. NEWSLETTER SUBSCRIBERS TAB */}
+            {activeTab === 'subscribers' && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#101114]">Newsletter Subscribers</h3>
+                    <p className="text-xs text-[#9497a9]">
+                      Manage email leads collected from all template newsletter forms
+                    </p>
+                  </div>
+                  <button
+                    onClick={handleExportSubscribersCsv}
+                    className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f0f0f5] text-[#101114] hover:bg-[#e8e8f0] transition"
+                    title="Download CSV of all subscribers"
+                  >
+                    <Download className="w-3.5 h-3.5 text-slate-600" />
+                    <span>Export CSV</span>
+                  </button>
+                </div>
+
+                {/* Stats strip */}
+                <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <span className="block font-bold text-slate-900 text-sm">{subscriberCounts.total || subscribers.length}</span>
+                    <span className="text-[10px] text-slate-500 font-semibold uppercase">Total</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+                    <span className="block font-bold text-emerald-900 text-sm">
+                      {subscriberCounts.subscribed || subscribers.filter(s => s.status === 'SUBSCRIBED').length}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase">Active</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600">
+                    <span className="block font-bold text-slate-800 text-sm">
+                      {subscriberCounts.unsubscribed || subscribers.filter(s => s.status === 'UNSUBSCRIBED').length}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase">Opted Out</span>
+                  </div>
+                </div>
+
+                {/* Search & Filter */}
+                <div className="space-y-2">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9497a9]" />
+                    <input
+                      type="text"
+                      value={searchSubscriber}
+                      onChange={(e) => setSearchSubscriber(e.target.value)}
+                      placeholder="Search subscribers by email..."
+                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#7132f5]"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    {(['ALL', 'SUBSCRIBED', 'UNSUBSCRIBED'] as const).map((st) => (
+                      <button
+                        key={st}
+                        onClick={() => setSubscriberFilter(st)}
+                        className={`px-2.5 py-1 rounded-lg font-semibold transition ${subscriberFilter === st
+                          ? 'bg-[#7132f5] text-white shadow-sm'
+                          : 'bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0]'
+                          }`}
+                      >
+                        {st === 'ALL' ? 'All' : st === 'SUBSCRIBED' ? 'Active Subscribed' : 'Unsubscribed'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Subscribers List */}
+                {filteredSubscribers.length === 0 ? (
+                  <div className="text-center py-10 bg-slate-50/70 border border-dashed border-slate-200 rounded-xl p-6">
+                    <Send className="w-8 h-8 mx-auto text-slate-300 mb-2" />
+                    <p className="text-xs font-semibold text-slate-700">No subscribers found</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">
+                      Visitors who enter their email into the newsletter form will appear here.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    {filteredSubscribers.map((sub) => {
+                      const isActive = sub.status === 'SUBSCRIBED';
+                      return (
+                        <div
+                          key={sub.id}
+                          className="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs"
+                        >
+                          <div className="truncate mr-2">
+                            <div className="font-bold text-slate-900 truncate">{sub.email}</div>
+                            <div className="text-[10px] text-slate-400">
+                              Joined: {sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleDateString() : 'N/A'}
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-2 shrink-0">
+                            <button
+                              onClick={() => handleToggleSubscriberStatus(sub.id, sub.status)}
+                              className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold transition ${isActive
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                                : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200'
+                                }`}
+                              title={isActive ? 'Click to mark as unsubscribed' : 'Click to re-activate'}
+                            >
+                              {isActive ? 'Subscribed' : 'Unsubscribed'}
+                            </button>
+                            <button
+                              onClick={() => handleDeleteSubscriber(sub.id)}
+                              className="p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
+                              title="Delete Subscriber"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 17. PAYMENTS & TICKET TIERS */}
+            {activeTab === 'payments' && tenantId && (
+              <OrganizerPaymentsTab tenantId={tenantId} />
+            )}
+          </div>
+        </div>
+
+        {/* ========================================================= */}
+        {/* RIGHT SIDE: INSTANT LIVE PREVIEW WITH VIEWPORT TOGGLE     */}
+        {/* ========================================================= */}
+        <div className={`${mobilePanel === 'preview' ? 'flex' : 'hidden md:flex'} flex-1 h-full min-h-0 min-w-0 bg-white p-2 sm:p-4 lg:p-6 items-center justify-center overflow-hidden`}>
+          <div
+            className={`transition-all duration-300 rounded-2xl shadow-2xl border border-[#dedee5] overflow-hidden flex flex-col bg-white text-slate-900 max-w-full min-h-0 ${viewport === 'desktop'
+                ? 'w-full h-full'
+                : viewport === 'tablet'
+                  ? 'w-[768px] max-w-full h-full max-h-[820px]'
+                  : 'w-[375px] max-w-full h-full max-h-[720px]'
+              }`}
+          >
+            {/* Viewport Top Bezel / Address Bar */}
+            <div className="h-9 px-3 sm:px-4 flex items-center justify-between shrink-0 border-b bg-slate-100 border-slate-200 gap-2">
+              <div className="flex items-center space-x-1.5 shrink-0">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+              </div>
+              <div className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] sm:text-[11px] font-mono text-[#9497a9] truncate min-w-0 flex-1 max-w-xs">
+                https://conference.io/sites/{eventDetails.slug || tenant?.slug || 'preview'}
+              </div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#f97316] shrink-0 whitespace-nowrap">
+                Live Preview
               </div>
             </div>
+
+            {/* LIVE RENDERED PREVIEW */}
+            {(() => {
+              const key = themeConfig.templateKey;
+              if (key === 'music-festival') {
+                return (
+                  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#070710]">
+                    <MusicFestival site={buildPreviewSite('music-festival')} isLivePreview={true} />
+                  </div>
+                );
+              }
+              if (key === 'education-summit') {
+                return (
+                  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white">
+                    <EducationSummit site={buildPreviewSite('education-summit')} isLivePreview={true} />
+                  </div>
+                );
+              }
+              if (key === 'exhibition-trade-show') {
+                return (
+                  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white">
+                    <ExhibitionTradeShow site={buildPreviewSite('exhibition-trade-show')} isLivePreview={true} />
+                  </div>
+                );
+              }
+              // Default starter layout: Design Conference
+              return (
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white">
+                  <Conference site={buildPreviewSite('design-conference')} isLivePreview={true} />
+                </div>
+              );
+            })()}
           </div>
+        </div>
+      </div>
 
-                                                        {/* MODAL: ADD SPEAKER */}
-                                                        {showAddSpeaker && (
-                                                          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-                                                            <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-lg w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
-                                                              <h3 className="text-base font-bold mb-1">Add Keynote Speaker</h3>
-                                                              <p className="text-xs text-[#9497a9] mb-4">Fill in speaker details and upload their professional photo from your computer</p>
-                                                              <form onSubmit={handleCreateSpeaker} className="space-y-3">
+      {/* MODAL: ADD SPEAKER */}
+      {showAddSpeaker && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-lg w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base font-bold mb-1">Add Keynote Speaker</h3>
+            <p className="text-xs text-[#9497a9] mb-4">Fill in speaker details and upload their professional photo from your computer</p>
+            <form onSubmit={handleCreateSpeaker} className="space-y-3">
 
-                                                                {/* Photo Upload Section */}
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-2">Speaker Photo</label>
-                                                                  <div className="flex items-center space-x-4">
-                                                                    {/* Preview */}
-                                                                    <div className="relative group/newavatar flex-shrink-0">
-                                                                      <img
-                                                                        src={newSpeaker.avatarUrl}
-                                                                        alt="Speaker preview"
-                                                                        className="w-16 h-16 rounded-full object-cover ring-2 ring-[#dedee5] group-hover/newavatar:ring-blue-500 transition"
-                                                                      />
-                                                                      <label
-                                                                        htmlFor="new-speaker-photo"
-                                                                        className="absolute inset-0 rounded-full bg-black/60 flex items-center justify-center cursor-pointer opacity-0 group-hover/newavatar:opacity-100 transition"
-                                                                      >
-                                                                        <Camera className="w-5 h-5 text-[#101114]" />
-                                                                      </label>
-                                                                    </div>
-                                                                    <div className="flex-1">
-                                                                      <label
-                                                                        htmlFor="new-speaker-photo"
-                                                                        className="inline-flex items-center space-x-2 px-3 py-2 rounded-lg border border-dashed border-[#dedee5] bg-[#f0f0f5] hover:border-blue-500 hover:bg-[#e8e8f0] cursor-pointer transition text-xs text-[#686b82]"
-                                                                      >
-                                                                        <Upload className="w-3.5 h-3.5" />
-                                                                        <span>Upload from Computer</span>
-                                                                      </label>
-                                                                      <input
-                                                                        id="new-speaker-photo"
-                                                                        type="file"
-                                                                        accept="image/png,image/jpg,image/jpeg,image/webp,image/gif"
-                                                                        className="hidden"
-                                                                        onChange={(e) => handleSpeakerPhotoUpload(e, false)}
-                                                                      />
-                                                                      <p className="text-[10px] text-[#686b82] mt-1.5">PNG, JPG, WEBP up to 5MB. Or choose a preset:</p>
-                                                                      <div className="flex items-center space-x-2 mt-2">
-                                                                        {[
-                                                                          { src: '/images/sarah-jenkins.jpg', label: 'Sarah' },
-                                                                          { src: '/images/aris-thorne.jpg', label: 'Aris' },
-                                                                          { src: '/images/elena-rostova.jpg', label: 'Elena' },
-                                                                          { src: '/images/marcus-chen.jpg', label: 'Marcus' },
-                                                                        ].map((preset) => (
-                                                                          <button
-                                                                            key={preset.src}
-                                                                            type="button"
-                                                                            onClick={() => setNewSpeaker({ ...newSpeaker, avatarUrl: preset.src })}
-                                                                            className={`w-8 h-8 rounded-full overflow-hidden ring-2 transition ${newSpeaker.avatarUrl === preset.src ? 'ring-blue-500' : 'ring-[#dedee5] hover:ring-slate-500'}`}
-                                                                            title={preset.label}
-                                                                          >
-                                                                            <img src={preset.src} alt={preset.label} className="w-full h-full object-cover" />
-                                                                          </button>
-                                                                        ))}
-                                                                      </div>
-                                                                    </div>
-                                                                  </div>
-                                                                </div>
+              {/* Photo Upload Section */}
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-2">Speaker Photo</label>
+                <div className="flex items-center space-x-4">
+                  {/* Preview */}
+                  <div className="relative group/newavatar flex-shrink-0">
+                    <img
+                      src={newSpeaker.avatarUrl}
+                      alt="Speaker preview"
+                      className="w-16 h-16 rounded-full object-cover ring-2 ring-[#dedee5] group-hover/newavatar:ring-blue-500 transition"
+                    />
+                    <label
+                      htmlFor="new-speaker-photo"
+                      className="absolute inset-0 rounded-full bg-black/60 flex items-center justify-center cursor-pointer opacity-0 group-hover/newavatar:opacity-100 transition"
+                    >
+                      <Camera className="w-5 h-5 text-[#101114]" />
+                    </label>
+                  </div>
+                  <div className="flex-1">
+                    <label
+                      htmlFor="new-speaker-photo"
+                      className="inline-flex items-center space-x-2 px-3 py-2 rounded-lg border border-dashed border-[#dedee5] bg-[#f0f0f5] hover:border-blue-500 hover:bg-[#e8e8f0] cursor-pointer transition text-xs text-[#686b82]"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>Upload from Computer</span>
+                    </label>
+                    <input
+                      id="new-speaker-photo"
+                      type="file"
+                      accept="image/png,image/jpg,image/jpeg,image/webp,image/gif"
+                      className="hidden"
+                      onChange={(e) => handleSpeakerPhotoUpload(e, false)}
+                    />
+                    <p className="text-[10px] text-[#686b82] mt-1.5">PNG, JPG, WEBP up to 5MB. Or choose a preset:</p>
+                    <div className="flex items-center space-x-2 mt-2">
+                      {[
+                        { src: '/images/sarah-jenkins.jpg', label: 'Sarah' },
+                        { src: '/images/aris-thorne.jpg', label: 'Aris' },
+                        { src: '/images/elena-rostova.jpg', label: 'Elena' },
+                        { src: '/images/marcus-chen.jpg', label: 'Marcus' },
+                      ].map((preset) => (
+                        <button
+                          key={preset.src}
+                          type="button"
+                          onClick={() => setNewSpeaker({ ...newSpeaker, avatarUrl: preset.src })}
+                          className={`w-8 h-8 rounded-full overflow-hidden ring-2 transition ${newSpeaker.avatarUrl === preset.src ? 'ring-blue-500' : 'ring-[#dedee5] hover:ring-slate-500'}`}
+                          title={preset.label}
+                        >
+                          <img src={preset.src} alt={preset.label} className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Speaker Full Name</label>
-                                                                  <input
-                                                                    type="text"
-                                                                    required
-                                                                    placeholder="e.g. Dr. Jane Smith"
-                                                                    value={newSpeaker.name}
-                                                                    onChange={(e) => setNewSpeaker({ ...newSpeaker, name: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
-                                                                  />
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Role / Title</label>
-                                                                  <input
-                                                                    type="text"
-                                                                    required
-                                                                    placeholder="Chief AI Scientist"
-                                                                    value={newSpeaker.roleTitle}
-                                                                    onChange={(e) => setNewSpeaker({ ...newSpeaker, roleTitle: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
-                                                                  />
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Company / Institution</label>
-                                                                  <input
-                                                                    type="text"
-                                                                    placeholder="DeepMind Labs"
-                                                                    value={newSpeaker.company}
-                                                                    onChange={(e) => setNewSpeaker({ ...newSpeaker, company: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
-                                                                  />
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Short Bio (optional)</label>
-                                                                  <textarea
-                                                                    rows={2}
-                                                                    placeholder="Brief professional background (1–2 sentences)..."
-                                                                    value={newSpeaker.bio}
-                                                                    onChange={(e) => setNewSpeaker({ ...newSpeaker, bio: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5] resize-none"
-                                                                  />
-                                                                </div>
-                                                                <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
-                                                                  <button
-                                                                    type="button"
-                                                                    onClick={() => { setShowAddSpeaker(false); setNewSpeaker({ name: '', roleTitle: '', company: '', bio: '', avatarUrl: '/images/sarah-jenkins.jpg' }); }}
-                                                                    className="px-3 py-1.5 text-xs text-[#9497a9] hover:text-[#101114]"
-                                                                  >
-                                                                    Cancel
-                                                                  </button>
-                                                                  <button
-                                                                    type="submit"
-                                                                    className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-[#101114]"
-                                                                  >
-                                                                    Save Speaker
-                                                                  </button>
-                                                                </div>
-                                                              </form>
-                                                            </div>
-                                                          </div>
-                                                        )}
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Speaker Full Name</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Dr. Jane Smith"
+                  value={newSpeaker.name}
+                  onChange={(e) => setNewSpeaker({ ...newSpeaker, name: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Role / Title</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Chief AI Scientist"
+                  value={newSpeaker.roleTitle}
+                  onChange={(e) => setNewSpeaker({ ...newSpeaker, roleTitle: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Company / Institution</label>
+                <input
+                  type="text"
+                  placeholder="DeepMind Labs"
+                  value={newSpeaker.company}
+                  onChange={(e) => setNewSpeaker({ ...newSpeaker, company: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Short Bio (optional)</label>
+                <textarea
+                  rows={2}
+                  placeholder="Brief professional background (1–2 sentences)..."
+                  value={newSpeaker.bio}
+                  onChange={(e) => setNewSpeaker({ ...newSpeaker, bio: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5] resize-none"
+                />
+              </div>
+              <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
+                <button
+                  type="button"
+                  onClick={() => { setShowAddSpeaker(false); setNewSpeaker({ name: '', roleTitle: '', company: '', bio: '', avatarUrl: '/images/sarah-jenkins.jpg' }); }}
+                  className="px-3 py-1.5 text-xs text-[#9497a9] hover:text-[#101114]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-[#101114]"
+                >
+                  Save Speaker
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
-                                                        {/* MODAL: EDIT SPEAKER */}
-                                                        {editingSpeaker && (
-                                                          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-                                                            <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-lg w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
-                                                              <h3 className="text-base font-bold mb-1">Edit Speaker</h3>
-                                                              <p className="text-xs text-[#9497a9] mb-4">Update speaker details or change their photo</p>
-                                                              <form onSubmit={handleUpdateSpeaker} className="space-y-3">
+      {/* MODAL: EDIT SPEAKER */}
+      {editingSpeaker && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-lg w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base font-bold mb-1">Edit Speaker</h3>
+            <p className="text-xs text-[#9497a9] mb-4">Update speaker details or change their photo</p>
+            <form onSubmit={handleUpdateSpeaker} className="space-y-3">
 
-                                                                {/* Photo Upload Section */}
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-2">Speaker Photo</label>
-                                                                  <div className="flex items-center space-x-4">
-                                                                    <div className="relative group/editavatar flex-shrink-0">
-                                                                      <img
-                                                                        src={editingSpeaker.avatarUrl || '/images/sarah-jenkins.jpg'}
-                                                                        alt="Speaker preview"
-                                                                        className="w-16 h-16 rounded-full object-cover ring-2 ring-[#dedee5] group-hover/editavatar:ring-blue-500 transition"
-                                                                      />
-                                                                      <label
-                                                                        htmlFor="edit-speaker-photo"
-                                                                        className="absolute inset-0 rounded-full bg-black/60 flex items-center justify-center cursor-pointer opacity-0 group-hover/editavatar:opacity-100 transition"
-                                                                      >
-                                                                        <Camera className="w-5 h-5 text-[#101114]" />
-                                                                      </label>
-                                                                    </div>
-                                                                    <div className="flex-1">
-                                                                      <label
-                                                                        htmlFor="edit-speaker-photo"
-                                                                        className="inline-flex items-center space-x-2 px-3 py-2 rounded-lg border border-dashed border-[#dedee5] bg-[#f0f0f5] hover:border-blue-500 hover:bg-[#e8e8f0] cursor-pointer transition text-xs text-[#686b82]"
-                                                                      >
-                                                                        <Upload className="w-3.5 h-3.5" />
-                                                                        <span>Upload from Computer</span>
-                                                                      </label>
-                                                                      <input
-                                                                        id="edit-speaker-photo"
-                                                                        type="file"
-                                                                        accept="image/png,image/jpg,image/jpeg,image/webp,image/gif"
-                                                                        className="hidden"
-                                                                        onChange={(e) => handleSpeakerPhotoUpload(e, true)}
-                                                                      />
-                                                                      <p className="text-[10px] text-[#686b82] mt-1.5">Or choose a preset:</p>
-                                                                      <div className="flex items-center space-x-2 mt-2">
-                                                                        {[
-                                                                          { src: '/images/sarah-jenkins.jpg', label: 'Sarah' },
-                                                                          { src: '/images/aris-thorne.jpg', label: 'Aris' },
-                                                                          { src: '/images/elena-rostova.jpg', label: 'Elena' },
-                                                                          { src: '/images/marcus-chen.jpg', label: 'Marcus' },
-                                                                        ].map((preset) => (
-                                                                          <button
-                                                                            key={preset.src}
-                                                                            type="button"
-                                                                            onClick={() => setEditingSpeaker({ ...editingSpeaker, avatarUrl: preset.src })}
-                                                                            className={`w-8 h-8 rounded-full overflow-hidden ring-2 transition ${editingSpeaker.avatarUrl === preset.src ? 'ring-blue-500' : 'ring-[#dedee5] hover:ring-slate-500'}`}
-                                                                            title={preset.label}
-                                                                          >
-                                                                            <img src={preset.src} alt={preset.label} className="w-full h-full object-cover" />
-                                                                          </button>
-                                                                        ))}
-                                                                      </div>
-                                                                    </div>
-                                                                  </div>
-                                                                </div>
+              {/* Photo Upload Section */}
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-2">Speaker Photo</label>
+                <div className="flex items-center space-x-4">
+                  <div className="relative group/editavatar flex-shrink-0">
+                    <img
+                      src={editingSpeaker.avatarUrl || '/images/sarah-jenkins.jpg'}
+                      alt="Speaker preview"
+                      className="w-16 h-16 rounded-full object-cover ring-2 ring-[#dedee5] group-hover/editavatar:ring-blue-500 transition"
+                    />
+                    <label
+                      htmlFor="edit-speaker-photo"
+                      className="absolute inset-0 rounded-full bg-black/60 flex items-center justify-center cursor-pointer opacity-0 group-hover/editavatar:opacity-100 transition"
+                    >
+                      <Camera className="w-5 h-5 text-[#101114]" />
+                    </label>
+                  </div>
+                  <div className="flex-1">
+                    <label
+                      htmlFor="edit-speaker-photo"
+                      className="inline-flex items-center space-x-2 px-3 py-2 rounded-lg border border-dashed border-[#dedee5] bg-[#f0f0f5] hover:border-blue-500 hover:bg-[#e8e8f0] cursor-pointer transition text-xs text-[#686b82]"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>Upload from Computer</span>
+                    </label>
+                    <input
+                      id="edit-speaker-photo"
+                      type="file"
+                      accept="image/png,image/jpg,image/jpeg,image/webp,image/gif"
+                      className="hidden"
+                      onChange={(e) => handleSpeakerPhotoUpload(e, true)}
+                    />
+                    <p className="text-[10px] text-[#686b82] mt-1.5">Or choose a preset:</p>
+                    <div className="flex items-center space-x-2 mt-2">
+                      {[
+                        { src: '/images/sarah-jenkins.jpg', label: 'Sarah' },
+                        { src: '/images/aris-thorne.jpg', label: 'Aris' },
+                        { src: '/images/elena-rostova.jpg', label: 'Elena' },
+                        { src: '/images/marcus-chen.jpg', label: 'Marcus' },
+                      ].map((preset) => (
+                        <button
+                          key={preset.src}
+                          type="button"
+                          onClick={() => setEditingSpeaker({ ...editingSpeaker, avatarUrl: preset.src })}
+                          className={`w-8 h-8 rounded-full overflow-hidden ring-2 transition ${editingSpeaker.avatarUrl === preset.src ? 'ring-blue-500' : 'ring-[#dedee5] hover:ring-slate-500'}`}
+                          title={preset.label}
+                        >
+                          <img src={preset.src} alt={preset.label} className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Speaker Full Name</label>
-                                                                  <input
-                                                                    type="text"
-                                                                    required
-                                                                    value={editingSpeaker.name}
-                                                                    onChange={(e) => setEditingSpeaker({ ...editingSpeaker, name: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
-                                                                  />
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Role / Title</label>
-                                                                  <input
-                                                                    type="text"
-                                                                    required
-                                                                    value={editingSpeaker.roleTitle}
-                                                                    onChange={(e) => setEditingSpeaker({ ...editingSpeaker, roleTitle: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
-                                                                  />
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Company / Institution</label>
-                                                                  <input
-                                                                    type="text"
-                                                                    value={editingSpeaker.company || ''}
-                                                                    onChange={(e) => setEditingSpeaker({ ...editingSpeaker, company: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
-                                                                  />
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Short Bio (optional)</label>
-                                                                  <textarea
-                                                                    rows={2}
-                                                                    value={editingSpeaker.bio || ''}
-                                                                    onChange={(e) => setEditingSpeaker({ ...editingSpeaker, bio: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5] resize-none"
-                                                                  />
-                                                                </div>
-                                                                <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
-                                                                  <button
-                                                                    type="button"
-                                                                    onClick={() => setEditingSpeaker(null)}
-                                                                    className="px-3 py-1.5 text-xs text-[#9497a9] hover:text-[#101114]"
-                                                                  >
-                                                                    Cancel
-                                                                  </button>
-                                                                  <button
-                                                                    type="submit"
-                                                                    className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-[#101114]"
-                                                                  >
-                                                                    Update Speaker
-                                                                  </button>
-                                                                </div>
-                                                              </form>
-                                                            </div>
-                                                          </div>
-                                                        )}
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Speaker Full Name</label>
+                <input
+                  type="text"
+                  required
+                  value={editingSpeaker.name}
+                  onChange={(e) => setEditingSpeaker({ ...editingSpeaker, name: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Role / Title</label>
+                <input
+                  type="text"
+                  required
+                  value={editingSpeaker.roleTitle}
+                  onChange={(e) => setEditingSpeaker({ ...editingSpeaker, roleTitle: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Company / Institution</label>
+                <input
+                  type="text"
+                  value={editingSpeaker.company || ''}
+                  onChange={(e) => setEditingSpeaker({ ...editingSpeaker, company: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Short Bio (optional)</label>
+                <textarea
+                  rows={2}
+                  value={editingSpeaker.bio || ''}
+                  onChange={(e) => setEditingSpeaker({ ...editingSpeaker, bio: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5] resize-none"
+                />
+              </div>
+              <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
+                <button
+                  type="button"
+                  onClick={() => setEditingSpeaker(null)}
+                  className="px-3 py-1.5 text-xs text-[#9497a9] hover:text-[#101114]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-[#101114]"
+                >
+                  Update Speaker
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
-                                                        {/* MODAL: ADD / EDIT SESSION */}
-                                                        {(showAddSession || editingSession) && (() => {
-                                                          const isEdit = Boolean(editingSession);
-                                                          const sForm = isEdit ? editingSession : newSession;
-                                                          const setSForm = (updater: any) =>
-                                                            isEdit ? setEditingSession(updater) : setNewSession(updater);
-                                                          return (
-                                                          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-                                                            <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-md w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
-                                                              <h3 className="text-base font-bold mb-1">{isEdit ? 'Edit Agenda Session' : 'Add Agenda Session'}</h3>
-                                                              <p className="text-xs text-[#9497a9] mb-4">Set day, time, speaker, location, and session details</p>
-                                                              <form onSubmit={isEdit ? handleUpdateSession : handleCreateSession} className="space-y-3">
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Session Title *</label>
-                                                                  <input
-                                                                    type="text"
-                                                                    required
-                                                                    placeholder="Keynote: The Future of Autonomous Intelligence"
-                                                                    value={sForm.title}
-                                                                    onChange={(e) => setSForm({ ...sForm, title: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                                                                  />
-                                                                </div>
-                                                                <div className="grid grid-cols-2 gap-2">
-                                                                  <div>
-                                                                    <label className="block text-xs font-semibold text-[#686b82] mb-1">Day / Track (e.g. Day 1, Day 2)</label>
-                                                                    <input
-                                                                      type="text"
-                                                                      placeholder="Day 1"
-                                                                      value={sForm.track || ''}
-                                                                      onChange={(e) => setSForm({ ...sForm, track: e.target.value })}
-                                                                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                                                                    />
-                                                                  </div>
-                                                                  <div>
-                                                                    <label className="block text-xs font-semibold text-[#686b82] mb-1">Room / Location</label>
-                                                                    <input
-                                                                      type="text"
-                                                                      placeholder="Main Keynote Hall"
-                                                                      value={sForm.room || ''}
-                                                                      onChange={(e) => setSForm({ ...sForm, room: e.target.value })}
-                                                                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                                                                    />
-                                                                  </div>
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Speaker Name</label>
-                                                                  <input
-                                                                    type="text"
-                                                                    placeholder="e.g. Dr. Sarah Jenkins"
-                                                                    value={sForm.speakerIds || ''}
-                                                                    onChange={(e) => setSForm({ ...sForm, speakerIds: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                                                                  />
-                                                                </div>
-                                                                <div className="grid grid-cols-2 gap-2">
-                                                                  <div>
-                                                                    <label className="block text-xs font-semibold text-[#686b82] mb-1">Start Time *</label>
-                                                                    <input
-                                                                      type="datetime-local"
-                                                                      required
-                                                                      value={sForm.startAt}
-                                                                      onChange={(e) => setSForm({ ...sForm, startAt: e.target.value })}
-                                                                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                                                                    />
-                                                                  </div>
-                                                                  <div>
-                                                                    <label className="block text-xs font-semibold text-[#686b82] mb-1">End Time *</label>
-                                                                    <input
-                                                                      type="datetime-local"
-                                                                      required
-                                                                      value={sForm.endAt}
-                                                                      onChange={(e) => setSForm({ ...sForm, endAt: e.target.value })}
-                                                                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                                                                    />
-                                                                  </div>
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Description</label>
-                                                                  <textarea
-                                                                    rows={2}
-                                                                    placeholder="Brief summary of session topics..."
-                                                                    value={sForm.description || ''}
-                                                                    onChange={(e) => setSForm({ ...sForm, description: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] resize-none"
-                                                                  />
-                                                                </div>
-                                                                <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
-                                                                  <button
-                                                                    type="button"
-                                                                    onClick={() => {
-                                                                      setShowAddSession(false);
-                                                                      setEditingSession(null);
-                                                                    }}
-                                                                    className="px-3 py-1.5 text-xs text-[#9497a9] hover:text-[#101114]"
-                                                                  >
-                                                                    Cancel
-                                                                  </button>
-                                                                  <button
-                                                                    type="submit"
-                                                                    className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white"
-                                                                  >
-                                                                    {isEdit ? 'Update Session' : 'Save Session'}
-                                                                  </button>
-                                                                </div>
-                                                              </form>
-                                                            </div>
-                                                          </div>
-                                                          );
-                                                        })()}
+      {/* MODAL: ADD / EDIT SESSION */}
+      {(showAddSession || editingSession) && (() => {
+        const isEdit = Boolean(editingSession);
+        const sForm = isEdit ? editingSession : newSession;
+        const setSForm = (updater: any) =>
+          isEdit ? setEditingSession(updater) : setNewSession(updater);
+        return (
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-md w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
+              <h3 className="text-base font-bold mb-1">{isEdit ? 'Edit Agenda Session' : 'Add Agenda Session'}</h3>
+              <p className="text-xs text-[#9497a9] mb-4">Set day, time, speaker, location, and session details</p>
+              <form onSubmit={isEdit ? handleUpdateSession : handleCreateSession} className="space-y-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Session Title *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Keynote: The Future of Autonomous Intelligence"
+                    value={sForm.title}
+                    onChange={(e) => setSForm({ ...sForm, title: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#686b82] mb-1">Day / Track (e.g. Day 1, Day 2)</label>
+                    <input
+                      type="text"
+                      placeholder="Day 1"
+                      value={sForm.track || ''}
+                      onChange={(e) => setSForm({ ...sForm, track: e.target.value })}
+                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#686b82] mb-1">Room / Location</label>
+                    <input
+                      type="text"
+                      placeholder="Main Keynote Hall"
+                      value={sForm.room || ''}
+                      onChange={(e) => setSForm({ ...sForm, room: e.target.value })}
+                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Speaker Name</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Dr. Sarah Jenkins"
+                    value={sForm.speakerIds || ''}
+                    onChange={(e) => setSForm({ ...sForm, speakerIds: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#686b82] mb-1">Start Time *</label>
+                    <input
+                      type="datetime-local"
+                      required
+                      value={sForm.startAt}
+                      onChange={(e) => setSForm({ ...sForm, startAt: e.target.value })}
+                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#686b82] mb-1">End Time *</label>
+                    <input
+                      type="datetime-local"
+                      required
+                      value={sForm.endAt}
+                      onChange={(e) => setSForm({ ...sForm, endAt: e.target.value })}
+                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Description</label>
+                  <textarea
+                    rows={2}
+                    placeholder="Brief summary of session topics..."
+                    value={sForm.description || ''}
+                    onChange={(e) => setSForm({ ...sForm, description: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] resize-none"
+                  />
+                </div>
+                <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAddSession(false);
+                      setEditingSession(null);
+                    }}
+                    className="px-3 py-1.5 text-xs text-[#9497a9] hover:text-[#101114]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white"
+                  >
+                    {isEdit ? 'Update Session' : 'Save Session'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        );
+      })()}
 
-                                                        {/* MODAL: ADD SPONSOR */}
-                                                        {showAddSponsor && (
-                                                          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-                                                            <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-md w-full p-6 text-[#101114] shadow-2xl">
-                                                              <h3 className="text-base font-bold mb-1">Add Sponsor / Partner</h3>
-                                                              <p className="text-xs text-[#9497a9] mb-4">Set partner brand and tier</p>
-                                                              <form onSubmit={handleCreateSponsor} className="space-y-3">
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Company Name</label>
-                                                                  <input
-                                                                    type="text"
-                                                                    required
-                                                                    placeholder="e.g. OpenAI Cloud"
-                                                                    value={newSponsor.name}
-                                                                    onChange={(e) => setNewSponsor({ ...newSponsor, name: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                                                                  />
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Sponsorship Tier</label>
-                                                                  <select
-                                                                    value={newSponsor.tier}
-                                                                    onChange={(e) => setNewSponsor({ ...newSponsor, tier: e.target.value })}
-                                                                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
-                                                                  >
-                                                                    <option value="PLATINUM">Platinum Tier</option>
-                                                                    <option value="GOLD">Gold Tier</option>
-                                                                    <option value="SILVER">Silver Tier</option>
-                                                                    <option value="COMMUNITY">Community Partner</option>
-                                                                  </select>
-                                                                </div>
-                                                                <div>
-                                                                  <label className="block text-xs font-semibold text-[#686b82] mb-1">Sponsor Logo (Cloudinary Upload)</label>
-                                                                  <div className="flex items-center space-x-3">
-                                                                    <div className="w-12 h-12 rounded-xl bg-[#f0f0f5] border border-[#dedee5] flex items-center justify-center overflow-hidden shrink-0">
-                                                                      {newSponsor.logoUrl ? (
-                                                                        <img src={newSponsor.logoUrl} alt="Sponsor logo" className="w-full h-full object-contain p-1" />
-                                                                      ) : (
-                                                                        <ImageIcon className="w-5 h-5 text-slate-400" />
-                                                                      )}
-                                                                    </div>
-                                                                    <label className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-[#f0f0f5] hover:bg-[#e8e8f0] border border-[#dedee5] text-xs font-semibold cursor-pointer transition">
-                                                                      {uploadingImageKey === 'sponsor-logo' ? (
-                                                                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#7132f5]" />
-                                                                      ) : (
-                                                                        <Upload className="w-3.5 h-3.5 text-[#7132f5]" />
-                                                                      )}
-                                                                      <span>{uploadingImageKey === 'sponsor-logo' ? 'Uploading...' : 'Upload Logo'}</span>
-                                                                      <input
-                                                                        type="file"
-                                                                        accept="image/png,image/jpeg,image/webp"
-                                                                        className="hidden"
-                                                                        onChange={async (e) => {
-                                                                          const file = e.target.files?.[0];
-                                                                          if (!file || !tenantId) return;
-                                                                          setUploadingImageKey('sponsor-logo');
-                                                                          try {
-                                                                            const uploaded = await uploadTenantImage(tenantId, file, {
-                                                                              context: 'SPONSOR',
-                                                                              oldPublicId: newSponsor.logoPublicId,
-                                                                            });
-                                                                            setNewSponsor((prev) => ({ ...prev, logoUrl: uploaded.url, logoPublicId: uploaded.publicId }));
-                                                                          } catch (err: any) {
-                                                                            alert(err.response?.data?.message || err.message || 'Failed to upload sponsor logo');
-                                                                          } finally {
-                                                                            setUploadingImageKey(null);
-                                                                            e.target.value = '';
-                                                                          }
-                                                                        }}
-                                                                      />
-                                                                    </label>
-                                                                    {newSponsor.logoUrl && (
-                                                                      <button
-                                                                        type="button"
-                                                                        onClick={async () => {
-                                                                          if (newSponsor.logoPublicId && tenantId) {
-                                                                            await deleteTenantImageByPublicId(tenantId, newSponsor.logoPublicId).catch(() => {});
-                                                                          }
-                                                                          setNewSponsor((prev) => ({ ...prev, logoUrl: '', logoPublicId: '' }));
-                                                                        }}
-                                                                        className="p-2 rounded-lg text-red-500 hover:bg-red-50 transition"
-                                                                        title="Remove logo"
-                                                                      >
-                                                                        <Trash2 className="w-3.5 h-3.5" />
-                                                                      </button>
-                                                                    )}
-                                                                  </div>
-                                                                </div>
-                                                                <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
-                                                                  <button
-                                                                    type="button"
-                                                                    onClick={() => setShowAddSponsor(false)}
-                                                                    className="px-3 py-1.5 text-xs text-[#9497a9] hover:text-[#101114]"
-                                                                  >
-                                                                    Cancel
-                                                                  </button>
-                                                                  <button
-                                                                    type="submit"
-                                                                    className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-[#101114]"
-                                                                  >
-                                                                    Save Sponsor
-                                                                  </button>
-                                                                </div>
-                                                              </form>
-                                                            </div>
-                                                          </div>
-                                                        )}
+      {/* MODAL: ADD SPONSOR */}
+      {showAddSponsor && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-md w-full p-6 text-[#101114] shadow-2xl">
+            <h3 className="text-base font-bold mb-1">Add Sponsor / Partner</h3>
+            <p className="text-xs text-[#9497a9] mb-4">Set partner brand and tier</p>
+            <form onSubmit={handleCreateSponsor} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Company Name</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. OpenAI Cloud"
+                  value={newSponsor.name}
+                  onChange={(e) => setNewSponsor({ ...newSponsor, name: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Sponsorship Tier</label>
+                <select
+                  value={newSponsor.tier}
+                  onChange={(e) => setNewSponsor({ ...newSponsor, tier: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                >
+                  <option value="PLATINUM">Platinum Tier</option>
+                  <option value="GOLD">Gold Tier</option>
+                  <option value="SILVER">Silver Tier</option>
+                  <option value="COMMUNITY">Community Partner</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#686b82] mb-1">Sponsor Logo (Cloudinary Upload)</label>
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 rounded-xl bg-[#f0f0f5] border border-[#dedee5] flex items-center justify-center overflow-hidden shrink-0">
+                    {newSponsor.logoUrl ? (
+                      <img src={newSponsor.logoUrl} alt="Sponsor logo" className="w-full h-full object-contain p-1" />
+                    ) : (
+                      <ImageIcon className="w-5 h-5 text-slate-400" />
+                    )}
+                  </div>
+                  <label className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-[#f0f0f5] hover:bg-[#e8e8f0] border border-[#dedee5] text-xs font-semibold cursor-pointer transition">
+                    {uploadingImageKey === 'sponsor-logo' ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#7132f5]" />
+                    ) : (
+                      <Upload className="w-3.5 h-3.5 text-[#7132f5]" />
+                    )}
+                    <span>{uploadingImageKey === 'sponsor-logo' ? 'Uploading...' : 'Upload Logo'}</span>
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file || !tenantId) return;
+                        setUploadingImageKey('sponsor-logo');
+                        try {
+                          const uploaded = await uploadTenantImage(tenantId, file, {
+                            context: 'SPONSOR',
+                            oldPublicId: newSponsor.logoPublicId,
+                          });
+                          setNewSponsor((prev) => ({ ...prev, logoUrl: uploaded.url, logoPublicId: uploaded.publicId }));
+                        } catch (err: any) {
+                          alert(err.response?.data?.message || err.message || 'Failed to upload sponsor logo');
+                        } finally {
+                          setUploadingImageKey(null);
+                          e.target.value = '';
+                        }
+                      }}
+                    />
+                  </label>
+                  {newSponsor.logoUrl && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (newSponsor.logoPublicId && tenantId) {
+                          await deleteTenantImageByPublicId(tenantId, newSponsor.logoPublicId).catch(() => { });
+                        }
+                        setNewSponsor((prev) => ({ ...prev, logoUrl: '', logoPublicId: '' }));
+                      }}
+                      className="p-2 rounded-lg text-red-500 hover:bg-red-50 transition"
+                      title="Remove logo"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
+                <button
+                  type="button"
+                  onClick={() => setShowAddSponsor(false)}
+                  className="px-3 py-1.5 text-xs text-[#9497a9] hover:text-[#101114]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-[#101114]"
+                >
+                  Save Sponsor
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* MODAL: VIEW INQUIRY MESSAGE */}
       {selectedMessage && (
@@ -4647,7 +4637,7 @@ export const BuilderPage: React.FC = () => {
                       onClick={async () => {
                         const oldPid = editingExhibitor ? editingExhibitor.logoPublicId : (newExhibitor as any).logoPublicId;
                         if (oldPid && tenantId) {
-                          await deleteTenantImageByPublicId(tenantId, oldPid).catch(() => {});
+                          await deleteTenantImageByPublicId(tenantId, oldPid).catch(() => { });
                         }
                         if (editingExhibitor) {
                           setEditingExhibitor({ ...editingExhibitor, logoUrl: '', logoPublicId: '' });
@@ -4853,8 +4843,8 @@ export const BuilderPage: React.FC = () => {
           </div>
         </div>
       )}
-                                                      </div>
-                                                    );
+    </div>
+  );
 };
 
 

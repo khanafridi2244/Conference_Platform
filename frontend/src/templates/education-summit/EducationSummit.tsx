@@ -70,9 +70,8 @@ export const DEFAULT_EDUCATION_SUMMIT_IMAGES = {
 export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
   summitName: 'GLOBAL EDUCATION SUMMIT 2026',
   summitSubtitle: 'Empowering Next-Generation Educators, Researchers, and Academic Pioneers',
-  heroBadge: 'ANNUAL ACADEMIC CONVENTION',
-  eventDate: '2026-10-15T09:00:00',
-  displayDates: 'October 15 – 18, 2026',
+  eventDate: '2027-10-15T09:00:00',
+  displayDates: 'October 15 – 18, 2027',
   venue: 'Harvard Science Center & Global Hall, Cambridge MA',
   venueAddress: '1 Oxford St, Cambridge, MA 02138, United States',
   contactEmail: 'admissions@educationsummit.org',
@@ -715,11 +714,6 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
 
             {/* Content Container */}
             <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center flex flex-col items-center text-white">
-              {/* Badge */}
-              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-600/30 border border-blue-400/40 text-xs font-bold tracking-widest text-blue-200 uppercase mb-6 shadow-sm">
-                <School className="w-4 h-4 text-amber-400" />
-                <span>{conf.heroBadge}</span>
-              </div>
 
               {/* Main Headline */}
               <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] text-white uppercase drop-shadow-md">
@@ -759,32 +753,32 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                     </span>
                   </div>
                 ) : (
-                <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
-                  <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
-                    <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                      {String(timeLeft.days).padStart(2, '0')}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Days</span>
+                  <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+                    <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
+                      <span className="block text-xl sm:text-3xl font-black text-white font-mono">
+                        {String(timeLeft.days).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Days</span>
+                    </div>
+                    <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
+                      <span className="block text-xl sm:text-3xl font-black text-white font-mono">
+                        {String(timeLeft.hours).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Hours</span>
+                    </div>
+                    <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
+                      <span className="block text-xl sm:text-3xl font-black text-white font-mono">
+                        {String(timeLeft.minutes).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Mins</span>
+                    </div>
+                    <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
+                      <span className="block text-xl sm:text-3xl font-black text-white font-mono">
+                        {String(timeLeft.seconds).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Secs</span>
+                    </div>
                   </div>
-                  <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
-                    <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                      {String(timeLeft.hours).padStart(2, '0')}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Hours</span>
-                  </div>
-                  <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
-                    <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                      {String(timeLeft.minutes).padStart(2, '0')}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Mins</span>
-                  </div>
-                  <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
-                    <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                      {String(timeLeft.seconds).padStart(2, '0')}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Secs</span>
-                  </div>
-                </div>
                 )}
               </div>
 
@@ -1080,11 +1074,10 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                       <button
                         key={d.id}
                         onClick={() => setActiveDay(d.id)}
-                        className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                          resolvedDay === d.id
-                            ? 'bg-blue-700 text-white shadow-md'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
-                        }`}
+                        className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${resolvedDay === d.id
+                          ? 'bg-blue-700 text-white shadow-md'
+                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
+                          }`}
                       >
                         <span className="block">{d.label}{d.date && d.date !== d.label ? ` • ${d.date}` : ''}</span>
                         <span className="block text-[10px] font-normal opacity-80">{d.desc}</span>
@@ -1648,9 +1641,8 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
               <button
                 key={d.id}
                 onClick={() => setActiveDay(d.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold ${
-                  resolvedDay === d.id ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700'
-                }`}
+                className={`px-4 py-2 rounded-xl text-xs font-bold ${resolvedDay === d.id ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700'
+                  }`}
               >
                 {d.label}
               </button>

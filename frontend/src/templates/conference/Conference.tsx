@@ -139,7 +139,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
         ? JSON.parse(theme.sectionsConfig)
         : theme.sectionsConfig;
     }
-  } catch (e) {}
+  } catch (e) { }
 
   // Organizer custom images (with safe fallbacks to default template assets)
   const images = {
@@ -552,10 +552,6 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
         {/* Content Container */}
         <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center flex flex-col items-center">
           {/* Decorative Tag / Badge */}
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-xs font-extrabold uppercase tracking-widest text-indigo-200 mb-6 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-            <span>{confDates} • Annual Design Gathering</span>
-          </div>
 
           {/* Large Hero Heading */}
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] text-white max-w-4xl drop-shadow-sm break-words">
@@ -826,11 +822,10 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                   setExpandedSessionIds({});
                   setExpandAll(false);
                 }}
-                className={`px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition flex flex-col items-center min-w-[120px] ${
-                  resolvedDay === tab.key
+                className={`px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition flex flex-col items-center min-w-[120px] ${resolvedDay === tab.key
                     ? 'bg-slate-900 text-white shadow-md'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
+                  }`}
               >
                 <span>{tab.label}</span>
                 <span className="text-[10px] font-normal opacity-80">{tab.date}</span>
@@ -845,11 +840,10 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
               return (
                 <div
                   key={session.id}
-                  className={`rounded-2xl border transition-all ${
-                    session.isBreak
+                  className={`rounded-2xl border transition-all ${session.isBreak
                       ? 'bg-amber-50/40 border-amber-200/60'
                       : 'bg-white border-slate-200 hover:border-indigo-300 hover:shadow-md'
-                  }`}
+                    }`}
                 >
                   <div
                     onClick={() => toggleSession(session.id)}
@@ -1045,11 +1039,10 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
             ].map((tier) => (
               <div
                 key={tier.id}
-                className={`p-6 rounded-3xl border flex flex-col justify-between ${
-                  tier.featured
+                className={`p-6 rounded-3xl border flex flex-col justify-between ${tier.featured
                     ? 'border-indigo-600 bg-indigo-50/30 shadow-xl relative'
                     : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
+                  }`}
               >
                 {tier.featured && (
                   <span className="absolute -top-3 right-6 text-[9px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-600 text-white">
@@ -1079,11 +1072,10 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                   style={{
                     backgroundColor: tier.featured ? primaryColor : undefined
                   }}
-                  className={`w-full mt-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition ${
-                    tier.featured
+                  className={`w-full mt-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition ${tier.featured
                       ? 'text-white shadow-md hover:opacity-95'
                       : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-                  }`}
+                    }`}
                 >
                   Select {tier.name}
                 </button>
