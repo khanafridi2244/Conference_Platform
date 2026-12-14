@@ -763,12 +763,6 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
 
             {/* Content Container */}
             <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center flex flex-col items-center">
-              {/* Badge */}
-              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-fuchsia-950/70 border border-fuchsia-500/40 text-xs font-black tracking-widest text-fuchsia-300 uppercase mb-6 shadow-lg shadow-fuchsia-900/30">
-                <Flame className="w-4 h-4 text-orange-400" />
-                <span>{conf.heroBadge || 'LIVE MUSIC EXPERIENCE'}</span>
-              </div>
-
               {/* Main Headline */}
               <h1
                 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.05] text-white uppercase drop-shadow-lg break-words"

@@ -905,12 +905,6 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
             <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#FF6B00]/20 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 py-16 text-center space-y-7">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold text-orange-400 uppercase tracking-widest shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse" />
-                <span>{conf.heroBadge}</span>
-              </div>
-
               {/* Title */}
               <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white leading-[1.08] break-words">
                 {conf.heroHeading.includes('&') ? (
