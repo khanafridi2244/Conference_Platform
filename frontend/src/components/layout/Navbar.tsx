@@ -147,7 +147,7 @@ export const Navbar: React.FC = () => {
             ) : (
               <div className="flex items-center space-x-3">
                 <Link
-                  to="/register?mode=login"
+                  to="/login"
                   className="text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white px-3 py-2 transition-colors hidden sm:inline-block"
                 >
                   Sign In
@@ -216,7 +216,7 @@ export const Navbar: React.FC = () => {
             {!isAuthenticated && (
               <div className="pt-2 border-t border-white/10">
                 <Link
-                  to="/register?mode=login"
+                  to="/login"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block w-full py-2.5 px-4 text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-white"
                 >

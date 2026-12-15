@@ -7,7 +7,6 @@ import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import {
   UserPlus,
-  LogIn,
   AlertCircle,
   Lock,
   Mail,
@@ -21,7 +20,7 @@ import {
 
 export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const { isAuthenticated, isSuperAdmin, login } = useAuth();
 
   useEffect(() => {
@@ -30,13 +29,11 @@ export const RegisterPage: React.FC = () => {
     }
   }, [isAuthenticated, isSuperAdmin, navigate]);
 
-  const initialMode = searchParams.get('mode') === 'login' ? 'login' : 'register';
-  const [authMode, setAuthMode] = useState<'register' | 'login'>(initialMode);
-
   useEffect(() => {
-    const mode = searchParams.get('mode') === 'login' ? 'login' : 'register';
-    setAuthMode(mode);
-  }, [searchParams]);
+    if (searchParams.get('mode') === 'login') {
+      navigate('/login', { replace: true });
+    }
+  }, [searchParams, navigate]);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -46,17 +43,6 @@ export const RegisterPage: React.FC = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const switchMode = (mode: 'register' | 'login') => {
-    if (mode === 'login') {
-      navigate('/login');
-    } else {
-      setAuthMode('register');
-      setError('');
-      setSearchParams({});
-      navigate('/register');
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -65,25 +51,15 @@ export const RegisterPage: React.FC = () => {
       if (searchParams.get('template')) {
         sessionStorage.setItem('preferredTemplate', searchParams.get('template') || '');
       }
-      if (authMode === 'register') {
-        const res = await api.post('/auth/register', { name, email, password });
-        const { user, token, refreshToken } = res.data.data;
-        login(token, user, refreshToken);
-        navigate(user.role === 'SUPER_ADMIN' ? '/admin' : '/dashboard');
-      } else {
-        const res = await api.post('/auth/login', { email, password });
-        const { user, token, refreshToken } = res.data.data;
-        login(token, user, refreshToken);
-        navigate(user.role === 'SUPER_ADMIN' ? '/admin' : '/dashboard');
-      }
+      const res = await api.post('/auth/register', { name, email, password });
+      const { user, token, refreshToken } = res.data.data;
+      login(token, user, refreshToken);
+      navigate(user.role === 'SUPER_ADMIN' ? '/admin' : '/dashboard');
     } catch (err: any) {
       setError(
         !err.response
           ? 'Cannot reach backend server. Please verify the backend service is running and reachable.'
-          : err.response?.data?.message ||
-          (authMode === 'register'
-            ? 'Registration failed. Please check inputs.'
-            : 'Sign in failed. Invalid credentials.')
+          : err.response?.data?.message || 'Registration failed. Please check inputs.'
       );
     } finally {
       setLoading(false);
@@ -129,25 +105,19 @@ export const RegisterPage: React.FC = () => {
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-6 sm:px-10 py-12 sm:py-14 flex flex-col items-center text-center">
 
-          <h1 className=" text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-3xl mb-6">
-            {authMode === 'register' ? (
-              <>Launch your first conference with <span className="text-[#FF6B00]">Confera</span></>
-            ) : (
-              <>Welcome back to <span className="text-[#FF6B00]">Confera</span></>
-            )}
+          <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-3xl mb-6">
+            Launch your first conference with <span className="text-[#FF6B00]">Confera</span>
           </h1>
 
-          <p className=" text-base sm:text-lg leading-relaxed max-w-xl mb-10">
-            {authMode === 'register'
-              ? 'Create a free workspace and deploy fully isolated, branded conference portals with dedicated databases and real-time management.'
-              : 'Sign in to manage your conferences, music events, and educational summits — all from one powerful platform.'}
+          <p className="text-white/80 text-base sm:text-lg leading-relaxed max-w-xl mb-10">
+            Create a free workspace and deploy fully isolated, branded conference portals with dedicated databases and real-time management.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#FF6B00]">{s.value}</div>
-                <div className="text-xs text font-medium mt-0.5 text-[#FF6B00]">{s.label}</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">{s.value}</div>
+                <div className="text-xs text-white/70 font-medium mt-0.5">{s.label}</div>
               </div>
             ))}
           </div>
@@ -175,23 +145,15 @@ export const RegisterPage: React.FC = () => {
 
                   {/* Mode tabs */}
                   <div className="flex bg-slate-50 rounded-2xl p-1 mb-7 border border-slate-100">
-                    <button
-                      type="button"
-                      onClick={() => switchMode('login')}
-                      className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all ${authMode === 'login'
-                        ? 'bg-white text-[#FF6B00] shadow-sm border border-orange-100'
-                        : 'text-slate-500 hover:text-slate-800'
-                        }`}
+                    <Link
+                      to="/login"
+                      className="flex-1 py-2.5 rounded-xl text-xs font-bold text-center text-slate-500 hover:text-slate-800 transition-all flex items-center justify-center"
                     >
                       Sign In
-                    </button>
+                    </Link>
                     <button
                       type="button"
-                      onClick={() => switchMode('register')}
-                      className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all ${authMode === 'register'
-                        ? 'bg-white text-[#FF6B00] shadow-sm border border-orange-100'
-                        : 'text-slate-500 hover:text-slate-800'
-                        }`}
+                      className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-white text-[#FF6B00] shadow-sm border border-orange-100 transition-all cursor-default"
                     >
                       Create Account
                     </button>
@@ -200,12 +162,10 @@ export const RegisterPage: React.FC = () => {
                   {/* Card heading */}
                   <div className="mb-7">
                     <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-                      {authMode === 'register' ? 'Create Your Workspace' : 'Sign In'}
+                      Create Your Workspace
                     </h2>
                     <p className="text-sm text-slate-500 mt-1.5">
-                      {authMode === 'register'
-                        ? 'Start managing professional conferences today, for free.'
-                        : 'Access your conference workspace and start managing.'}
+                      Start managing professional conferences today, for free.
                     </p>
                   </div>
 
@@ -222,24 +182,22 @@ export const RegisterPage: React.FC = () => {
                   {/* Form */}
                   <form onSubmit={handleSubmit} className="space-y-5">
 
-                    {/* Full Name — register only */}
-                    {authMode === 'register' && (
-                      <div>
-                        <div className="relative group">
-                          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#FF6B00] transition-colors">
-                            <User className="w-4 h-4" />
-                          </div>
-                          <input
-                            type="text"
-                            required
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            placeholder="Enter your full name"
-                            className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/12 focus:bg-white transition-all"
-                          />
+                    {/* Full Name */}
+                    <div>
+                      <div className="relative group">
+                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#FF6B00] transition-colors">
+                          <User className="w-4 h-4" />
                         </div>
+                        <input
+                          type="text"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Enter your full name"
+                          className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/12 focus:bg-white transition-all"
+                        />
                       </div>
-                    )}
+                    </div>
 
                     {/* Email */}
                     <div>
@@ -282,18 +240,6 @@ export const RegisterPage: React.FC = () => {
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
                       </div>
-
-                      {/* Forgot Password link when in login mode */}
-                      {authMode === 'login' && (
-                        <div className="flex justify-end mt-2">
-                          <Link
-                            to="/forgot-password"
-                            className="text-xs font-medium text-[#f97316] hover:text-[#ea580c] hover:underline transition-colors"
-                          >
-                            Forgot Password?
-                          </Link>
-                        </div>
-                      )}
                     </div>
 
                     {/* Submit */}
@@ -312,18 +258,12 @@ export const RegisterPage: React.FC = () => {
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
                           </svg>
-                          <span>Processing...</span>
-                        </>
-                      ) : authMode === 'register' ? (
-                        <>
-                          <UserPlus className="w-4 h-4" />
-                          <span>Create Free Workspace</span>
-                          <ArrowRight className="w-4 h-4" />
+                          <span>Creating Workspace...</span>
                         </>
                       ) : (
                         <>
-                          <LogIn className="w-4 h-4" />
-                          <span>Sign In to Workspace</span>
+                          <UserPlus className="w-4 h-4" />
+                          <span>Create Free Workspace</span>
                           <ArrowRight className="w-4 h-4" />
                         </>
                       )}
@@ -333,28 +273,13 @@ export const RegisterPage: React.FC = () => {
                   {/* Switch mode link */}
                   <div className="mt-6 text-center">
                     <p className="text-sm text-slate-500">
-                      {authMode === 'register' ? (
-                        <>
-                          Already have an account?{' '}
-                          <Link
-                            to="/login"
-                            className="text-[#FF6B00] font-bold hover:text-orange-700 transition-colors"
-                          >
-                            Sign in →
-                          </Link>
-                        </>
-                      ) : (
-                        <>
-                          New to Confera?{' '}
-                          <Link
-                            to="/register"
-                            onClick={() => switchMode('register')}
-                            className="text-[#FF6B00] font-bold hover:text-orange-700 transition-colors"
-                          >
-                            Create an Account →
-                          </Link>
-                        </>
-                      )}
+                      Already have an account?{' '}
+                      <Link
+                        to="/login"
+                        className="text-[#FF6B00] font-bold hover:text-orange-700 transition-colors"
+                      >
+                        Sign in →
+                      </Link>
                     </p>
                   </div>
                 </div>
