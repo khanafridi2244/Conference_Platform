@@ -92,7 +92,7 @@ export const RegisterPage: React.FC = () => {
       <section className="relative w-full overflow-hidden" style={{ minHeight: '380px' }}>
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/photo-1573164574572-cb89e39749b4.avif')" }}
+          style={{ backgroundImage: "url('images/conference-main.jpg')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#0f141c]/94 via-[#191e24]/88 to-[#FF6B00]/25" />
         <div
@@ -123,7 +123,7 @@ export const RegisterPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#fdfbf7] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[#fdfbf7] to-transparent" />
       </section>
 
       {/* ══════════════════════════════════════
@@ -136,7 +136,7 @@ export const RegisterPage: React.FC = () => {
 
             {/* ── FORM CARD ── */}
             <div className="w-full lg:max-w-[460px] flex-shrink-0">
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-[0_8px_48px_rgba(0,0,0,0.10)] overflow-hidden">
+              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
 
                 {/* Top accent bar */}
                 <div className="h-1.5 w-full bg-gradient-to-r from-[#FF6B00] via-orange-400 to-amber-400" />
