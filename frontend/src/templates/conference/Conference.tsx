@@ -389,13 +389,14 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
   const confVenue = event.venueName || 'San Diego Convention Center, CA';
 
   // About section dynamic content
+  const aboutTitle = customConfig.aboutTitle || theme.aboutTitle || 'About The Conference';
   const aboutHeading = customConfig.aboutHeading || theme.aboutHeading || 'The Premier Gathering for Creative Minds & Design Leaders';
-  const aboutBody = customConfig.aboutDescription || theme.aboutDescription || '{aboutBody}';
+  const aboutBody = customConfig.aboutDescription || theme.aboutDescription || 'Join visionary designers, engineers, and creative directors for four days of keynotes, hands-on workshops, and unforgettable community connection.';
   const aboutQuote = customConfig.aboutQuote || theme.aboutQuote || '\u201cDesign creates culture. Culture shapes values. Values determine the future of human technology.\u201d';
   const aboutQuoteAuthor = customConfig.aboutQuoteAuthor || theme.aboutQuoteAuthor || '\u2014 Curators, Design Conference 2026';
 
   // Sponsors tagline
-  const sponsorsTagline = customConfig.sponsorsTagline || theme.sponsorsTagline || '{sponsorsTagline}';
+  const sponsorsTagline = customConfig.sponsorsTagline || theme.sponsorsTagline || 'Trusted by over 150 organizations in more than 50 countries';
 
   // Footer contact
   const displayContactEmail = customConfig.contactEmail || theme.contactEmail || 'support@confera.io';
@@ -689,11 +690,11 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
           {/* Right Column: Copy & Highlight Quote */}
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
-              <span>About The Conference</span>
+              <span>{aboutTitle}</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              The Premier Gathering for Creative Minds & Design Leaders
+              {aboutHeading}
             </h2>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">

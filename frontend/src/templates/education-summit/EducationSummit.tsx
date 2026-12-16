@@ -45,6 +45,7 @@ import api from '../../services/api';
 import { buildDynamicSchedule } from '../../utils/scheduleHelpers';
 import { useEventCountdown } from '../../hooks/useEventCountdown';
 import { validateContactFields } from '../../utils/contactValidation';
+import { mergeTemplateConfig } from '../../utils/templateConfig';
 
 // =============================================================================
 // CENTRALIZED DEFAULT IMAGES FOR EDUCATION SUMMIT TEMPLATE
@@ -281,14 +282,19 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
     }
   } catch (e) { }
 
-  // Merge values with defaults
+  // Merge values with defaults (skipping empty strings so defaults stay intact)
+  const merged = mergeTemplateConfig(DEFAULT_EDUCATION_SUMMIT_CONFIG, theme, customConfig);
   const conf = {
-    ...DEFAULT_EDUCATION_SUMMIT_CONFIG,
-    ...theme,
-    ...customConfig,
+    ...merged,
     summitName: site.name || customConfig.eventName || customConfig.summitName || event.title || DEFAULT_EDUCATION_SUMMIT_CONFIG.summitName,
     heroHeading: theme.heroTitle || customConfig.heroTitle || site.name || customConfig.eventName || DEFAULT_EDUCATION_SUMMIT_CONFIG.summitName,
     summitSubtitle: theme.heroSubtitle || customConfig.summitSubtitle || event.tagline || DEFAULT_EDUCATION_SUMMIT_CONFIG.summitSubtitle,
+    heroCtaText: theme.heroCtaText || customConfig.heroCtaText || 'Register Now',
+    introSubtitle: customConfig.aboutHeading || theme.aboutHeading || customConfig.introSubtitle || DEFAULT_EDUCATION_SUMMIT_CONFIG.introSubtitle,
+    introTitle: customConfig.aboutTitle || theme.aboutTitle || customConfig.introTitle || DEFAULT_EDUCATION_SUMMIT_CONFIG.introTitle,
+    introDescription: customConfig.aboutDescription || theme.aboutDescription || customConfig.introDescription || DEFAULT_EDUCATION_SUMMIT_CONFIG.introDescription,
+    aboutQuote: customConfig.aboutQuote || theme.aboutQuote || '',
+    aboutQuoteAuthor: customConfig.aboutQuoteAuthor || theme.aboutQuoteAuthor || '',
     displayDates: customConfig.displayDates || DEFAULT_EDUCATION_SUMMIT_CONFIG.displayDates,
     venue: event.venueName || customConfig.venue || DEFAULT_EDUCATION_SUMMIT_CONFIG.venue,
     venueAddress: event.venueAddress || customConfig.venueAddress || DEFAULT_EDUCATION_SUMMIT_CONFIG.venueAddress,
@@ -792,7 +798,7 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                   className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 active:scale-95 transition-all"
                 >
                   <Ticket className="w-4 h-4" />
-                  <span>Register Now</span>
+                  <span>{conf.heroCtaText}</span>
                 </button>
                 <button
                   onClick={() => navigateTo('home', 'schedule')}
@@ -849,6 +855,17 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
                   {conf.introDescription}
                 </p>
+
+                {conf.aboutQuote && (
+                  <div className="p-4 rounded-2xl bg-white border-l-4 border-blue-700 shadow-sm space-y-1.5">
+                    <p className="italic text-sm text-slate-800 leading-relaxed">{conf.aboutQuote}</p>
+                    {conf.aboutQuoteAuthor && (
+                      <div className="text-xs font-bold text-blue-700 uppercase tracking-wider">
+                        {conf.aboutQuoteAuthor}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* 3-Point Checklist */}
                 <div className="space-y-3 pt-2">

@@ -52,6 +52,7 @@ import api from '../../services/api';
 import { buildDynamicSchedule } from '../../utils/scheduleHelpers';
 import { useEventCountdown } from '../../hooks/useEventCountdown';
 import { validateContactFields } from '../../utils/contactValidation';
+import { mergeTemplateConfig } from '../../utils/templateConfig';
 
 // =============================================================================
 // CENTRALIZED DEFAULT IMAGES FOR MUSIC FESTIVAL TEMPLATE
@@ -306,14 +307,20 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
     }
   } catch (e) {}
 
-  // Merge values with defaults
+  // Merge values with defaults (skipping empty strings so defaults stay intact)
+  const merged = mergeTemplateConfig(DEFAULT_MUSIC_FESTIVAL_CONFIG, theme, customConfig);
   const conf = {
-    ...DEFAULT_MUSIC_FESTIVAL_CONFIG,
-    ...theme,
-    ...customConfig,
+    ...merged,
     festivalName: site.name || customConfig.eventName || customConfig.festivalName || event.title || DEFAULT_MUSIC_FESTIVAL_CONFIG.festivalName,
     heroHeading: theme.heroTitle || customConfig.heroTitle || site.name || customConfig.eventName || DEFAULT_MUSIC_FESTIVAL_CONFIG.festivalName,
     festivalSubtitle: theme.heroSubtitle || customConfig.festivalSubtitle || event.tagline || DEFAULT_MUSIC_FESTIVAL_CONFIG.festivalSubtitle,
+    heroCtaText: theme.heroCtaText || customConfig.heroCtaText || 'Buy Tickets',
+    secondaryCtaText: customConfig.secondaryCtaText || theme.secondaryCtaText || 'Explore Lineup',
+    aboutSubtitle: customConfig.aboutHeading || theme.aboutHeading || customConfig.aboutSubtitle || DEFAULT_MUSIC_FESTIVAL_CONFIG.aboutSubtitle,
+    aboutTitle: customConfig.aboutTitle || theme.aboutTitle || DEFAULT_MUSIC_FESTIVAL_CONFIG.aboutTitle,
+    aboutDescription: customConfig.aboutDescription || theme.aboutDescription || DEFAULT_MUSIC_FESTIVAL_CONFIG.aboutDescription,
+    aboutQuote: customConfig.aboutQuote || theme.aboutQuote || '',
+    aboutQuoteAuthor: customConfig.aboutQuoteAuthor || theme.aboutQuoteAuthor || '',
     displayDates: customConfig.displayDates || DEFAULT_MUSIC_FESTIVAL_CONFIG.displayDates,
     venue: event.venueName || customConfig.venue || DEFAULT_MUSIC_FESTIVAL_CONFIG.venue,
     venueAddress: event.venueAddress || customConfig.venueAddress || DEFAULT_MUSIC_FESTIVAL_CONFIG.venueAddress,
@@ -844,13 +851,13 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
                   className="inline-flex items-center space-x-2 px-8 py-4 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider text-white shadow-xl shadow-fuchsia-600/40 hover:scale-105 active:scale-95 transition-all"
                 >
                   <Ticket className="w-4 h-4" />
-                  <span>Buy Tickets</span>
+                  <span>{conf.heroCtaText}</span>
                 </button>
                 <button
                   onClick={() => navigateTo('home', 'speakers')}
                   className="px-8 py-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md transition hover:scale-105"
                 >
-                  Explore Lineup
+                  {conf.secondaryCtaText}
                 </button>
               </div>
             </div>
@@ -893,6 +900,32 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
                   {conf.aboutDescription}
                 </p>
+
+                {conf.aboutQuote && (
+                  <div className="p-4 rounded-2xl bg-white/5 border-l-4 border-fuchsia-500 space-y-1.5">
+                    <p className="italic text-sm text-slate-100 leading-relaxed">{conf.aboutQuote}</p>
+                    {conf.aboutQuoteAuthor && (
+                      <div className="text-xs font-bold text-fuchsia-400 uppercase tracking-wider">
+                        {conf.aboutQuoteAuthor}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* 4 Key Metric Counters */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                  {[
+                    { val: conf.stat1Val, label: conf.stat1Label },
+                    { val: conf.stat2Val, label: conf.stat2Label },
+                    { val: conf.stat3Val, label: conf.stat3Label },
+                    { val: conf.stat4Val, label: conf.stat4Label },
+                  ].map((st, idx) => (
+                    <div key={idx} className="p-3 rounded-xl bg-white/5 border border-white/10">
+                      <div className="text-xl font-black text-white">{st.val}</div>
+                      <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mt-0.5">{st.label}</div>
+                    </div>
+                  ))}
+                </div>
 
                 {/* 3-Point Checklist */}
                 <div className="space-y-3 pt-2">

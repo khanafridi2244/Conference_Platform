@@ -57,6 +57,7 @@ import api from '../../services/api';
 import { buildDynamicSchedule } from '../../utils/scheduleHelpers';
 import { useEventCountdown } from '../../hooks/useEventCountdown';
 import { validateContactFields } from '../../utils/contactValidation';
+import { mergeTemplateConfig } from '../../utils/templateConfig';
 
 // =============================================================================
 // CENTRALIZED DEFAULT IMAGES FOR EXHIBITION & TRADE SHOW TEMPLATE
@@ -459,14 +460,21 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
     }
   } catch (e) { }
 
-  // Merge values with defaults
-  const conf = {
-    ...DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG,
-    ...theme,
-    ...customConfig,
+  // Merge values with defaults (skipping empty strings so defaults stay intact)
+  const merged = mergeTemplateConfig(DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG, theme, customConfig);
+  const conf: any = {
+    ...merged,
     expoName: site.name || customConfig.eventName || customConfig.expoName || event.title || DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.expoName,
     heroHeading: theme.heroTitle || customConfig.heroTitle || site.name || customConfig.eventName || DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.expoName,
     expoSubtitle: theme.heroSubtitle || customConfig.expoSubtitle || event.tagline || DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.expoSubtitle,
+    heroCtaText: theme.heroCtaText || customConfig.heroCtaText || 'Claim Free Visitor Pass',
+    heroBg: customConfig.images?.heroBg || theme.heroBannerUrl || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.heroBg,
+    aboutExpo: customConfig.images?.introImg || customConfig.images?.heroSecondary || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.aboutExpo,
+    aboutBadge: customConfig.aboutHeading || theme.aboutHeading || customConfig.aboutBadge || DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.aboutBadge,
+    aboutTitle: customConfig.aboutTitle || theme.aboutTitle || DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.aboutTitle,
+    aboutDescription: customConfig.aboutDescription || theme.aboutDescription || DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.aboutDescription,
+    aboutQuote: customConfig.aboutQuote || theme.aboutQuote || '',
+    aboutQuoteAuthor: customConfig.aboutQuoteAuthor || theme.aboutQuoteAuthor || '',
     displayDates: customConfig.displayDates || DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.displayDates,
     venue: event.venueName || customConfig.venue || DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.venue,
     venueAddress: event.venueAddress || customConfig.venueAddress || DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.venueAddress,
@@ -477,6 +485,11 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
     contactHeading: customConfig.contactHeading || theme.contactHeading || 'Exhibition Operations & Concierge',
     contactSubheading: customConfig.contactSubheading || theme.contactSubheading || 'Have questions regarding custom booth fabrication, electrical drops, B2B VIP matchmaker access, or visa support letters? Contact our operations bureau.',
     contactLocation: customConfig.contactLocation || theme.contactLocation || '',
+    whyAttend: DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG.whyAttend.map((card: any, idx: number) => ({
+      ...card,
+      title: customConfig[`feat${idx + 1}Title`] || theme[`feat${idx + 1}Title`] || card.title,
+      desc: customConfig[`feat${idx + 1}Desc`] || theme[`feat${idx + 1}Desc`] || card.desc,
+    })),
   };
 
   // State Management
@@ -759,12 +772,12 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
 
   // Gallery items
   const galleryItems = [
-    { src: conf.gallery1 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery1, caption: 'Main Trade Hall A - Opening Day Rush', tag: 'Expo Halls' },
-    { src: conf.gallery2 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery2, caption: 'Precision Automation Booth Demonstrations', tag: 'Booths' },
-    { src: conf.gallery3 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery3, caption: 'Executive B2B Buyer Matchmaking Lounge', tag: 'Networking' },
-    { src: conf.gallery4 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery4, caption: 'Next-Gen Robotics Showcase on Display', tag: 'Products' },
-    { src: conf.gallery5 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery5, caption: 'Plenary Keynote Session on Global Tariffs', tag: 'Expo Halls' },
-    { src: conf.gallery6 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery6, caption: 'Bilateral Supplier Contract Negotiations', tag: 'Networking' }
+    { src: customConfig.images?.gallery1 || conf.gallery1 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery1, caption: 'Main Trade Hall A - Opening Day Rush', tag: 'Expo Halls' },
+    { src: customConfig.images?.gallery2 || conf.gallery2 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery2, caption: 'Precision Automation Booth Demonstrations', tag: 'Booths' },
+    { src: customConfig.images?.gallery3 || conf.gallery3 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery3, caption: 'Executive B2B Buyer Matchmaking Lounge', tag: 'Networking' },
+    { src: customConfig.images?.gallery4 || conf.gallery4 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery4, caption: 'Next-Gen Robotics Showcase on Display', tag: 'Products' },
+    { src: customConfig.images?.gallery5 || conf.gallery5 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery5, caption: 'Plenary Keynote Session on Global Tariffs', tag: 'Expo Halls' },
+    { src: customConfig.images?.gallery6 || conf.gallery6 || DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery6, caption: 'Bilateral Supplier Contract Negotiations', tag: 'Networking' }
   ];
 
   return (
@@ -1040,6 +1053,17 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
                   <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                     {conf.aboutDescription}
                   </p>
+
+                  {conf.aboutQuote && (
+                    <div className="p-4 rounded-2xl bg-white border-l-4 border-[#FF6B00] shadow-sm space-y-1.5">
+                      <p className="italic text-sm text-slate-800 leading-relaxed">{conf.aboutQuote}</p>
+                      {conf.aboutQuoteAuthor && (
+                        <div className="text-xs font-bold text-[#FF6B00] uppercase tracking-wider">
+                          {conf.aboutQuoteAuthor}
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   <div className="space-y-3 pt-2">
                     <div className="flex items-start gap-3">
