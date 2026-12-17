@@ -154,8 +154,73 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float-card-1,
-  .animate-float-card-2 {
+  .animate-float-card-2,
+  .acara-ripple::before,
+  .acara-ripple::after {
     animation: none !important;
   }
+  .acara-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Acara-inspired Scroll Reveal & Ripple Animations */
+.acara-reveal {
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.acara-reveal-up {
+  transform: translateY(28px);
+}
+
+.acara-reveal-left {
+  transform: translateX(-32px);
+}
+
+.acara-reveal-right {
+  transform: translateX(32px);
+}
+
+.acara-reveal-fade {
+  transform: none;
+}
+
+.acara-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes acaraButtonRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.acara-ripple {
+  position: relative;
+}
+
+.acara-ripple::before,
+.acara-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  animation: acaraButtonRipple 3s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.acara-ripple::after {
+  animation-delay: 1.5s;
 }
 
