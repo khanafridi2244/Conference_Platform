@@ -25,6 +25,8 @@ import {
   Download,
   Search,
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   Sparkles,
   Ticket,
   Clock,
@@ -93,7 +95,31 @@ export const BuilderPage: React.FC = () => {
   });
 
   const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [canScrollTabsLeft, setCanScrollTabsLeft] = useState(false);
+  const [canScrollTabsRight, setCanScrollTabsRight] = useState(false);
+
+  const updateTabsScrollState = () => {
+    const el = tabsRef.current;
+    if (!el) return;
+    setCanScrollTabsLeft(el.scrollLeft > 4);
+    setCanScrollTabsRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  const scrollTabsBy = (delta: number) => {
+    tabsRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  };
+
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    updateTabsScrollState();
+    const el = tabsRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(updateTabsScrollState);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [loading, mobilePanel]);
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
@@ -1099,8 +1125,8 @@ export const BuilderPage: React.FC = () => {
       {/* ========================================================= */}
       {/* TOP STUDIO NAVIGATION & PUBLISH CONTROLS                  */}
       {/* ========================================================= */}
-      <header className="min-h-16 shrink-0 py-2 md:py-0 border-b border-[#dedee5] bg-white/95 backdrop-blur-md px-3 sm:px-6 flex flex-wrap items-center justify-between gap-2 z-40">
-        <div className="flex items-center space-x-2 sm:space-x-4 min-w-0">
+      <header className="min-h-16 shrink-0 py-2 md:py-0 border-b border-[#dedee5] bg-white/95 backdrop-blur-md px-3 sm:px-4 lg:px-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-2 lg:gap-3 z-40">
+        <div className="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-1 md:flex-initial">
           <Link
             to="/dashboard"
             className="p-2 rounded-xl hover:bg-[#f0f0f5] text-[#9497a9] hover:text-[#101114] transition shrink-0"
@@ -1109,10 +1135,10 @@ export const BuilderPage: React.FC = () => {
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div className="min-w-0">
-            <div className="flex items-center space-x-2">
-              <span className="font-bold text-[#101114] text-sm truncate max-w-[140px] sm:max-w-xs">{eventDetails.name || tenant.name}</span>
+            <div className="flex items-center space-x-2 min-w-0">
+              <span className="font-bold text-[#101114] text-sm truncate max-w-[140px] sm:max-w-[200px] lg:max-w-[160px] xl:max-w-[230px] 2xl:max-w-xs">{eventDetails.name || tenant.name}</span>
               <span
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${tenant.isPublished
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${tenant.isPublished
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                   : 'bg-amber-50 text-amber-700 border border-amber-200'
                   }`}
@@ -1120,11 +1146,11 @@ export const BuilderPage: React.FC = () => {
                 {tenant.isPublished ? 'PUBLISHED' : 'DRAFT'}
               </span>
             </div>
-            <div className="flex items-center space-x-2 text-[11px] text-[#9497a9] font-mono">
-              <span className="truncate max-w-[120px] sm:max-w-[200px]">/sites/{tenant.slug}</span>
+            <div className="flex items-center space-x-2 text-[11px] text-[#9497a9] font-mono min-w-0">
+              <span className="truncate max-w-[120px] sm:max-w-[180px] lg:max-w-[140px] xl:max-w-[200px]">/sites/{tenant.slug}</span>
               <button
                 onClick={handleCopyUrl}
-                className="text-[#9497a9] hover:text-[#101114] flex items-center space-x-0.5 transition"
+                className="text-[#9497a9] hover:text-[#101114] flex items-center space-x-0.5 transition shrink-0"
                 title="Copy live site URL"
               >
                 <Copy className="w-3 h-3" />
@@ -1135,39 +1161,39 @@ export const BuilderPage: React.FC = () => {
         </div>
 
         {/* Device Viewport switchers */}
-        <div className="hidden lg:flex items-center bg-[#f0f0f5]/80 rounded-xl p-1 border border-[#dedee5]/60">
+        <div className="hidden lg:flex items-center bg-[#f0f0f5]/80 rounded-xl p-1 border border-[#dedee5]/60 shrink-0">
           <button
             onClick={() => setViewport('desktop')}
-            className={`p-1.5 rounded-lg text-xs flex items-center space-x-1.5 transition ${viewport === 'desktop' ? 'bg-[#7132f5] text-white font-medium shadow' : 'text-[#9497a9] hover:text-[#101114]'
+            className={`px-2 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 whitespace-nowrap transition ${viewport === 'desktop' ? 'bg-[#7132f5] text-white font-medium shadow' : 'text-[#9497a9] hover:text-[#101114]'
               }`}
           >
-            <Monitor className="w-3.5 h-3.5" />
+            <Monitor className="w-3.5 h-3.5 shrink-0" />
             <span>Desktop</span>
           </button>
           <button
             onClick={() => setViewport('tablet')}
-            className={`p-1.5 rounded-lg text-xs flex items-center space-x-1.5 transition ${viewport === 'tablet' ? 'bg-[#7132f5] text-white font-medium shadow' : 'text-[#9497a9] hover:text-[#101114]'
+            className={`px-2 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 whitespace-nowrap transition ${viewport === 'tablet' ? 'bg-[#7132f5] text-white font-medium shadow' : 'text-[#9497a9] hover:text-[#101114]'
               }`}
           >
-            <Tablet className="w-3.5 h-3.5" />
-            <span>Tablet (768px)</span>
+            <Tablet className="w-3.5 h-3.5 shrink-0" />
+            <span>Tablet<span className="hidden xl:inline"> (768px)</span></span>
           </button>
           <button
             onClick={() => setViewport('mobile')}
-            className={`p-1.5 rounded-lg text-xs flex items-center space-x-1.5 transition ${viewport === 'mobile' ? 'bg-[#7132f5] text-white font-medium shadow' : 'text-[#9497a9] hover:text-[#101114]'
+            className={`px-2 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 whitespace-nowrap transition ${viewport === 'mobile' ? 'bg-[#7132f5] text-white font-medium shadow' : 'text-[#9497a9] hover:text-[#101114]'
               }`}
           >
-            <Smartphone className="w-3.5 h-3.5" />
-            <span>Mobile (375px)</span>
+            <Smartphone className="w-3.5 h-3.5 shrink-0" />
+            <span>Mobile<span className="hidden xl:inline"> (375px)</span></span>
           </button>
         </div>
 
         {/* Action Buttons: Save Draft, Publish, Visit */}
-        <div className="w-full sm:w-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2.5">
+        <div className="w-full sm:w-auto flex flex-wrap md:flex-nowrap items-center justify-end gap-1.5 lg:gap-2 shrink-0">
           <button
             onClick={() => handleSaveAll(false)}
             disabled={saving}
-            className="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#dedee5] bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0] transition"
+            className="hidden sm:inline-flex px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#dedee5] bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0] whitespace-nowrap transition"
           >
             Save Draft
           </button>
@@ -1175,7 +1201,7 @@ export const BuilderPage: React.FC = () => {
           <button
             onClick={() => handleSaveAll(!tenant.isPublished)}
             disabled={saving}
-            className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${tenant.isPublished
+            className={`px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs font-bold border whitespace-nowrap transition ${tenant.isPublished
               ? 'border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100'
               : 'border-emerald-500/80 bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-500/20'
               }`}
@@ -1186,27 +1212,29 @@ export const BuilderPage: React.FC = () => {
           <Link
             to={`/sites/${tenant.slug}`}
             target="_blank"
-            className="inline-flex items-center space-x-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#f0f0f5] text-[#101114] hover:bg-[#e8e8f0] hover:text-[#101114] transition"
+            className="inline-flex items-center space-x-1 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#f0f0f5] text-[#101114] hover:bg-[#e8e8f0] hover:text-[#101114] whitespace-nowrap transition"
+            title="Preview Live Website"
           >
-            <Eye className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Preview Live</span>
+            <Eye className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden xl:inline">Preview Live</span>
+            <span className="hidden sm:inline xl:hidden">Preview</span>
           </Link>
 
           <button
             onClick={() => handleSaveAll()}
             disabled={saving}
-            className="inline-flex items-center space-x-1.5 px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold bg-[#7132f5] hover:bg-[#6020e0] text-white shadow-md shadow-[#7132f5]/25 transition disabled:opacity-50"
+            className="inline-flex items-center space-x-1.5 px-3 xl:px-4 py-1.5 rounded-xl text-xs font-bold bg-[#7132f5] hover:bg-[#6020e0] text-white shadow-md shadow-[#7132f5]/25 whitespace-nowrap transition disabled:opacity-50"
           >
             {saveSuccess ? (
               <>
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-300" />
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                 <span>Saved!</span>
               </>
             ) : (
               <>
-                <Save className="w-3.5 h-3.5" />
-                <span className="sm:hidden">{saving ? 'Saving...' : 'Save'}</span>
-                <span className="hidden sm:inline">{saving ? 'Saving...' : 'Save All Changes'}</span>
+                <Save className="w-3.5 h-3.5 shrink-0" />
+                <span className="xl:hidden">{saving ? 'Saving...' : 'Save'}</span>
+                <span className="hidden xl:inline">{saving ? 'Saving...' : 'Save All Changes'}</span>
               </>
             )}
           </button>
@@ -1243,39 +1271,81 @@ export const BuilderPage: React.FC = () => {
       <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
         {/* Left Side: All Editable Components */}
         <div className={`${mobilePanel === 'editor' ? 'flex' : 'hidden md:flex'} w-full md:w-[360px] lg:w-[440px] xl:w-[520px] h-full min-h-0 bg-[#fafafc] border-r border-[#dedee5] flex-col shrink-0 overflow-hidden`}>
-          {/* Scrollable Tabs */}
-          <div className="flex border-b border-[#dedee5] px-3 pt-2 overflow-x-auto scrollbar-none bg-[#fafafc]/90 gap-1 shrink-0">
-            {[
-              { id: 'details', label: 'Event Details', icon: <Calendar className="w-3.5 h-3.5" /> },
-              { id: 'logo', label: 'Logo Selection', icon: <ImageIcon className="w-3.5 h-3.5" /> },
-              { id: 'templates', label: 'Templates', icon: <Layout className="w-3.5 h-3.5" /> },
-              { id: 'images', label: 'Images', icon: <Camera className="w-3.5 h-3.5" /> },
-              { id: 'style', label: 'Style & Fonts', icon: <Palette className="w-3.5 h-3.5" /> },
-              { id: 'hero', label: 'Hero Banner', icon: <Sliders className="w-3.5 h-3.5" /> },
-              { id: 'about', label: 'About & Stats', icon: <Info className="w-3.5 h-3.5" /> },
-              { id: 'features', label: 'Value Gain', icon: <Layers className="w-3.5 h-3.5" /> },
-              { id: 'tickets', label: 'Pass Tiers', icon: <DollarSign className="w-3.5 h-3.5" /> },
-              { id: 'speakers', label: `Speakers (${speakers.length})`, icon: <Users className="w-3.5 h-3.5" /> },
-              { id: 'agenda', label: `Agenda (${sessions.length})`, icon: <Clock className="w-3.5 h-3.5" /> },
-              { id: 'sponsors', label: `Sponsors (${sponsors.length})`, icon: <Award className="w-3.5 h-3.5" /> },
-              { id: 'exhibitors', label: `Exhibitors (${exhibitorCounts.pending > 0 ? `${exhibitorCounts.pending} new` : exhibitors.length})`, icon: <Store className="w-3.5 h-3.5" /> },
-              { id: 'attendees', label: `Roster (${regStats.total})`, icon: <UserCheck className="w-3.5 h-3.5" /> },
-              { id: 'inquiries', label: `Inquiries (${unreadContactsCount > 0 ? `${unreadContactsCount} new` : contactMessages.length})`, icon: <Mail className="w-3.5 h-3.5" /> },
-              { id: 'subscribers', label: `Subscribers (${subscribers.length})`, icon: <Send className="w-3.5 h-3.5" /> },
-              { id: 'payments', label: 'Payments', icon: <CreditCard className="w-3.5 h-3.5" /> },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center space-x-1.5 py-2.5 px-3 border-b-2 text-xs font-semibold whitespace-nowrap transition ${activeTab === tab.id
-                  ? 'border-[#7132f5] text-[#7132f5] bg-[#f5f0ff]/50'
-                  : 'border-transparent text-[#9497a9] hover:text-[#101114]'
-                  }`}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-              </button>
-            ))}
+          {/* Scrollable Tabs with Visual Indicators & Arrow Controls */}
+          <div className="relative border-b border-[#dedee5] bg-[#fafafc]/90 shrink-0">
+            {canScrollTabsLeft && (
+              <div className="absolute left-0 top-0 bottom-0 z-10 flex items-center bg-gradient-to-r from-[#fafafc] via-[#fafafc]/95 to-transparent pr-3 pl-1">
+                <button
+                  type="button"
+                  onClick={() => scrollTabsBy(-180)}
+                  aria-label="Scroll editor tabs left"
+                  className="p-1.5 rounded-lg bg-white border border-[#dedee5] text-[#686b82] hover:text-[#7132f5] hover:border-[#7132f5]/40 shadow-sm transition"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
+            <div
+              ref={tabsRef}
+              onScroll={updateTabsScrollState}
+              onWheel={(e) => {
+                const el = tabsRef.current;
+                if (!el || el.scrollWidth <= el.clientWidth) return;
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                  el.scrollLeft += e.deltaY;
+                }
+              }}
+              className="flex px-3 pt-2 overflow-x-auto scrollbar-none gap-1 scroll-smooth"
+            >
+              {[
+                { id: 'details', label: 'Event Details', icon: <Calendar className="w-3.5 h-3.5" /> },
+                { id: 'logo', label: 'Logo Selection', icon: <ImageIcon className="w-3.5 h-3.5" /> },
+                { id: 'templates', label: 'Templates', icon: <Layout className="w-3.5 h-3.5" /> },
+                { id: 'images', label: 'Images', icon: <Camera className="w-3.5 h-3.5" /> },
+                { id: 'style', label: 'Style & Fonts', icon: <Palette className="w-3.5 h-3.5" /> },
+                { id: 'hero', label: 'Hero Banner', icon: <Sliders className="w-3.5 h-3.5" /> },
+                { id: 'about', label: 'About & Stats', icon: <Info className="w-3.5 h-3.5" /> },
+                { id: 'features', label: 'Value Gain', icon: <Layers className="w-3.5 h-3.5" /> },
+                { id: 'tickets', label: 'Pass Tiers', icon: <DollarSign className="w-3.5 h-3.5" /> },
+                { id: 'speakers', label: `Speakers (${speakers.length})`, icon: <Users className="w-3.5 h-3.5" /> },
+                { id: 'agenda', label: `Agenda (${sessions.length})`, icon: <Clock className="w-3.5 h-3.5" /> },
+                { id: 'sponsors', label: `Sponsors (${sponsors.length})`, icon: <Award className="w-3.5 h-3.5" /> },
+                { id: 'exhibitors', label: `Exhibitors (${exhibitorCounts.pending > 0 ? `${exhibitorCounts.pending} new` : exhibitors.length})`, icon: <Store className="w-3.5 h-3.5" /> },
+                { id: 'attendees', label: `Roster (${regStats.total})`, icon: <UserCheck className="w-3.5 h-3.5" /> },
+                { id: 'inquiries', label: `Inquiries (${unreadContactsCount > 0 ? `${unreadContactsCount} new` : contactMessages.length})`, icon: <Mail className="w-3.5 h-3.5" /> },
+                { id: 'subscribers', label: `Subscribers (${subscribers.length})`, icon: <Send className="w-3.5 h-3.5" /> },
+                { id: 'payments', label: 'Payments', icon: <CreditCard className="w-3.5 h-3.5" /> },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={(e) => {
+                    setActiveTab(tab.id as any);
+                    e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                  }}
+                  className={`flex items-center space-x-1.5 py-2.5 px-3 border-b-2 text-xs font-semibold whitespace-nowrap shrink-0 transition ${activeTab === tab.id
+                    ? 'border-[#7132f5] text-[#7132f5] bg-[#f5f0ff]/50'
+                    : 'border-transparent text-[#9497a9] hover:text-[#101114]'
+                    }`}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </div>
+
+            {canScrollTabsRight && (
+              <div className="absolute right-0 top-0 bottom-0 z-10 flex items-center bg-gradient-to-l from-[#fafafc] via-[#fafafc]/95 to-transparent pl-3 pr-1">
+                <button
+                  type="button"
+                  onClick={() => scrollTabsBy(180)}
+                  aria-label="Scroll editor tabs right"
+                  className="p-1.5 rounded-lg bg-white border border-[#dedee5] text-[#686b82] hover:text-[#7132f5] hover:border-[#7132f5]/40 shadow-sm transition"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Active Tab Form Content */}
