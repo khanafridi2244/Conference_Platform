@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
-import { PrimaryButton } from '../components/ui/Buttons';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import {
@@ -81,79 +80,70 @@ export const RegisterPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fdfbf7] font-sans">
-
-      {/* ── Shared Navbar ── */}
+    <div className="min-h-screen flex flex-col bg-[#F2F6F7] font-sans selection:bg-[#4CA986] selection:text-white">
       <Navbar />
 
       {/* ══════════════════════════════════════
           HERO / INTRO SECTION
       ══════════════════════════════════════ */}
-      <section className="relative w-full overflow-hidden" style={{ minHeight: '380px' }}>
+      <section className="relative w-full overflow-hidden bg-[#16423C]" style={{ minHeight: '340px' }}>
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center opacity-35"
           style={{ backgroundImage: "url('images/conference-main.jpg')" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0f141c]/94 via-[#191e24]/88 to-[#FF6B00]/25" />
         <div
-          className="absolute inset-0 opacity-[0.04]"
+          className="absolute inset-0"
           style={{
-            backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
+            background:
+              'linear-gradient(90deg, rgba(22, 66, 60, 0.95) 0%, rgba(22, 66, 60, 0.84) 55%, rgba(13, 23, 24, 0.72) 100%)',
           }}
         />
 
-        <div className="relative z-10 max-w-[1240px] mx-auto px-6 sm:px-10 py-12 sm:py-14 flex flex-col items-center text-center">
-
-          <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-3xl mb-6">
-            Launch your first conference with <span className="text-[#FF6B00]">Confera</span>
+        <div className="relative z-10 max-w-[1240px] mx-auto px-6 sm:px-10 py-12 sm:py-16 flex flex-col items-center text-center">
+          <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-3xl mb-5 tracking-[-1.1px]">
+            Launch your first conference with{' '}
+            <span className="text-[#9DE2CC]">Confera</span>
           </h1>
 
-          <p className="text-white/80 text-base sm:text-lg leading-relaxed max-w-xl mb-10">
+          <p className="text-white/85 text-base sm:text-lg leading-relaxed max-w-xl mb-10">
             Create a free workspace and deploy fully isolated, branded conference portals with dedicated databases and real-time management.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">{s.value}</div>
-                <div className="text-xs text-white/70 font-medium mt-0.5">{s.label}</div>
+                <div className="text-2xl sm:text-3xl font-bold text-[#9DE2CC]">{s.value}</div>
+                <div className="text-xs text-white/80 font-medium mt-0.5">{s.label}</div>
               </div>
             ))}
           </div>
         </div>
-
-        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[#fdfbf7] to-transparent" />
       </section>
 
       {/* ══════════════════════════════════════
           AUTH FORM SECTION
       ══════════════════════════════════════ */}
-      <main className="flex-1 relative z-10 -mt-6 pb-20 px-4 sm:px-6">
+      <main className="flex-1 relative z-10 -mt-8 pb-20 px-4 sm:px-6">
         <div className="max-w-[1100px] mx-auto">
-
           <div className="flex flex-col lg:flex-row gap-10 items-start justify-center">
 
             {/* ── FORM CARD ── */}
             <div className="w-full lg:max-w-[460px] flex-shrink-0">
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
-
-                {/* Top accent bar */}
-                <div className="h-1.5 w-full bg-gradient-to-r from-[#FF6B00] via-orange-400 to-amber-400" />
+              <div className="bg-white rounded-[24px] border border-slate-200/80 shadow-[0_16px_44px_rgba(13,23,24,0.08)] overflow-hidden">
+                <div className="h-1.5 w-full bg-gradient-to-r from-[#16423C] via-[#4CA986] to-[#9DE2CC]" />
 
                 <div className="p-8 sm:p-10">
-
                   {/* Mode tabs */}
-                  <div className="flex bg-slate-50 rounded-2xl p-1 mb-7 border border-slate-100">
+                  <div className="flex bg-[#F2F6F7] rounded-full p-1 mb-7 border border-slate-200/70">
                     <Link
                       to="/login"
-                      className="flex-1 py-2.5 rounded-xl text-xs font-bold text-center text-slate-500 hover:text-slate-800 transition-all flex items-center justify-center"
+                      className="flex-1 py-2.5 rounded-full text-xs font-semibold text-center text-[#4F5757] hover:text-[#0D1718] transition-all flex items-center justify-center"
                     >
                       Sign In
                     </Link>
                     <button
                       type="button"
-                      className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-white text-[#FF6B00] shadow-sm border border-orange-100 transition-all cursor-default"
+                      className="flex-1 py-2.5 rounded-full text-xs font-semibold bg-[#4CA986] text-white shadow-sm transition-all cursor-default"
                     >
                       Create Account
                     </button>
@@ -161,17 +151,14 @@ export const RegisterPage: React.FC = () => {
 
                   {/* Card heading */}
                   <div className="mb-7">
-                    <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+                    <h2 className="text-2xl font-semibold text-[#0D1718] tracking-tight">
                       Create Your Workspace
                     </h2>
-                    <p className="text-sm text-slate-500 mt-1.5">
+                    <p className="text-sm text-[#4F5757] mt-1.5">
                       Start managing professional conferences today, for free.
                     </p>
                   </div>
 
-
-
-                  {/* Error */}
                   {error && (
                     <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-start space-x-2.5">
                       <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
@@ -179,13 +166,10 @@ export const RegisterPage: React.FC = () => {
                     </div>
                   )}
 
-                  {/* Form */}
                   <form onSubmit={handleSubmit} className="space-y-5">
-
-                    {/* Full Name */}
                     <div>
                       <div className="relative group">
-                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#FF6B00] transition-colors">
+                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#4CA986] transition-colors">
                           <User className="w-4 h-4" />
                         </div>
                         <input
@@ -194,15 +178,14 @@ export const RegisterPage: React.FC = () => {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Enter your full name"
-                          className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/12 focus:bg-white transition-all"
+                          className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-[#F2F6F7] text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 focus:bg-white transition-all"
                         />
                       </div>
                     </div>
 
-                    {/* Email */}
                     <div>
                       <div className="relative group">
-                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#FF6B00] transition-colors">
+                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#4CA986] transition-colors">
                           <Mail className="w-4 h-4" />
                         </div>
                         <input
@@ -211,15 +194,14 @@ export const RegisterPage: React.FC = () => {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="Enter your email address"
-                          className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/12 focus:bg-white transition-all"
+                          className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-[#F2F6F7] text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 focus:bg-white transition-all"
                         />
                       </div>
                     </div>
 
-                    {/* Password */}
                     <div>
                       <div className="relative group">
-                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#FF6B00] transition-colors">
+                        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#4CA986] transition-colors">
                           <Lock className="w-4 h-4" />
                         </div>
                         <input
@@ -228,12 +210,12 @@ export const RegisterPage: React.FC = () => {
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="Enter your password"
-                          className="w-full pl-11 pr-12 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/12 focus:bg-white transition-all"
+                          className="w-full pl-11 pr-12 py-3.5 rounded-2xl border border-slate-200 bg-[#F2F6F7] text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 focus:bg-white transition-all"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#FF6B00] transition-colors"
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#4CA986] transition-colors"
                           tabIndex={-1}
                           aria-label={showPassword ? 'Hide password' : 'Show password'}
                         >
@@ -242,15 +224,10 @@ export const RegisterPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Submit */}
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full flex items-center justify-center space-x-2.5 py-4 rounded-2xl font-bold text-sm text-white transition-all disabled:opacity-70 disabled:cursor-not-allowed"
-                      style={{
-                        background: loading ? '#f97316' : 'linear-gradient(135deg, #FF6B00 0%, #f97316 100%)',
-                        boxShadow: loading ? 'none' : '0 4px 20px rgba(255,107,0,0.35)',
-                      }}
+                      className="w-full flex items-center justify-center space-x-2.5 py-4 rounded-full font-semibold text-sm text-white transition-colors disabled:opacity-70 disabled:cursor-not-allowed bg-[#4CA986] hover:bg-[#16423C] shadow-sm"
                     >
                       {loading ? (
                         <>
@@ -270,13 +247,12 @@ export const RegisterPage: React.FC = () => {
                     </button>
                   </form>
 
-                  {/* Switch mode link */}
                   <div className="mt-6 text-center">
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-[#4F5757]">
                       Already have an account?{' '}
                       <Link
                         to="/login"
-                        className="text-[#FF6B00] font-bold hover:text-orange-700 transition-colors"
+                        className="text-[#16423C] font-semibold hover:text-[#4CA986] transition-colors"
                       >
                         Sign in →
                       </Link>
@@ -287,43 +263,40 @@ export const RegisterPage: React.FC = () => {
             </div>
 
             {/* ── FEATURES / WHY CONFERA SIDE ── */}
-            <div className="w-full lg:max-w-[520px] pt-4 lg:pt-16 space-y-8">
+            <div className="w-full lg:max-w-[520px] pt-4 lg:pt-14 space-y-8">
               <div>
                 <div className="inline-flex items-center space-x-2 mb-4">
-                  <Star className="w-4 h-4 text-[#FF6B00] fill-[#FF6B00]" />
-                  <span className="text-xs font-bold text-[#FF6B00] uppercase tracking-widest">Why Confera?</span>
+                  <Star className="w-4 h-4 text-[#4CA986] fill-[#4CA986]" />
+                  <span className="text-xs font-semibold text-[#16423C] uppercase tracking-[1.2px]">Why Confera?</span>
                 </div>
-                <h3 className="text-3xl font-extrabold text-slate-900 leading-tight">
+                <h3 className="text-3xl font-semibold text-[#0D1718] leading-tight tracking-[-0.8px]">
                   The all-in-one platform for{' '}
-                  <span className="text-[#FF6B00]">professional conferences</span>
+                  <span className="text-[#4CA986]">professional conferences</span>
                 </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mt-3 max-w-md">
+                <p className="text-[#4F5757] text-sm leading-relaxed mt-3 max-w-md">
                   From international tech summits to local music concerts and academic seminars — Confera gives you a fully isolated, branded web presence with zero engineering effort.
                 </p>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 {features.map((feat) => (
                   <div
                     key={feat}
-                    className="flex items-start space-x-3.5 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm hover:border-orange-200 hover:shadow-md transition-all group"
+                    className="flex items-center space-x-3.5 p-4 rounded-[20px] bg-white border border-slate-200/70 shadow-sm hover:border-[#4CA986] hover:shadow-md transition-all group"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0 group-hover:bg-[#FF6B00] group-hover:border-[#FF6B00] transition-all">
-                      <CheckCircle2 className="w-4 h-4 text-[#FF6B00] group-hover:text-white transition-colors" />
+                    <div className="w-8 h-8 rounded-full bg-[#F2F6F7] flex items-center justify-center shrink-0 group-hover:bg-[#4CA986] transition-all">
+                      <CheckCircle2 className="w-4 h-4 text-[#4CA986] group-hover:text-white transition-colors" />
                     </div>
-                    <p className="text-sm font-semibold text-slate-900 mt-1">{feat}</p>
+                    <p className="text-sm font-semibold text-[#0D1718]">{feat}</p>
                   </div>
                 ))}
               </div>
-
-
             </div>
 
           </div>
         </div>
       </main>
 
-      {/* ── Shared Footer ── */}
       <Footer />
     </div>
   );
