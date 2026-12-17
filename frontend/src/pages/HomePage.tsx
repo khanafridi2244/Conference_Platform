@@ -552,7 +552,7 @@ export const HomePage: React.FC = () => {
                 <div className="flex flex-col h-full bg-white rounded-[24px] overflow-hidden border border-slate-200/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group p-4">
                   <div className="h-[210px] w-full overflow-hidden rounded-[18px] bg-slate-100 relative">
                     <img
-                      src="/images/premium_photo-1682600101311-1121bc732450.avif"
+                      src="\images\photo-1514320291840-2e0a9bf2a9ae.avif"
                       alt="Music & Electronic Events"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -1036,7 +1036,7 @@ export const HomePage: React.FC = () => {
               <div className="relative w-full max-w-[480px] pt-4 pb-10 px-2 sm:px-0">
                 <div className="group relative rounded-[24px] overflow-hidden border-4 border-white shadow-[0_20px_50px_rgba(13,23,24,0.12)] bg-slate-900">
                   <img
-                    src="/images/conference-speaker.webp"
+                    src="images/photo-1591115765373-5207764f72e7.avif"
                     alt="Confera conference keynote speaker addressing an audience in a modern auditorium"
                     className="w-full h-[290px] min-[480px]:h-[340px] sm:h-[400px] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
@@ -1076,7 +1076,7 @@ export const HomePage: React.FC = () => {
                 {/* Secondary Overlapping Photo */}
                 <div className="group/concert absolute -bottom-5 sm:-bottom-6 right-1 min-[520px]:-right-2 sm:-right-4 w-36 min-[480px]:w-44 sm:w-52 h-28 min-[480px]:h-32 sm:h-40 rounded-[20px] overflow-hidden border-4 border-white shadow-[0_18px_40px_rgba(13,23,24,0.16)] z-10 bg-slate-900">
                   <img
-                    src="/images/concert-crowd.webp"
+                    src="images/photo-1542744173-8e7e53415bb0.avif"
                     alt="Energetic concert crowd cheering with hands raised towards illuminated stage lights"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/concert:scale-105"
                     loading="lazy"
@@ -1294,7 +1294,7 @@ export const HomePage: React.FC = () => {
               </div>
             </Reveal>
 
-            {/* 2. Education */}
+            {/* 2. Ahmed Elsewedy - Elsewedy Electric */}
             <Reveal variant="up" delayMs={100}>
               <div className="bg-white rounded-[24px] p-7 sm:p-8 flex flex-col justify-between h-full border border-slate-200/70 shadow-sm hover:shadow-xl transition-all duration-300 relative">
                 <div>
@@ -1304,24 +1304,24 @@ export const HomePage: React.FC = () => {
                     ))}
                   </div>
                   <p className="text-[#4F5757] text-sm sm:text-[15px] leading-relaxed font-normal">
-                    "Confera helped us organize our academic events and workshops efficiently. Managing registrations and attendees has never been easier."
+                    "Confera made it effortless to launch branded portals for our energy summits and technical symposiums. Multi-track agendas and attendee analytics kept every session running on schedule."
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
                   <div className="flex items-center space-x-3.5">
                     <img
-                      src="/images/client-academic.webp"
-                      alt="Academic Coordinator profile photo"
+                      src="/images/Ahmed-Elsewedy.jpg"
+                      alt="Ahmed Elsewedy profile photo"
                       className="w-12 h-12 rounded-full object-cover border-2 border-[#F2F6F7] shrink-0"
                       loading="lazy"
                     />
                     <div className="flex flex-col">
                       <span className="font-semibold text-[#0D1718] text-sm sm:text-base leading-snug">
-                        Academic Coordinator
+                        Ahmed Elsewedy
                       </span>
                       <span className="text-[11px] uppercase tracking-wider text-[#4CA986] font-semibold mt-0.5">
-                        Education Summit
+                        Elsewedy Electric
                       </span>
                     </div>
                   </div>
@@ -1330,7 +1330,7 @@ export const HomePage: React.FC = () => {
               </div>
             </Reveal>
 
-            {/* 3. Music Event Organizer */}
+            {/* 3. Sadaf Abbas - Oak Business Consultant */}
             <Reveal variant="up" delayMs={200} className="md:col-span-2 lg:col-span-1 md:max-w-md md:mx-auto lg:max-w-none w-full">
               <div className="bg-white rounded-[24px] p-7 sm:p-8 flex flex-col justify-between h-full border border-slate-200/70 shadow-sm hover:shadow-xl transition-all duration-300 relative">
                 <div>
@@ -1340,24 +1340,24 @@ export const HomePage: React.FC = () => {
                     ))}
                   </div>
                   <p className="text-[#4F5757] text-sm sm:text-[15px] leading-relaxed font-normal">
-                    "From ticket registration to QR entry, Confera made managing our music events seamless. It provided a smooth experience for our attendees."
+                    "Managing registrations, custom branding, and attendee passes for our corporate advisory forums has never been smoother. Confera gives our events a polished presence in minutes."
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
                   <div className="flex items-center space-x-3.5">
                     <img
-                      src="/images/client-music.webp"
-                      alt="Music Event Organizer profile photo"
+                      src="/images/Sadaf-Abbas.webp"
+                      alt="Sadaf Abbas profile photo"
                       className="w-12 h-12 rounded-full object-cover border-2 border-[#F2F6F7] shrink-0"
                       loading="lazy"
                     />
                     <div className="flex flex-col">
                       <span className="font-semibold text-[#0D1718] text-sm sm:text-base leading-snug">
-                        Music Event Organizer
+                        Sadaf Abbas
                       </span>
                       <span className="text-[11px] uppercase tracking-wider text-[#4CA986] font-semibold mt-0.5">
-                        Festival Management
+                        Oak Business Consultant
                       </span>
                     </div>
                   </div>
