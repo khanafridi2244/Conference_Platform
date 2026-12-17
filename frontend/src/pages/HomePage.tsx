@@ -1170,7 +1170,7 @@ export const HomePage: React.FC = () => {
             <Reveal variant="left" className="lg:col-span-5 flex">
               <div className="relative w-full h-[360px] sm:h-[420px] lg:h-full lg:min-h-[480px] rounded-[24px] overflow-hidden shadow-[0_20px_50px_rgba(13,23,24,0.10)] bg-slate-100">
                 <img
-                  src="/images/photo-1573164574572-cb89e39749b4.avif"
+                  src="images/photo-1581090690925-3898802525e2.avif"
                   alt="Conference organizer answering attendee questions"
                   className="w-full h-full lg:h-[680px] lg:absolute lg:top-0 lg:left-0 object-cover object-center"
                   loading="lazy"
@@ -1258,7 +1258,7 @@ export const HomePage: React.FC = () => {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-            {/* 1. Conference Organizer */}
+            {/* 1. Mohamed Juma Al Shamisi - AD Ports Group */}
             <Reveal variant="up" delayMs={0}>
               <div className="bg-white rounded-[24px] p-7 sm:p-8 flex flex-col justify-between h-full border border-slate-200/70 shadow-sm hover:shadow-xl transition-all duration-300 relative">
                 <div>
@@ -1268,24 +1268,24 @@ export const HomePage: React.FC = () => {
                     ))}
                   </div>
                   <p className="text-[#4F5757] text-sm sm:text-[15px] leading-relaxed font-normal">
-                    "Confera made managing our conference registrations, speaker schedules, and attendee check-ins incredibly simple. Everything worked smoothly."
+                    "Confera streamlined our international trade summits and corporate conferences from registration to on-site QR check-in. The dedicated portal gave our team complete control."
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
                   <div className="flex items-center space-x-3.5">
                     <img
-                      src="/images/client-conference.webp"
-                      alt="Conference Organizer profile photo"
+                      src="/images/Mohamed-Juma.jpg"
+                      alt="Mohamed Juma Al Shamisi profile photo"
                       className="w-12 h-12 rounded-full object-cover border-2 border-[#F2F6F7] shrink-0"
                       loading="lazy"
                     />
                     <div className="flex flex-col">
                       <span className="font-semibold text-[#0D1718] text-sm sm:text-base leading-snug">
-                        Conference Organizer
+                        Mohamed Juma Al Shamisi
                       </span>
                       <span className="text-[11px] uppercase tracking-wider text-[#4CA986] font-semibold mt-0.5">
-                        Corporate Summits
+                        AD Ports Group
                       </span>
                     </div>
                   </div>
