@@ -648,382 +648,90 @@ export const HomePage: React.FC = () => {
             </p>
           </Reveal>
 
-          {/* Browser Mockup Cards Grid - 4 Production Templates */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
-            {/* ---------------- CARD 1: DESIGN CONFERENCE ---------------- */}
-            <Reveal variant="up" delayMs={0}>
-              <div className="h-full bg-[#F2F6F7] rounded-[24px] border border-slate-200/80 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group">
-                <div className="px-4 py-2.5 bg-white border-b border-slate-200/70 flex items-center space-x-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                </div>
-
-                <div className="h-[220px] sm:h-[235px] relative overflow-hidden bg-[#0D1718] flex flex-col justify-between p-4 text-white">
+          {/* 4 Production Templates Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+            {[
+              {
+                key: 'design-conference',
+                category: 'Conference',
+                title: 'Design Conference',
+                description: 'A clean and modern template for design, tech and creative events.',
+                image: '/templates/conference/images/hero/hero-bg.jpg',
+                delay: 0,
+              },
+              {
+                key: 'education-summit',
+                category: 'Education',
+                title: 'Education Summit',
+                description: 'A professional website for educational conferences, academic seminars, workshops, and learning events.',
+                image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
+                delay: 80,
+              },
+              {
+                key: 'music-festival',
+                category: 'Music Festival',
+                title: 'Music Festival',
+                description: 'Create an exciting music event website with artist lineups, live performance schedules, ticket packages, and festival galleries.',
+                image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80',
+                delay: 160,
+              },
+              {
+                key: 'exhibition-trade-show',
+                category: 'Exhibition',
+                title: 'Exhibition & Trade Show',
+                description: 'A professional website for exhibitions, trade shows, product showcases, industry expos, and business networking events.',
+                image: '/templates/exhibition/images/hero-hall.jpg',
+                delay: 240,
+              },
+            ].map((tpl) => (
+              <Reveal key={tpl.key} variant="up" delayMs={tpl.delay}>
+                <div className="group relative min-h-[340px] sm:min-h-[360px] h-full rounded-[20px] overflow-hidden bg-[#0D1718] shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between p-6">
+                  {/* Full-bleed template background image */}
                   <div
                     className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                    style={{
-                      backgroundImage: "url('/templates/conference/images/hero/hero-bg.jpg')",
-                      filter: 'brightness(0.42)'
-                    }}
+                    style={{ backgroundImage: `url('${tpl.image}')` }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D1718] via-[#16423C]/40 to-transparent" />
-
-                  <div className="relative z-10 flex items-center justify-between text-[10px]">
-                    <div className="flex items-center space-x-1.5 font-bold">
-                      <span className="w-2 h-2 rounded-full bg-[#4CA986]" />
-                      <span className="text-white font-bold">Confera</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-[9px] text-white/80 font-medium">
-                      <span>Home</span>
-                      <span>Speakers</span>
-                      <span>Schedule</span>
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[9px] font-semibold bg-[#4CA986] text-white">
-                      Get Tickets
-                    </span>
-                  </div>
-
-                  <div className="relative z-10 space-y-1">
-                    <h4 className="text-xl sm:text-2xl font-bold text-white leading-tight">
-                      Design<br /><span className="text-[#9DE2CC]">Conference</span>
-                    </h4>
-                    <p className="text-[11px] text-white/80 font-medium">
-                      Connect. Learn. Innovate.
-                    </p>
-                    <div className="flex items-center space-x-2 text-[9px] text-white/70 pt-0.5">
-                      <span>Apr 25–27, 2026</span>
-                      <span>• New York, USA</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-6 flex flex-col flex-1 justify-between space-y-5 bg-white">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#F2F6F7] text-[#4CA986] flex items-center justify-center shrink-0">
-                        <Lightbulb className="w-5 h-5" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-[#0D1718] tracking-tight">
-                        Design Conference
-                      </h3>
-                    </div>
-
-                    <p className="text-xs text-[#4F5757] leading-relaxed font-normal">
-                      A clean and modern template for design, tech and creative events.
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Light
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Conference
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Creative
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5 pt-2">
-                    <Link
-                      to="/templates/design-conference"
-                      className="inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-full border border-slate-300 text-xs font-semibold text-[#0D1718] hover:bg-[#F2F6F7] transition"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Preview</span>
-                    </Link>
-                    <Link
-                      to={isAuthenticated ? "/dashboard?template=design-conference" : "/register?template=design-conference"}
-                      className="inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-xs font-semibold transition-colors"
-                    >
-                      <Zap className="w-3.5 h-3.5 fill-white" />
-                      <span>Use Template</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* ---------------- CARD 2: EDUCATION SUMMIT ---------------- */}
-            <Reveal variant="up" delayMs={80}>
-              <div className="h-full bg-[#F2F6F7] rounded-[24px] border border-slate-200/80 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group">
-                <div className="px-4 py-2.5 bg-white border-b border-slate-200/70 flex items-center space-x-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                </div>
-
-                <div className="h-[220px] sm:h-[235px] relative overflow-hidden bg-[#0D1718] flex flex-col justify-between p-4 text-white">
+                  {/* Gradient overlay matching .card::after — bright photo at top, dark readable base */}
                   <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                    className="absolute inset-0 pointer-events-none"
                     style={{
-                      backgroundImage: "url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80')",
-                      filter: 'brightness(0.42)'
+                      background:
+                        'linear-gradient(to top, rgba(5, 20, 17, 0.90) 28%, rgba(5, 20, 17, 0.38) 52%, transparent 76%)',
                     }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D1718] via-[#16423C]/40 to-transparent" />
 
-                  <div className="relative z-10 flex items-center justify-between text-[10px]">
-                    <div className="flex items-center space-x-1.5 font-bold">
-                      <span className="w-2 h-2 rounded-full bg-[#4CA986]" />
-                      <span className="text-white font-bold">Confera</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-[9px] text-white/80 font-medium">
-                      <span>Home</span>
-                      <span>About</span>
-                      <span>Programs</span>
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[9px] font-semibold bg-[#4CA986] text-white">
-                      Register
+                  {/* Bottom content: category pill, title, hover-reveal description, Live Preview & Use template CTAs */}
+                  <div className="relative z-10 mt-auto pt-24">
+                    <span className="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white/95 text-[11px] font-medium">
+                      {tpl.category}
                     </span>
-                  </div>
 
-                  <div className="relative z-10 space-y-1">
-                    <div className="text-[8px] font-semibold text-[#9DE2CC] uppercase tracking-widest">Academic Convention</div>
-                    <h4 className="text-xl sm:text-2xl font-bold text-white leading-tight">
-                      Education<br /><span className="text-[#9DE2CC]">Summit</span>
-                    </h4>
-                    <p className="text-[11px] text-white/80 font-medium">
-                      Oct 15–18, 2026 • Cambridge, MA
-                    </p>
-                  </div>
-                </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-2.5">
+                      {tpl.title}
+                    </h3>
 
-                <div className="p-6 flex flex-col flex-1 justify-between space-y-5 bg-white">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#F2F6F7] text-[#4CA986] flex items-center justify-center shrink-0">
-                        <GraduationCap className="w-5 h-5" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-[#0D1718] tracking-tight">
-                        Education Summit
-                      </h3>
-                    </div>
-
-                    <p className="text-xs text-[#4F5757] leading-relaxed font-normal">
-                      A professional website for educational conferences, academic seminars, workshops, and learning events.
+                    <p className="max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-out group-hover:max-h-24 group-hover:opacity-100 group-hover:mt-1.5 text-xs text-white/80 leading-relaxed">
+                      {tpl.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Education
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Academic
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Conference
-                      </span>
+                    <div className="mt-4 grid grid-cols-2 gap-2.5">
+                      <Link
+                        to={`/templates/${tpl.key}`}
+                        className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                      >
+                        Live Preview
+                      </Link>
+                      <Link
+                        to={isAuthenticated ? `/dashboard?template=${tpl.key}` : `/register?template=${tpl.key}`}
+                        className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-[#4CA986] hover:bg-[#3d9473] text-white text-xs font-semibold shadow-sm transition-colors whitespace-nowrap"
+                      >
+                        Use template
+                      </Link>
                     </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5 pt-2">
-                    <Link
-                      to="/templates/education-summit"
-                      className="inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-full border border-slate-300 text-xs font-semibold text-[#0D1718] hover:bg-[#F2F6F7] transition"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Preview</span>
-                    </Link>
-                    <Link
-                      to={isAuthenticated ? "/dashboard?template=education-summit" : "/register?template=education-summit"}
-                      className="inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-xs font-semibold transition-colors"
-                    >
-                      <Zap className="w-3.5 h-3.5 fill-white" />
-                      <span>Use Template</span>
-                    </Link>
                   </div>
                 </div>
-              </div>
-            </Reveal>
-
-            {/* ---------------- CARD 3: MUSIC FESTIVAL ---------------- */}
-            <Reveal variant="up" delayMs={160}>
-              <div className="h-full bg-[#F2F6F7] rounded-[24px] border border-slate-200/80 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group">
-                <div className="px-4 py-2.5 bg-white border-b border-slate-200/70 flex items-center space-x-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                </div>
-
-                <div className="h-[220px] sm:h-[235px] relative overflow-hidden bg-[#0D1718] flex flex-col justify-between p-4 text-white">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                    style={{
-                      backgroundImage: "url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80')",
-                      filter: 'brightness(0.42)'
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D1718] via-[#16423C]/40 to-transparent" />
-
-                  <div className="relative z-10 flex items-center justify-between text-[10px]">
-                    <div className="flex items-center space-x-1.5 font-bold">
-                      <span className="w-2 h-2 rounded-full bg-[#4CA986]" />
-                      <span className="text-white font-bold">Soundwave</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-[9px] text-white/80 font-medium">
-                      <span>Home</span>
-                      <span>About</span>
-                      <span>Schedules</span>
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[9px] font-semibold bg-[#4CA986] text-white">
-                      Tickets
-                    </span>
-                  </div>
-
-                  <div className="relative z-10 space-y-1">
-                    <div className="text-[8px] font-semibold text-[#9DE2CC] uppercase tracking-widest">Live Music Experience</div>
-                    <h4 className="text-xl sm:text-2xl font-bold text-white leading-tight">
-                      Soundwave<br /><span className="text-[#9DE2CC]">Festival</span>
-                    </h4>
-                    <p className="text-[11px] text-white/80 font-medium">
-                      Aug 14–16, 2026 • Austin, TX
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-6 flex flex-col flex-1 justify-between space-y-5 bg-white">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#F2F6F7] text-[#4CA986] flex items-center justify-center shrink-0">
-                        <Music className="w-5 h-5" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-[#0D1718] tracking-tight">
-                        Music Festival
-                      </h3>
-                    </div>
-
-                    <p className="text-xs text-[#4F5757] leading-relaxed font-normal">
-                      Create an exciting music event website with artist lineups, live performance schedules, ticket packages, and festival galleries.
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Music
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Festival
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Tickets
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5 pt-2">
-                    <Link
-                      to="/templates/music-festival"
-                      className="inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-full border border-slate-300 text-xs font-semibold text-[#0D1718] hover:bg-[#F2F6F7] transition"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Preview</span>
-                    </Link>
-                    <Link
-                      to={isAuthenticated ? "/dashboard?template=music-festival" : "/register?template=music-festival"}
-                      className="inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-xs font-semibold transition-colors"
-                    >
-                      <Zap className="w-3.5 h-3.5 fill-white" />
-                      <span>Use Template</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* ---------------- CARD 4: EXHIBITION & TRADE SHOW ---------------- */}
-            <Reveal variant="up" delayMs={240}>
-              <div className="h-full bg-[#F2F6F7] rounded-[24px] border border-slate-200/80 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group">
-                <div className="px-4 py-2.5 bg-white border-b border-slate-200/70 flex items-center space-x-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                </div>
-
-                <div className="h-[220px] sm:h-[235px] relative overflow-hidden bg-[#0D1718] flex flex-col justify-between p-4 text-white">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                    style={{
-                      backgroundImage: "url('/templates/exhibition/images/hero-hall.jpg')",
-                      filter: 'brightness(0.42)'
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D1718] via-[#16423C]/40 to-transparent" />
-
-                  <div className="relative z-10 flex items-center justify-between text-[10px]">
-                    <div className="flex items-center space-x-1.5 font-bold">
-                      <span className="w-2 h-2 rounded-full bg-[#4CA986]" />
-                      <span className="text-white font-bold">Confera</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-[9px] text-white/80 font-medium">
-                      <span>Home</span>
-                      <span>About</span>
-                      <span>Exhibitors</span>
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[9px] font-semibold bg-[#4CA986] text-white">
-                      Register
-                    </span>
-                  </div>
-
-                  <div className="relative z-10 space-y-1">
-                    <div className="text-[8px] font-semibold text-[#9DE2CC] uppercase tracking-widest">Trade &amp; Industry Expo</div>
-                    <h4 className="text-xl sm:text-2xl font-bold text-white leading-tight">
-                      Exhibition &amp;<br /><span className="text-[#9DE2CC]">Trade Show</span>
-                    </h4>
-                    <p className="text-[11px] text-white/80 font-medium">
-                      Nov 18–21, 2026 • Chicago, IL
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-6 flex flex-col flex-1 justify-between space-y-5 bg-white">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#F2F6F7] text-[#4CA986] flex items-center justify-center shrink-0">
-                        <Building2 className="w-5 h-5" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-[#0D1718] tracking-tight">
-                        Exhibition &amp; Trade Show
-                      </h3>
-                    </div>
-
-                    <p className="text-xs text-[#4F5757] leading-relaxed font-normal">
-                      A professional website for exhibitions, trade shows, product showcases, industry expos, and business networking events.
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Exhibition
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Trade Show
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F2F6F7] text-[#16423C]">
-                        Business
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5 pt-2">
-                    <Link
-                      to="/templates/exhibition-trade-show"
-                      className="inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-full border border-slate-300 text-xs font-semibold text-[#0D1718] hover:bg-[#F2F6F7] transition"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Preview</span>
-                    </Link>
-                    <Link
-                      to={isAuthenticated ? "/dashboard?template=exhibition-trade-show" : "/register?template=exhibition-trade-show"}
-                      className="inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-xs font-semibold transition-colors"
-                    >
-                      <Zap className="w-3.5 h-3.5 fill-white" />
-                      <span>Use Template</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -1374,57 +1082,155 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ========================================================= */}
-      {/* 6. GET STARTED BANNER + CONTACT SECTION                   */}
+      {/* 5C. PRICING PLAN SECTION (Acara 3-Card Layout)            */}
       {/* ========================================================= */}
-      <section id="contact" className="scroll-mt-20 py-16 sm:py-24 bg-white">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-16">
+      <section id="pricing" className="scroll-mt-20 py-16 sm:py-24 bg-[#F2F6F7] border-b border-slate-200/70">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+          <Reveal variant="up" className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-2.5">
+            <span className="text-xs font-semibold uppercase tracking-[1.2px] text-[#16423C] block">
+              Pricing Plan
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[#0D1718] tracking-[-1.1px] leading-tight">
+              Affordable Plans for Every Organizer
+            </h2>
+            <p className="text-sm sm:text-base text-[#4F5757] font-normal">
+              Choose the right workspace plan to launch, manage, and scale your conference websites.
+            </p>
+          </Reveal>
 
-          {/* Acara "Get Started" Photo Banner with Anchored White Card + Ripple */}
-          <Reveal variant="fade">
-            <div className="relative rounded-[24px] overflow-hidden min-h-[280px] flex items-center p-6 sm:p-10 bg-[#16423C]">
-              <div
-                className="absolute inset-0 bg-cover bg-center opacity-40"
-                style={{ backgroundImage: "url('/images/conference-main.jpg')" }}
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(90deg, rgba(22,66,60,0.92) 0%, rgba(22,66,60,0.65) 60%, rgba(13,23,24,0.4) 100%)',
-                }}
-              />
-
-              <div className="relative z-10 w-full flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-                <div className="bg-white rounded-[24px] p-7 sm:p-9 max-w-lg shadow-2xl space-y-4">
-                  <span className="text-xs font-semibold uppercase tracking-[1.2px] text-[#16423C] block">
-                    Get Started
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+            {/* 1. FREE PASS */}
+            <Reveal variant="up" delayMs={0}>
+              <div className="h-full bg-white rounded-[24px] p-8 sm:p-9 border border-slate-200/70 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[1.2px] text-[#0D1718] block">
+                    Free Pass
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-semibold text-[#0D1718] tracking-[-0.8px] leading-tight">
-                    Just a Few Clicks, Launch Your Conference Now
-                  </h3>
-                  <p className="text-sm text-[#4F5757]">
-                    Deploy an isolated conference portal with live agenda, QR tickets, and real-time analytics in minutes.
-                  </p>
+                  <div className="mt-4 mb-6">
+                    <span className="text-4xl sm:text-5xl font-bold text-[#0D1718] tracking-tight">
+                      Free
+                    </span>
+                  </div>
+
                   <Link
                     to={isAuthenticated ? '/dashboard' : '/register'}
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-sm font-semibold transition-colors"
+                    className="w-full inline-flex items-center justify-center py-3 px-6 rounded-full border border-[#0D1718] text-[#0D1718] hover:bg-[#0D1718] hover:text-white text-sm font-semibold transition-colors"
                   >
-                    <span>{isAuthenticated ? 'Open Workspace' : 'Get Started'}</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    Get Started For Free
                   </Link>
-                </div>
 
-                {/* Acara Pulsing Ripple Accent */}
-                <Link
-                  to={isAuthenticated ? '/dashboard' : '/register'}
-                  aria-label="Start your conference workspace"
-                  className="hidden lg:flex w-16 h-16 rounded-full bg-white text-[#16423C] items-center justify-center shadow-xl acara-ripple hover:scale-105 transition-transform mr-8"
-                >
-                  <Sparkles className="w-6 h-6 text-[#4CA986]" />
-                </Link>
+                  <h3 className="text-base font-semibold text-[#0D1718] mt-8 mb-4">
+                    Free Pass Includes :
+                  </h3>
+
+                  <ul className="space-y-3 text-sm text-[#4F5757]">
+                    {[
+                      '1 branded conference website',
+                      'Starter conference templates',
+                      'Attendee registration & QR passes',
+                      'Basic organizer analytics',
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 text-[#0D1718] shrink-0 mt-0.5 stroke-[2.5]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            {/* 2. STANDARD PASS */}
+            <Reveal variant="up" delayMs={100}>
+              <div className="h-full bg-white rounded-[24px] p-8 sm:p-9 border border-slate-200/70 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[1.2px] text-[#0D1718] block">
+                    Standard Pass
+                  </span>
+                  <div className="mt-4 mb-6 flex items-baseline gap-1">
+                    <span className="text-4xl sm:text-5xl font-bold text-[#0D1718] tracking-tight">
+                      $20
+                    </span>
+                    <span className="text-sm text-[#4F5757] font-medium">/month</span>
+                  </div>
+
+                  <Link
+                    to={isAuthenticated ? '/dashboard' : '/register'}
+                    className="w-full inline-flex items-center justify-center py-3 px-6 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-sm font-semibold transition-colors"
+                  >
+                    Choose Standard Pass
+                  </Link>
+
+                  <h3 className="text-base font-semibold text-[#0D1718] mt-8 mb-4">
+                    Standard Pass Includes :
+                  </h3>
+
+                  <ul className="space-y-3 text-sm text-[#4F5757]">
+                    {[
+                      'Multiple isolated conference sites',
+                      'Full live website template editor',
+                      'Multi-track agenda & speaker rosters',
+                      'OTP ticket recovery & PDF badges',
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 text-[#0D1718] shrink-0 mt-0.5 stroke-[2.5]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* 3. VIP PASS (Highlighted Sage Green Card) */}
+            <Reveal variant="up" delayMs={200}>
+              <div className="h-full bg-[#4CA986] text-white rounded-[24px] p-8 sm:p-9 shadow-[0_18px_44px_rgba(76,169,134,0.28)] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[1.2px] text-white/90 block">
+                    VIP Pass
+                  </span>
+                  <div className="mt-4 mb-6">
+                    <span className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
+                      Custom
+                    </span>
+                  </div>
+
+                  <Link
+                    to={isAuthenticated ? '/dashboard' : '/register'}
+                    className="w-full inline-flex items-center justify-center py-3 px-6 rounded-full bg-white hover:bg-[#16423C] text-[#0D1718] hover:text-white text-sm font-semibold transition-colors"
+                  >
+                    Choose VIP Pass
+                  </Link>
+
+                  <h3 className="text-base font-semibold text-white mt-8 mb-4">
+                    VIP Pass Includes :
+                  </h3>
+
+                  <ul className="space-y-3 text-sm text-white/95">
+                    {[
+                      'Unlimited conference portals & domains',
+                      'Dedicated database isolation & SLA',
+                      'Priority onboarding & custom branding',
+                      '24/7 dedicated technical operations',
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 text-white shrink-0 mt-0.5 stroke-[2.5]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* 6. CONTACT SECTION                                        */}
+      {/* ========================================================= */}
+      <section id="contact" className="scroll-mt-20 py-16 sm:py-24 bg-white">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Contact Details */}
