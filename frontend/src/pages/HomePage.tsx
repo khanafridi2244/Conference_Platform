@@ -296,25 +296,27 @@ export const HomePage: React.FC = () => {
       <Navbar />
 
       {/* ========================================================= */}
-      {/* 1. HERO SECTION (Acara Full-Bleed Teal Gradient + Glass)  */}
+      {/* 1. HERO SECTION (Fixed Background + Rounded Bottom Edges) */}
       {/* ========================================================= */}
       <section
         id="hero"
-        className="relative min-h-[600px] sm:min-h-[660px] flex items-center overflow-hidden bg-[#0D1718]"
+        className="relative z-10 min-h-[600px] sm:min-h-[660px] flex items-center bg-[#0D1718]"
+        style={{ clipPath: 'inset(0 round 0 0 28px 28px)' }}
       >
-        {/* Full-bleed background image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-1000"
-          style={{ backgroundImage: "url('/images/photo-1524178232363-1fb2b075b655.avif')" }}
-        />
-        {/* Acara Signature Left-to-Right Deep Forest Teal Gradient Overlay */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(22, 66, 60, 0.94) 0%, rgba(22, 66, 60, 0.78) 52%, rgba(13, 23, 24, 0.42) 100%)',
-          }}
-        />
+        {/* Fixed Hero Background Layer — remains stationary while page scrolls */}
+        <div className="fixed inset-0 z-0 pointer-events-none bg-[#0D1718]" aria-hidden="true">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: "url('/images/photo-1524178232363-1fb2b075b655.avif')" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(22, 66, 60, 0.94) 0%, rgba(22, 66, 60, 0.78) 52%, rgba(13, 23, 24, 0.42) 100%)',
+            }}
+          />
+        </div>
 
         <div className="relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -408,6 +410,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Foreground Content Wrapper — scrolls smoothly over the fixed hero background */}
+      <div className="relative z-10 bg-white">
       {/* ========================================================= */}
       {/* 2. SERVICES SECTION (Acara Checkerboard + Hover Photo)    */}
       {/* ========================================================= */}
@@ -1029,11 +1033,11 @@ export const HomePage: React.FC = () => {
       {/* ========================================================= */}
       <section id="about" className="scroll-mt-20 py-16 sm:py-24 bg-[#F2F6F7] border-b border-slate-200/70 relative overflow-hidden">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 min-[960px]:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 min-[960px]:grid-cols-12 gap-8 lg:gap-10 items-center">
 
             {/* Left Column: Rounded-24px Photo + Acara Avatar Pill + Secondary Photo */}
             <Reveal variant="left" className="min-[960px]:col-span-6 w-full flex justify-center min-[960px]:justify-start">
-              <div className="relative w-full max-w-[480px] pt-4 pb-10 px-2 sm:px-0">
+              <div className="relative w-full max-w-[560px] pt-4 pb-10 px-2 sm:px-0">
                 <div className="group relative rounded-[24px] overflow-hidden border-4 border-white shadow-[0_20px_50px_rgba(13,23,24,0.12)] bg-slate-900">
                   <img
                     src="images/photo-1591115765373-5207764f72e7.avif"
@@ -1048,18 +1052,18 @@ export const HomePage: React.FC = () => {
                 <div className="absolute -bottom-3 sm:-bottom-4 left-2 sm:left-4 z-20 bg-white rounded-full border border-slate-200/80 shadow-[0_14px_36px_rgba(13,23,24,0.12)] px-4 py-2.5 flex items-center gap-3.5 animate-float-card-2">
                   <div className="flex -space-x-2.5">
                     <img
-                      src="/images/client-conference.webp"
-                      alt="Conference organizer"
+                      src="/images/Mohamed-Juma.jpg"
+                      alt="Mohamed Juma Al Shamisi"
                       className="w-9 h-9 rounded-full object-cover border-2 border-white"
                     />
                     <img
-                      src="/images/client-academic.webp"
-                      alt="Academic coordinator"
+                      src="/images/Ahmed-Elsewedy.jpg"
+                      alt="Ahmed Elsewedy"
                       className="w-9 h-9 rounded-full object-cover border-2 border-white"
                     />
                     <img
-                      src="/images/client-music.webp"
-                      alt="Music event organizer"
+                      src="/images/Sadaf-Abbas.webp"
+                      alt="Sadaf Abbas"
                       className="w-9 h-9 rounded-full object-cover border-2 border-white"
                     />
                   </div>
@@ -1086,7 +1090,7 @@ export const HomePage: React.FC = () => {
             </Reveal>
 
             {/* Right Column: Text & Staggered Checkmarks */}
-            <Reveal variant="right" className="min-[960px]:col-span-6 space-y-6 sm:space-y-7 min-[960px]:pl-4">
+            <Reveal variant="right" className="min-[960px]:col-span-6 space-y-6 sm:space-y-7">
               <div className="space-y-2.5">
                 <span className="text-xs font-semibold uppercase tracking-[1.2px] text-[#16423C] block">
                   About Us
@@ -1664,6 +1668,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       <Footer />
+      </div>
     </div>
   );
 };
