@@ -318,7 +318,7 @@ export const HomePage: React.FC = () => {
           />
         </div>
 
-        <div className="relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div className="relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-24 pb-16 sm:pt-28 sm:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
             {/* Left Column: Eyebrow, Display Headline, Subtitle, White Pill CTA */}

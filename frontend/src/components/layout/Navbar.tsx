@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { PrimaryButton } from '../ui/Buttons';
 import {
   LogOut,
   Shield,
@@ -13,14 +12,17 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const { user, isAuthenticated, isSuperAdmin, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState<string>('home');
 
   const handleLogout = async () => {
+    setMobileMenuOpen(false);
     await logout();
     navigate('/login');
   };
 
   const handleBrandClick = (e: React.MouseEvent) => {
     setMobileMenuOpen(false);
+    setActiveNav('home');
     if (window.location.pathname === '/') {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -32,6 +34,7 @@ export const Navbar: React.FC = () => {
 
   const scrollToAnchor = (id: string) => {
     setMobileMenuOpen(false);
+    setActiveNav(id);
     if (window.location.pathname === '/') {
       const el = document.getElementById(id);
       if (el) {
@@ -42,186 +45,139 @@ export const Navbar: React.FC = () => {
     }
   };
 
+  const navItems = [
+    { id: 'home', label: 'Home', onClick: handleBrandClick },
+    { id: 'services', label: 'Services', onClick: () => scrollToAnchor('services') },
+    { id: 'templates', label: 'Templates', onClick: () => scrollToAnchor('templates') },
+    { id: 'about', label: 'About us', onClick: () => scrollToAnchor('about') },
+    { id: 'faq', label: 'FAQ', onClick: () => scrollToAnchor('faq') },
+    { id: 'contact', label: 'Contact us', onClick: () => scrollToAnchor('contact') },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 w-full shadow-sm">
-      {/* Acara Deep Forest Teal Navigation Bar */}
-      <div className="bg-[#16423C]/95 text-white backdrop-blur-md border-b border-white/10">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-[76px] flex items-center justify-between">
-          {/* Brand Logo */}
-          <Link
-            to="/"
-            onClick={handleBrandClick}
-            title="Confera Platform"
-            className="flex items-center space-x-3 group cursor-pointer"
-          >
-            <div className="w-10 h-10 rounded-full bg-[#4CA986] flex items-center justify-center text-white shadow-[0_4px_14px_rgba(76,169,134,0.35)] group-hover:scale-105 transition-transform duration-200">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-sans text-[20px] font-bold text-white tracking-tight group-hover:text-[#9DE2CC] transition-colors leading-tight">
-                CONFERA
-              </span>
-              <span className="text-[10px] text-[#9DE2CC] font-semibold tracking-[1.5px] uppercase leading-none mt-0.5">
-                CONFERENCE PLATFORM
-              </span>
-            </div>
-          </Link>
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-3.5 pointer-events-none">
+      <nav
+        aria-label="Main"
+        className={`pointer-events-auto max-w-[1240px] mx-auto flex flex-wrap lg:flex-nowrap items-center gap-3 lg:gap-4 px-4 py-2 pr-2.5 backdrop-blur-[14px] border border-[#9be3c6]/22 shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-all duration-200 ${
+          mobileMenuOpen ? 'rounded-[26px] pb-4' : 'rounded-full'
+        }`}
+        style={{ backgroundColor: 'rgba(22, 64, 58, 0.72)' }}
+      >
+        {/* Brand Logo */}
+        <Link
+          to="/"
+          onClick={handleBrandClick}
+          title="Confera Platform"
+          className="flex items-center gap-3 text-white font-bold tracking-tight shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#9be3c6] focus-visible:outline-offset-2 rounded-full"
+        >
+          <span className="w-[42px] h-[42px] rounded-full bg-[#4aa883] ring-4 ring-[#9be3c6]/20 grid place-items-center text-white shadow-sm shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="text-[19px] font-bold text-white tracking-tight">Confera</span>
+            <span className="text-[12px] font-medium text-[#9be3c6]/90 mt-0.5">Conference platform</span>
+          </span>
+        </Link>
 
-          {/* Center Navigation Links (Acara Mint Hover) */}
-          <nav className="hidden lg:flex items-center space-x-8 text-[13px] font-semibold uppercase tracking-wider text-white/85">
-            <button
-              onClick={handleBrandClick}
-              className="text-[#9DE2CC] hover:text-white transition-colors"
-            >
-              HOME
-            </button>
-            <button
-              onClick={() => scrollToAnchor('services')}
-              className="hover:text-[#9DE2CC] transition-colors"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => scrollToAnchor('templates')}
-              className="hover:text-[#9DE2CC] transition-colors"
-            >
-              Templates
-            </button>
-            <button
-              onClick={() => scrollToAnchor('about')}
-              className="hover:text-[#9DE2CC] transition-colors"
-            >
-              About Us
-            </button>
-            <button
-              onClick={() => scrollToAnchor('faq')}
-              className="hover:text-[#9DE2CC] transition-colors"
-            >
-              FAQ
-            </button>
-            <button
-              onClick={() => scrollToAnchor('contact')}
-              className="hover:text-[#9DE2CC] transition-colors"
-            >
-              Contact Us
-            </button>
-          </nav>
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-expanded={mobileMenuOpen}
+          aria-label="Menu"
+          className="lg:hidden ml-auto w-[38px] h-[38px] rounded-full border border-white/30 text-white flex items-center justify-center hover:bg-white/10 transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#9be3c6] focus-visible:outline-offset-2"
+        >
+          {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
 
-          {/* Right Actions */}
-          <div className="flex items-center space-x-3 text-sm">
-            {isAuthenticated ? (
-              <div className="flex items-center space-x-3">
-                {/* Account role pill */}
-                <div className="hidden sm:flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-white">
-                  {isSuperAdmin && <Shield className="w-3.5 h-3.5 text-[#9DE2CC]" />}
-                  <span className="font-medium truncate max-w-[120px]">
-                    {user?.name || user?.email}
-                  </span>
-                  <span
-                    className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                      isSuperAdmin
-                        ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
-                        : 'bg-[#4CA986]/30 text-[#9DE2CC] border border-[#9DE2CC]/40'
-                    }`}
-                  >
-                    {isSuperAdmin ? 'SUPER ADMIN' : 'ORGANIZER'}
-                  </span>
-                </div>
-
+        {/* Center Navigation Links */}
+        <ul
+          className={`${
+            mobileMenuOpen ? 'flex flex-col w-full pt-2' : 'hidden'
+          } lg:flex lg:flex-row lg:w-auto lg:pt-0 items-stretch lg:items-center gap-1 mx-auto list-none m-0 p-0`}
+        >
+          {navItems.map((item) => {
+            const isActive = activeNav === item.id;
+            return (
+              <li key={item.id}>
                 <button
-                  onClick={handleLogout}
-                  className="inline-flex items-center space-x-1 px-3 py-2 rounded-full text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition"
-                  title="Sign out of account"
+                  type="button"
+                  onClick={item.onClick}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`w-full lg:w-auto text-left lg:text-center block px-4 py-2 text-sm font-medium rounded-full transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#9be3c6] focus-visible:outline-offset-2 ${
+                    isActive
+                      ? 'bg-[#9be3c6]/20 text-[#9be3c6]'
+                      : 'text-[#d7ebe4] hover:bg-white/[0.08]'
+                  }`}
                 >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Sign Out</span>
+                  {item.label}
                 </button>
-              </div>
-            ) : (
-              <div className="flex items-center space-x-3">
-                <Link
-                  to="/login"
-                  className="text-xs font-semibold uppercase tracking-wider text-white/85 hover:text-[#9DE2CC] px-3 py-2 transition-colors hidden sm:inline-block"
-                >
-                  Sign In
-                </Link>
+              </li>
+            );
+          })}
+        </ul>
 
-                <PrimaryButton
-                  to="/register"
-                  size="sm"
-                  className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider bg-white hover:bg-[#C4DAD2] text-[#0D1718] rounded-full shadow-sm transition-colors"
+        {/* Right Actions */}
+        <div
+          className={`${
+            mobileMenuOpen ? 'flex w-full pt-2 border-t border-white/10' : 'hidden'
+          } lg:flex lg:w-auto lg:pt-0 lg:border-t-0 items-center justify-end gap-1.5 shrink-0`}
+        >
+          {isAuthenticated ? (
+            <div className="flex items-center gap-2 w-full lg:w-auto justify-between lg:justify-end">
+              <Link
+                to={isSuperAdmin ? '/admin' : '/dashboard'}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-white hover:bg-white/15 transition"
+              >
+                {isSuperAdmin && <Shield className="w-3.5 h-3.5 text-[#9be3c6]" />}
+                <span className="font-medium truncate max-w-[110px]">
+                  {user?.name || user?.email}
+                </span>
+                <span
+                  className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                    isSuperAdmin
+                      ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
+                      : 'bg-[#4aa883]/30 text-[#9be3c6] border border-[#9be3c6]/40'
+                  }`}
                 >
-                  Register
-                </PrimaryButton>
-              </div>
-            )}
+                  {isSuperAdmin ? 'SUPER ADMIN' : 'ORGANIZER'}
+                </span>
+              </Link>
 
-            {/* Mobile Hamburger Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-white/85 hover:text-white hover:bg-white/10 transition"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium text-[#d7ebe4] hover:text-white hover:bg-white/10 transition"
+                title="Sign out of account"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign Out</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-1.5 w-full lg:w-auto justify-end">
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-white text-sm font-medium px-3.5 py-2 rounded-full hover:bg-white/[0.08] transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#9be3c6] focus-visible:outline-offset-2"
+              >
+                Sign in
+              </Link>
+
+              <Link
+                to="/register"
+                onClick={() => setMobileMenuOpen(false)}
+                className="bg-white hover:bg-[#d7ebe4] text-[#12302b] text-sm font-semibold px-5 py-2.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#9be3c6] focus-visible:outline-offset-2"
+              >
+                Register
+              </Link>
+            </div>
+          )}
         </div>
-
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden px-4 pt-2 pb-6 border-t border-white/10 bg-[#16423C] space-y-2">
-            <button
-              onClick={handleBrandClick}
-              className="w-full text-left py-2.5 px-4 rounded-xl text-sm font-semibold uppercase tracking-wider text-[#9DE2CC] hover:bg-white/10 transition"
-            >
-              HOME
-            </button>
-            <button
-              onClick={() => scrollToAnchor('services')}
-              className="w-full text-left py-2.5 px-4 rounded-xl text-sm font-semibold uppercase tracking-wider text-white/90 hover:text-[#9DE2CC] hover:bg-white/10 transition"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => scrollToAnchor('templates')}
-              className="w-full text-left py-2.5 px-4 rounded-xl text-sm font-semibold uppercase tracking-wider text-white/90 hover:text-[#9DE2CC] hover:bg-white/10 transition"
-            >
-              Templates
-            </button>
-            <button
-              onClick={() => scrollToAnchor('about')}
-              className="w-full text-left py-2.5 px-4 rounded-xl text-sm font-semibold uppercase tracking-wider text-white/90 hover:text-[#9DE2CC] hover:bg-white/10 transition"
-            >
-              About Us
-            </button>
-            <button
-              onClick={() => scrollToAnchor('faq')}
-              className="w-full text-left py-2.5 px-4 rounded-xl text-sm font-semibold uppercase tracking-wider text-white/90 hover:text-[#9DE2CC] hover:bg-white/10 transition"
-            >
-              FAQ
-            </button>
-            <button
-              onClick={() => scrollToAnchor('contact')}
-              className="w-full text-left py-2.5 px-4 rounded-xl text-sm font-semibold uppercase tracking-wider text-white/90 hover:text-[#9DE2CC] hover:bg-white/10 transition"
-            >
-              Contact Us
-            </button>
-            {!isAuthenticated && (
-              <div className="pt-2 border-t border-white/10">
-                <Link
-                  to="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full py-2.5 px-4 text-sm font-semibold uppercase tracking-wider text-white/90 hover:text-[#9DE2CC]"
-                >
-                  Sign In
-                </Link>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+      </nav>
     </header>
   );
 };

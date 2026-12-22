@@ -105,7 +105,7 @@ export const RegisterPage: React.FC = () => {
           />
         </div>
 
-        <div className="relative z-10 max-w-[1240px] mx-auto px-6 sm:px-10 py-12 sm:py-16 flex flex-col items-center text-center">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-6 sm:px-10 pt-24 pb-12 sm:pt-28 sm:pb-16 flex flex-col items-center text-center">
           <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-3xl mb-5 tracking-[-1.1px]">
             Launch your first conference with{' '}
             <span className="text-[#9DE2CC]">Confera</span>
