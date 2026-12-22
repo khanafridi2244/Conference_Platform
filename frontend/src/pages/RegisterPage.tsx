@@ -125,14 +125,14 @@ export const RegisterPage: React.FC = () => {
       ══════════════════════════════════════ */}
       <main className="flex-1 relative z-10 -mt-8 pb-20 px-4 sm:px-6">
         <div className="max-w-[1100px] mx-auto">
-          <div className="flex flex-col lg:flex-row gap-10 items-start justify-center">
+          <div className="flex flex-col lg:flex-row gap-10 items-stretch justify-center">
 
             {/* ── FORM CARD ── */}
-            <div className="w-full lg:max-w-[460px] flex-shrink-0">
-              <div className="bg-white rounded-[24px] border border-slate-200/80 shadow-[0_16px_44px_rgba(13,23,24,0.08)] overflow-hidden">
+            <div className="w-full lg:max-w-[460px] flex-shrink-0 flex">
+              <div className="w-full bg-white rounded-[24px] border border-slate-200/80 shadow-[0_16px_44px_rgba(13,23,24,0.08)] overflow-hidden flex flex-col">
                 <div className="h-1.5 w-full bg-gradient-to-r from-[#16423C] via-[#4CA986] to-[#9DE2CC]" />
 
-                <div className="p-8 sm:p-10">
+                <div className="p-8 sm:p-10 flex-1 flex flex-col justify-between">
                   {/* Mode tabs */}
                   <div className="flex bg-[#F2F6F7] rounded-full p-1 mb-7 border border-slate-200/70">
                     <Link
@@ -263,7 +263,7 @@ export const RegisterPage: React.FC = () => {
             </div>
 
             {/* ── FEATURES / WHY CONFERA SIDE ── */}
-            <div className="w-full lg:max-w-[520px] pt-4 lg:pt-14 space-y-8">
+            <div className="w-full lg:max-w-[520px] pt-4 lg:pt-12 flex flex-col justify-between space-y-6">
               <div>
                 <div className="inline-flex items-center space-x-2 mb-4">
                   <Star className="w-4 h-4 text-[#4CA986] fill-[#4CA986]" />
