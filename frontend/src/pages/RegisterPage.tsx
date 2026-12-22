@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
+import { AnimatedCounter } from '../components/ui/AnimatedCounter';
 import {
   UserPlus,
   AlertCircle,
@@ -66,10 +67,10 @@ export const RegisterPage: React.FC = () => {
   };
 
   const stats = [
-    { value: '500+', label: 'Conferences Hosted' },
-    { value: '1M+', label: 'Attendees' },
-    { value: '50+', label: 'Countries' },
-    { value: '99.9%', label: 'Uptime' },
+    { target: 500, suffix: '+', decimals: 0, label: 'Conferences Hosted' },
+    { target: 1, suffix: 'M+', decimals: 0, label: 'Attendees' },
+    { target: 50, suffix: '+', decimals: 0, label: 'Countries' },
+    { target: 99.9, suffix: '%', decimals: 1, label: 'Uptime' },
   ];
 
   const features = [
@@ -84,20 +85,25 @@ export const RegisterPage: React.FC = () => {
       <Navbar />
 
       {/* ══════════════════════════════════════
-          HERO / INTRO SECTION
+          HERO / INTRO SECTION (Fixed Background)
       ══════════════════════════════════════ */}
-      <section className="relative w-full overflow-hidden bg-[#16423C]" style={{ minHeight: '340px' }}>
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-35"
-          style={{ backgroundImage: "url('images/conference-main.jpg')" }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(22, 66, 60, 0.95) 0%, rgba(22, 66, 60, 0.84) 55%, rgba(13, 23, 24, 0.72) 100%)',
-          }}
-        />
+      <section
+        className="relative z-10 w-full bg-[#16423C]"
+        style={{ minHeight: '340px', clipPath: 'inset(0 round 0 0 28px 28px)' }}
+      >
+        <div className="fixed inset-0 z-0 pointer-events-none bg-[#16423C]" aria-hidden="true">
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-35"
+            style={{ backgroundImage: "url('images/conference-main.jpg')" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(22, 66, 60, 0.95) 0%, rgba(22, 66, 60, 0.84) 55%, rgba(13, 23, 24, 0.72) 100%)',
+            }}
+          />
+        </div>
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-6 sm:px-10 py-12 sm:py-16 flex flex-col items-center text-center">
           <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-3xl mb-5 tracking-[-1.1px]">
@@ -112,7 +118,13 @@ export const RegisterPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
-                <div className="text-2xl sm:text-3xl font-bold text-[#9DE2CC]">{s.value}</div>
+                <div className="text-2xl sm:text-3xl font-bold text-[#9DE2CC]">
+                  <AnimatedCounter
+                    target={s.target}
+                    suffix={s.suffix}
+                    decimals={s.decimals}
+                  />
+                </div>
                 <div className="text-xs text-white/80 font-medium mt-0.5">{s.label}</div>
               </div>
             ))}
@@ -123,7 +135,8 @@ export const RegisterPage: React.FC = () => {
       {/* ══════════════════════════════════════
           AUTH FORM SECTION
       ══════════════════════════════════════ */}
-      <main className="flex-1 relative z-10 -mt-8 pb-20 px-4 sm:px-6">
+      <div className="relative z-20 flex-1 flex flex-col bg-[#F2F6F7]">
+      <main className="flex-1 -mt-8 pb-20 px-4 sm:px-6">
         <div className="max-w-[1100px] mx-auto">
           <div className="flex flex-col lg:flex-row gap-10 items-stretch justify-center">
 
@@ -298,6 +311,7 @@ export const RegisterPage: React.FC = () => {
       </main>
 
       <Footer />
+      </div>
     </div>
   );
 };

@@ -31,8 +31,26 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#16423C] text-white pt-16 pb-10 relative">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+    <footer
+      className="bg-[#16423C] text-white pt-16 pb-10 relative overflow-hidden"
+      style={{ clipPath: 'inset(0)' }}
+    >
+      {/* Fixed Footer Background Layer — stays stationary in viewport while footer content scrolls over it */}
+      <div className="fixed inset-0 z-0 pointer-events-none bg-[#16423C]" aria-hidden="true">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-35"
+          style={{ backgroundImage: "url('images/home bg.avif')" }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(135deg, rgba(22, 66, 60, 0.92) 0%, rgba(22, 66, 60, 0.84) 55%, rgba(13, 23, 24, 0.88) 100%)',
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6">
         {/* Main 4-Column Acara Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           {/* Column 1: Brand Info & Contact */}
