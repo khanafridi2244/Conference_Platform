@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatedCounter } from '../../components/ui/AnimatedCounter';
 import {
   TicketPassCard,
   TicketPassData,
@@ -36,16 +37,61 @@ import {
   FileText,
   School,
   Sparkles,
-  HelpCircle,
   ShieldCheck,
   Briefcase,
-  Play
+  ArrowUp
 } from 'lucide-react';
 import api from '../../services/api';
 import { buildDynamicSchedule } from '../../utils/scheduleHelpers';
 import { useEventCountdown } from '../../hooks/useEventCountdown';
 import { validateContactFields } from '../../utils/contactValidation';
 import { mergeTemplateConfig } from '../../utils/templateConfig';
+
+/** Scroll-triggered reveal wrapper matching Pergo fadeInUp entrance animations */
+const SummitReveal: React.FC<{
+  children: React.ReactNode;
+  variant?: 'up' | 'left' | 'right' | 'fade';
+  delayMs?: number;
+  className?: string;
+}> = ({ children, variant = 'up', delayMs = 0, className = '' }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const variantClass =
+    variant === 'left'
+      ? 'acara-reveal-left'
+      : variant === 'right'
+      ? 'acara-reveal-right'
+      : variant === 'fade'
+      ? 'acara-reveal-fade'
+      : 'acara-reveal-up';
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`acara-reveal ${variantClass} ${visible ? 'is-visible' : ''} ${className}`}
+    >
+      {children}
+    </div>
+  );
+};
 
 // =============================================================================
 // CENTRALIZED DEFAULT IMAGES FOR EDUCATION SUMMIT TEMPLATE
@@ -307,8 +353,8 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
     contactLocation: customConfig.contactLocation || theme.contactLocation || '',
   };
 
-  // State Management
-  const [currentView, setCurrentView] = useState<string>(initialView);
+  // State Management (One-Page Site)
+  void initialView;
   const [selectedSpeaker, setSelectedSpeaker] = useState<any>(null);
   const [activeDay, setActiveDay] = useState<string>('day1');
 
@@ -325,9 +371,23 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
   const resolvedDay = dynamicScheduleMap[activeDay] ? activeDay : (scheduleDayTabs[0]?.key || 'day1');
   const currentSchedule = dynamicScheduleMap[resolvedDay] || [];
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [galleryFilter, setGalleryFilter] = useState<string>('ALL');
+  const [scrolled, setScrolled] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const ticketCardRef = useRef<HTMLDivElement>(null);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      setScrolled(y > 72);
+      setShowScrollTop(y > 600);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Registration Modal State
   const [regModalOpen, setRegModalOpen] = useState(false);
@@ -355,28 +415,19 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
   // Live Countdown State (targets saved event.startAt, falls back to conf.eventDate)
   const timeLeft = useEventCountdown(event.startAt || conf.eventDate, event.endAt);
 
-  // Navigate to View or Smooth Scroll
+  // Smooth Scroll Navigation (One-Page Website)
   const navigateTo = (view: string, targetId?: string) => {
     setMobileMenuOpen(false);
-    if (view === 'home' && targetId) {
-      if (currentView !== 'home') {
-        setCurrentView('home');
-        setTimeout(() => {
-          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      } else {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      setCurrentView(view);
+    const id = targetId || view;
+    if (!id || id === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const openSpeakerDetails = (sp: any) => {
     setSelectedSpeaker(sp);
-    setCurrentView('speaker-detail');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const registrationLocked = isSiteRegistrationLocked(isLivePreview, site);
@@ -550,15 +601,34 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
     { num: '06', title: customConfig.feat6Title || theme.feat6Title || conf.features[5]?.title || 'Career Development & Placement', desc: customConfig.feat6Desc || theme.feat6Desc || conf.features[5]?.desc || 'Direct engagement with academic search committees and fellowship deans.', icon: Briefcase }
   ];
 
+  const isLightHeader = scrolled;
+
+  const galleryCategories = ['ALL', 'CAMPUS', 'WORKSHOPS', 'KEYNOTES'];
+  const categorizedGallery = images.gallery.map((item, idx) => ({
+    ...item,
+    category: idx % 3 === 0 ? 'CAMPUS' : idx % 3 === 1 ? 'WORKSHOPS' : 'KEYNOTES',
+    originalIdx: idx,
+  }));
+  const filteredGallery =
+    galleryFilter === 'ALL'
+      ? categorizedGallery
+      : categorizedGallery.filter((item) => item.category === galleryFilter);
+
   return (
     <div
-      className="min-h-screen overflow-x-clip bg-white text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900"
-      style={{ fontFamily: "'Inter', system-ui, -apple-system, sans-serif" }}
+      className="min-h-screen overflow-x-clip bg-white text-[#333333] font-sans antialiased selection:bg-[#FF3366]/15 selection:text-[#FF3366]"
+      style={{ fontFamily: "'Montserrat', 'Inter', system-ui, -apple-system, sans-serif" }}
     >
       {/* =================================================================== */}
-      {/* 2. STICKY NAVBAR (Light Theme, Clear Navigation & CTA)             */}
+      {/* 1. SCROLL-ADAPTIVE STICKY NAVBAR (Pergo Light/Dark Transition)      */}
       {/* =================================================================== */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+      <header
+        className={`sticky top-0 z-40 transition-all duration-400 ${
+          isLightHeader
+            ? 'bg-[#FCFCFC]/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_rgba(50,50,50,0.08)]'
+            : 'bg-[#2C353F]/95 backdrop-blur-md border-b border-white/10'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
           {/* Logo & University Brand */}
           <button
@@ -569,96 +639,79 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
               <img src={theme.logoUrl} alt={conf.summitName} className="h-11 max-w-[170px] object-contain rounded-lg" />
             ) : (
               <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform"
-                style={{ background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #1e40af 100%)` }}
+                className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform"
+                style={{ backgroundColor: '#FF3366' }}
               >
-                <GraduationCap className="w-6 h-6" />
+                <GraduationCap className="w-5 h-5" />
               </div>
             )}
             <div>
-              <span className="block font-black text-lg text-slate-900 tracking-tight leading-tight">
+              <span
+                className={`block font-bold text-base sm:text-lg tracking-tight leading-tight transition-colors ${
+                  isLightHeader ? 'text-[#222222]' : 'text-white'
+                }`}
+              >
                 {conf.summitName}
               </span>
-              <span className="block text-[11px] font-bold text-blue-700 tracking-wider uppercase">
-                Academic &amp; Research Convention
+              <span className="block text-[10px] font-semibold text-[#FF3366] tracking-[1.2px] uppercase">
+                Academic &amp; Research Summit
               </span>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-7 text-xs font-bold text-slate-700 uppercase tracking-wider">
-            <button
-              onClick={() => navigateTo('home')}
-              className={`hover:text-blue-700 transition py-1 ${currentView === 'home' ? 'text-blue-700 border-b-2 border-blue-700' : ''}`}
+          <nav
+            className={`hidden lg:flex items-center space-x-6 text-xs font-semibold uppercase tracking-wider transition-colors ${
+              isLightHeader ? 'text-[#555555]' : 'text-white/85'
+            }`}
+          >
+            {[
+              { id: 'home', label: 'Home' },
+              { id: 'about', label: 'About' },
+              { id: 'schedule', label: 'Agenda' },
+              { id: 'pricing', label: 'Pricing' },
+              { id: 'speakers', label: 'Speakers' },
+              { id: 'gallery', label: 'Gallery' },
+              { id: 'contact', label: 'Contact' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => navigateTo(item.id)}
+                className="hover:text-[#FF3366] transition-colors py-1"
+              >
+                {item.label}
+              </button>
+            ))}
+            <Link
+              to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
+              className="text-[#FF3366] hover:opacity-80 transition py-1"
             >
-              Home
-            </button>
-            <button
-              onClick={() => navigateTo('about')}
-              className={`hover:text-blue-700 transition py-1 ${currentView === 'about' ? 'text-blue-700 border-b-2 border-blue-700' : ''}`}
-            >
-              About
-            </button>
-            <button
-              onClick={() => navigateTo('programs')}
-              className={`hover:text-blue-700 transition py-1 ${currentView === 'programs' ? 'text-blue-700 border-b-2 border-blue-700' : ''}`}
-            >
-              Programs
-            </button>
-            <button
-              onClick={() => navigateTo('speakers')}
-              className={`hover:text-blue-700 transition py-1 ${currentView === 'speakers' ? 'text-blue-700 border-b-2 border-blue-700' : ''}`}
-            >
-              Speakers
-            </button>
-            <button
-              onClick={() => navigateTo('schedule')}
-              className={`hover:text-blue-700 transition py-1 ${currentView === 'schedule' ? 'text-blue-700 border-b-2 border-blue-700' : ''}`}
-            >
-              Schedule
-            </button>
-            <button
-              onClick={() => navigateTo('pricing')}
-              className={`hover:text-blue-700 transition py-1 ${currentView === 'pricing' ? 'text-blue-700 border-b-2 border-blue-700' : ''}`}
-            >
-              Registration
-            </button>
-            <button
-              onClick={() => navigateTo('gallery')}
-              className={`hover:text-blue-700 transition py-1 ${currentView === 'gallery' ? 'text-blue-700 border-b-2 border-blue-700' : ''}`}
-            >
-              Gallery
-            </button>
-            <button
-              onClick={() => navigateTo('contact')}
-              className={`hover:text-blue-700 transition py-1 ${currentView === 'contact' ? 'text-blue-700 border-b-2 border-blue-700' : ''}`}
-            >
-              Contact
-            </button>
-            <Link to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'} className="text-blue-700 hover:text-blue-800 transition py-1">
               Find My Ticket
             </Link>
           </nav>
 
-          {/* CTA & Mobile Menu Toggle */}
+          {/* Pill Outline CTA & Mobile Menu Toggle */}
           <div className="flex items-center space-x-3">
             <button
               onClick={() => {
-                setSelectedTier('Standard Faculty Pass');
+                setSelectedTier(conf.tier2Name);
                 setRegModalOpen(true);
               }}
-              style={{
-                backgroundColor: conf.primaryColor
-              }}
-              className="hidden sm:inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white shadow-md shadow-blue-600/25 hover:bg-blue-700 active:scale-95 transition-all"
+              className={`hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-full border-[1.5px] font-semibold text-xs uppercase tracking-wider transition-all duration-300 group ${
+                isLightHeader
+                  ? 'border-[#3A3A3A] text-[#222222] hover:bg-[#FF3366] hover:border-[#FF3366] hover:text-white'
+                  : 'border-white text-white hover:bg-[#FF3366] hover:border-[#FF3366]'
+              }`}
             >
-              <Ticket className="w-4 h-4" />
-              <span>Register Now</span>
+              <span>Book Your Seat</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition"
+              className={`lg:hidden p-2 rounded-xl transition ${
+                isLightHeader ? 'text-[#222222] hover:bg-slate-100' : 'text-white hover:bg-white/10'
+              }`}
               aria-label="Toggle navigation"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -669,637 +722,398 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 animate-fadeIn">
-            <div className="flex flex-col space-y-2 text-xs font-bold uppercase tracking-wider text-slate-700">
-              <button onClick={() => navigateTo('home')} className="text-left py-2 hover:text-blue-700">Home</button>
-              <button onClick={() => navigateTo('about')} className="text-left py-2 hover:text-blue-700">About the Summit</button>
-              <button onClick={() => navigateTo('programs')} className="text-left py-2 hover:text-blue-700">Programs &amp; Workshops</button>
-              <button onClick={() => navigateTo('speakers')} className="text-left py-2 hover:text-blue-700">Instructors &amp; Faculty</button>
-              <button onClick={() => navigateTo('schedule')} className="text-left py-2 hover:text-blue-700">Event Schedule</button>
-              <button onClick={() => navigateTo('pricing')} className="text-left py-2 hover:text-blue-700">Registration Packages</button>
-              <button onClick={() => navigateTo('gallery')} className="text-left py-2 hover:text-blue-700">Education Gallery</button>
-              <button onClick={() => navigateTo('faq')} className="text-left py-2 hover:text-blue-700">FAQ &amp; Accreditations</button>
-              <button onClick={() => navigateTo('contact')} className="text-left py-2 hover:text-blue-700">Contact</button>
-              <Link to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'} onClick={() => setMobileMenuOpen(false)} className="text-left py-2 text-blue-700 hover:text-blue-800">Find My Ticket</Link>
+            <div className="flex flex-col space-y-2 text-xs font-semibold uppercase tracking-wider text-[#333333]">
+              <button onClick={() => navigateTo('home')} className="text-left py-2 hover:text-[#FF3366]">Home</button>
+              <button onClick={() => navigateTo('about')} className="text-left py-2 hover:text-[#FF3366]">About</button>
+              <button onClick={() => navigateTo('programs')} className="text-left py-2 hover:text-[#FF3366]">Programs</button>
+              <button onClick={() => navigateTo('speakers')} className="text-left py-2 hover:text-[#FF3366]">Speakers</button>
+              <button onClick={() => navigateTo('schedule')} className="text-left py-2 hover:text-[#FF3366]">Agenda</button>
+              <button onClick={() => navigateTo('pricing')} className="text-left py-2 hover:text-[#FF3366]">Pricing</button>
+              <button onClick={() => navigateTo('gallery')} className="text-left py-2 hover:text-[#FF3366]">Gallery</button>
+              <button onClick={() => navigateTo('contact')} className="text-left py-2 hover:text-[#FF3366]">Contact</button>
+              <button onClick={() => navigateTo('footer-venue')} className="text-left py-2 hover:text-[#FF3366]">Venue</button>
+              <Link
+                to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-left py-2 text-[#FF3366]"
+              >
+                Find My Ticket
+              </Link>
             </div>
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                setSelectedTier('Standard Faculty Pass');
+                setSelectedTier(conf.tier2Name);
                 setRegModalOpen(true);
               }}
-              className="w-full py-3 rounded-xl bg-blue-700 text-white font-bold text-xs uppercase tracking-wider text-center block shadow-md"
+              className="w-full py-3 rounded-full bg-[#FF3366] text-white font-semibold text-xs uppercase tracking-wider text-center block shadow-md"
             >
-              Register Now
+              Book Your Seat
             </button>
           </div>
         )}
       </header>
 
       {/* =================================================================== */}
-      {/* CONDITIONAL VIEW: HOME VIEW (ALL 14 SECTIONS)                       */}
+      {/* ONE-PAGE SUMMIT SITE                                                */}
       {/* =================================================================== */}
-      {currentView === 'home' && (
-        <main>
-          {/* ================================================================= */}
-          {/* 3. HERO SECTION (Light Academic Hero with Overlay & Countdown)     */}
-          {/* ================================================================= */}
-          <section id="home" className="relative min-h-[640px] lg:min-h-[720px] flex items-center justify-center overflow-hidden bg-slate-900">
-            {/* Background Image with Readability Overlay */}
-            <div className="absolute inset-0 z-0">
+      <main>
+          {/* --------------------------------------------------------------- */}
+          {/* 1. HERO SECTION (#2C353F Parallax + #FF3366 Badge + Countdown)  */}
+          {/* --------------------------------------------------------------- */}
+          <section
+            id="home"
+            className="relative min-h-[680px] lg:min-h-[760px] flex items-center justify-center overflow-hidden bg-[#2C353F] text-white"
+            style={{ clipPath: 'inset(0)' }}
+          >
+            <div className="fixed inset-0 z-0 pointer-events-none bg-[#2C353F]" aria-hidden="true">
               <img
                 src={images.heroBg}
                 alt="University Academic Lecture Hall"
-                className="w-full h-full object-cover object-center scale-105"
+                className="w-full h-full object-cover object-center opacity-35"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-blue-950/80" />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(135deg, rgba(44, 53, 63, 0.92) 0%, rgba(44, 53, 63, 0.80) 55%, rgba(22, 28, 34, 0.92) 100%)',
+                }}
+              />
             </div>
 
-            {/* Content Container */}
-            <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center flex flex-col items-center text-white">
-
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] text-white uppercase drop-shadow-md">
-                {conf.heroHeading}
-              </h1>
-
-              {/* Subtitle */}
-              <p className="mt-5 text-sm sm:text-lg md:text-xl text-slate-200 max-w-3xl font-normal leading-relaxed">
-                {conf.summitSubtitle}
-              </p>
-
-              {/* Dates & Location */}
-              <div className="mt-8 flex flex-wrap justify-center items-center gap-3 sm:gap-4 text-xs sm:text-sm font-semibold">
-                <div className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-white/10 border border-white/20 backdrop-blur-md text-slate-100">
-                  <Calendar className="w-4 h-4 text-blue-400" />
-                  <span>{conf.displayDates}</span>
+            <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-20 text-center space-y-8">
+              <SummitReveal variant="up" delayMs={0}>
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#FF3366] text-white text-sm sm:text-lg font-semibold tracking-wide shadow-lg">
+                  <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span>{conf.displayDates} &bull; {conf.venue}</span>
                 </div>
-                <div className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-white/10 border border-white/20 backdrop-blur-md text-slate-100">
-                  <MapPin className="w-4 h-4 text-amber-400" />
-                  <span>{conf.venue}</span>
-                </div>
-              </div>
+              </SummitReveal>
 
-              {/* Live Countdown Timer */}
-              <div className="mt-9 p-4 sm:p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md max-w-md w-full shadow-xl">
-                {timeLeft.status === 'LIVE' ? (
-                  <div className="py-2 text-center">
-                    <span className="inline-flex items-center space-x-2 text-sm sm:text-base font-black uppercase tracking-widest text-emerald-300">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>Event Is Live</span>
-                    </span>
-                  </div>
-                ) : timeLeft.status === 'ENDED' ? (
-                  <div className="py-2 text-center">
-                    <span className="text-sm sm:text-base font-black uppercase tracking-widest text-slate-200">
-                      Event Has Ended
-                    </span>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
-                    <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
-                      <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                        {String(timeLeft.days).padStart(2, '0')}
-                      </span>
-                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Days</span>
-                    </div>
-                    <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
-                      <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                        {String(timeLeft.hours).padStart(2, '0')}
-                      </span>
-                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Hours</span>
-                    </div>
-                    <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
-                      <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                        {String(timeLeft.minutes).padStart(2, '0')}
-                      </span>
-                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Mins</span>
-                    </div>
-                    <div className="p-2 sm:p-3 rounded-xl bg-black/40 border border-white/10">
-                      <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                        {String(timeLeft.seconds).padStart(2, '0')}
-                      </span>
-                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-300">Secs</span>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <SummitReveal variant="up" delayMs={120}>
+                <h1 className="text-4xl sm:text-6xl lg:text-[78px] font-bold uppercase tracking-[1px] leading-[1.06] text-white">
+                  {conf.heroHeading}
+                </h1>
+              </SummitReveal>
 
-              {/* Action Buttons */}
-              <div className="mt-9 flex flex-wrap justify-center items-center gap-4">
-                <button
-                  onClick={() => {
-                    setSelectedTier('Standard Faculty Pass');
-                    setRegModalOpen(true);
-                  }}
-                  style={{
-                    backgroundColor: conf.primaryColor
-                  }}
-                  className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 active:scale-95 transition-all"
-                >
-                  <Ticket className="w-4 h-4" />
-                  <span>{conf.heroCtaText}</span>
-                </button>
-                <button
-                  onClick={() => navigateTo('home', 'schedule')}
-                  className="px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md transition hover:scale-105"
-                >
-                  View Schedule
-                </button>
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* 4. INTRODUCTION SECTION (Overview, Details, and Statistics)        */}
-          {/* ================================================================= */}
-          <section id="about" className="py-20 sm:py-28 px-6 bg-slate-50 border-b border-slate-200">
-            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              {/* Left Column: Photograph with Academic Badge */}
-              <div className="lg:col-span-6 relative group">
-                <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 aspect-[4/3] bg-white">
-                  <img
-                    src={images.introImg}
-                    alt="Academic Seminar Keynote Lecture"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 flex justify-between items-center text-xs text-white">
-                    <span className="font-bold uppercase tracking-wider text-blue-300">Cambridge, Massachusetts</span>
-                    <span className="font-semibold text-slate-200">Harvard Science Center</span>
-                  </div>
-                </div>
-
-                {/* Floating Stat Box */}
-                <div className="absolute -bottom-6 -right-4 sm:right-6 bg-white rounded-2xl p-4 shadow-xl border border-slate-100 flex items-center space-x-3">
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-black">
-                    <Award className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="block text-xl font-black text-slate-900 leading-tight">60+ CEUs</span>
-                    <span className="text-[11px] font-semibold text-slate-500">Accredited Credits</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Narrative & Key Features */}
-              <div className="lg:col-span-6 space-y-6">
-                <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1.5 rounded-full inline-block">
-                  {conf.introSubtitle}
-                </span>
-
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                  {conf.introTitle}
-                </h2>
-
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  {conf.introDescription}
+              <SummitReveal variant="up" delayMs={220}>
+                <p className="text-base sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed font-normal">
+                  {conf.summitSubtitle}
                 </p>
+              </SummitReveal>
 
-                {conf.aboutQuote && (
-                  <div className="p-4 rounded-2xl bg-white border-l-4 border-blue-700 shadow-sm space-y-1.5">
-                    <p className="italic text-sm text-slate-800 leading-relaxed">{conf.aboutQuote}</p>
-                    {conf.aboutQuoteAuthor && (
-                      <div className="text-xs font-bold text-blue-700 uppercase tracking-wider">
-                        {conf.aboutQuoteAuthor}
+              {/* 4-Column Countdown Clock */}
+              <SummitReveal variant="up" delayMs={320}>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 max-w-2xl mx-auto pt-4 pb-2 border-y border-white/15">
+                  {[
+                    { val: String(timeLeft.days).padStart(2, '0'), label: 'DAYS' },
+                    { val: String(timeLeft.hours).padStart(2, '0'), label: 'HRS' },
+                    { val: String(timeLeft.minutes).padStart(2, '0'), label: 'MIN' },
+                    { val: String(timeLeft.seconds).padStart(2, '0'), label: 'SEC' },
+                  ].map((unit) => (
+                    <div key={unit.label} className="text-center py-2">
+                      <div className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-none">
+                        {unit.val}
                       </div>
-                    )}
-                  </div>
-                )}
-
-                {/* 3-Point Checklist */}
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-start space-x-3">
-                    <div className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      <div className="text-xs font-semibold uppercase tracking-[2px] text-[#FF3366] mt-2">
+                        {unit.label}
+                      </div>
                     </div>
-                    <span className="text-xs sm:text-sm text-slate-700 font-medium">{conf.introCheck1}</span>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    </div>
-                    <span className="text-xs sm:text-sm text-slate-700 font-medium">{conf.introCheck2}</span>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    </div>
-                    <span className="text-xs sm:text-sm text-slate-700 font-medium">{conf.introCheck3}</span>
-                  </div>
+                  ))}
                 </div>
+              </SummitReveal>
 
-                <div className="pt-4 flex items-center space-x-4">
-                  <button
-                    onClick={() => navigateTo('about')}
-                    className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider shadow-md transition"
-                  >
-                    <span>Read Full Overview</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => navigateTo('programs')}
-                    className="text-xs font-bold text-blue-700 hover:underline py-2"
-                  >
-                    Explore Workshop Tracks &rarr;
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* 4 Statistics Cards */}
-            <div className="max-w-7xl mx-auto mt-16 pt-12 border-t border-slate-200">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                {[
-                  { val: conf.stat1Val, label: conf.stat1Label, icon: Users },
-                  { val: conf.stat2Val, label: conf.stat2Label, icon: School },
-                  { val: conf.stat3Val, label: conf.stat3Label, icon: FileText },
-                  { val: conf.stat4Val, label: conf.stat4Label, icon: Globe },
-                ].map((st, i) => (
-                  <div key={i} className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center space-x-4">
-                    <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
-                      <st.icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <span className="block text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
-                        {st.val}
-                      </span>
-                      <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                        {st.label}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* 5. WHY ATTEND (6 Educational Pillar Cards)                        */}
-          {/* ================================================================= */}
-          <section className="py-20 sm:py-28 px-6 bg-white">
-            <div className="max-w-7xl mx-auto space-y-16">
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
-                  Educational Value Pillars
-                </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                  Why Attend Education Summit
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Engineered to advance classroom practice, stimulate interdisciplinary research partnerships, and accelerate institutional growth.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {featuresList.map((f: any, idx: number) => {
-                  const IconComponent = f.icon;
-                  return (
-                    <div
-                      key={idx}
-                      className="p-8 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-blue-500 hover:bg-white hover:shadow-xl transition-all duration-300 relative group flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-6">
-                          <span className="text-3xl font-black text-blue-700 font-mono">
-                            {f.num}
-                          </span>
-                          <div className="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-200 text-blue-700 flex items-center justify-center group-hover:scale-110 group-hover:bg-blue-700 group-hover:text-white transition-all">
-                            <IconComponent className="w-6 h-6" />
-                          </div>
-                        </div>
-
-                        <h3 className="text-xl font-bold text-slate-900 mb-2.5">
-                          {f.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                          {f.desc}
-                        </p>
-                      </div>
-
-                      <div className="pt-6 mt-6 border-t border-slate-200/60 flex items-center justify-between text-xs">
-                        <span className="font-semibold text-blue-700">Accredited Track</span>
-                        <span className="text-slate-400 group-hover:text-blue-700 group-hover:translate-x-1 transition-all">
-                          &rarr;
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* 6. SPEAKERS / INSTRUCTOR PROFILES                                 */}
-          {/* ================================================================= */}
-          <section id="speakers" className="py-20 sm:py-28 px-6 bg-slate-50 border-y border-slate-200">
-            <div className="max-w-7xl mx-auto space-y-16">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div className="space-y-3 max-w-2xl">
-                  <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-100/70 border border-blue-200 px-3.5 py-1 rounded-full">
-                    Faculty &amp; Guest Lecturers
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                    Meet Our Distinguished Speakers
-                  </h2>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Hear directly from renowned department chairs, university presidents, journal editors, and education policy advisors.
-                  </p>
-                </div>
-                <div>
-                  <button
-                    onClick={() => navigateTo('speakers')}
-                    className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 shadow-sm transition"
-                  >
-                    <span>View All Instructors</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                {speakersList.map((sp: any) => (
-                  <div
-                    key={sp.id}
-                    onClick={() => openSpeakerDetails(sp)}
-                    className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer flex flex-col justify-between"
-                  >
-                    <div>
-                      {/* Avatar Image */}
-                      <div className="h-64 overflow-hidden bg-slate-100 relative">
-                        <img
-                          src={sp.avatarUrl}
-                          alt={sp.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-bold text-blue-800 shadow-sm">
-                          {sp.company}
-                        </div>
-                      </div>
-
-                      {/* Content */}
-                      <div className="p-6 space-y-2">
-                        <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-700 transition">
-                          {sp.name}
-                        </h3>
-                        <p className="text-xs font-semibold text-blue-700 leading-tight">
-                          {sp.roleTitle}
-                        </p>
-                        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed pt-1">
-                          {sp.bio}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="p-6 pt-0 flex items-center justify-between text-xs text-slate-400">
-                      <span className="font-semibold text-blue-700">View Bio &rarr;</span>
-                      <div className="flex items-center space-x-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                        <span className="text-[11px] text-slate-500">Confirmed</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* 7. EVENT SCHEDULE (Interactive Multi-Day Tabs)                    */}
-          {/* ================================================================= */}
-          <section id="schedule" className="py-20 sm:py-28 px-6 bg-white">
-            <div className="max-w-5xl mx-auto space-y-12">
-              <div className="text-center space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
-                  Academic Agenda
-                </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                  Comprehensive Event Schedule
-                </h2>
-                <p className="text-sm text-slate-600 max-w-xl mx-auto">
-                  Interactive track timings across keynotes, pedagogical masterclasses, research symposia, and networking breakfasts.
-                </p>
-
-                {/* Day Selector Tabs */}
-                <div className="pt-6 flex justify-center">
-                  <div className="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-slate-100 border border-slate-200 gap-2">
-                    {scheduleDayTabs.map((d) => (
-                      <button
-                        key={d.id}
-                        onClick={() => setActiveDay(d.id)}
-                        className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${resolvedDay === d.id
-                          ? 'bg-blue-700 text-white shadow-md'
-                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
-                          }`}
-                      >
-                        <span className="block">{d.label}{d.date && d.date !== d.label ? ` • ${d.date}` : ''}</span>
-                        <span className="block text-[10px] font-normal opacity-80">{d.desc}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Sessions List */}
-              <div className="space-y-4">
-                {currentSchedule.map((s: any, idx: number) => (
-                  <div
-                    key={idx}
-                    className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-400 hover:bg-white hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
-                  >
-                    <div className="flex items-start space-x-4">
-                      <div className="p-3 rounded-xl bg-blue-50 text-blue-700 shrink-0">
-                        <Clock className="w-5 h-5" />
-                      </div>
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-bold font-mono text-blue-700">{s.time}</span>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">
-                            {s.type}
-                          </span>
-                        </div>
-                        <h3 className="text-base font-bold text-slate-900">{s.title}</h3>
-                        <p className="text-xs text-slate-500 font-medium">Instructor: {s.speaker}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center space-x-3 text-xs shrink-0 pt-2 md:pt-0">
-                      <div className="flex items-center space-x-1.5 text-slate-500 font-medium">
-                        <MapPin className="w-4 h-4 text-amber-500" />
-                        <span>{s.room}</span>
-                      </div>
-                      <button
-                        onClick={() => {
-                          setSelectedTier('Standard Faculty Pass');
-                          setRegModalOpen(true);
-                        }}
-                        className="px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold transition"
-                      >
-                        Reserve Seat
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* 8. REGISTRATION PACKAGES (3 Pricing Cards with Benefits)          */}
-          {/* ================================================================= */}
-          <section id="pricing" className="py-20 sm:py-28 px-6 bg-slate-50 border-y border-slate-200">
-            <div className="max-w-7xl mx-auto space-y-16">
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-100/70 border border-blue-200 px-3.5 py-1 rounded-full">
-                  Registration &amp; Enrollment
-                </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                  Choose Your Pass Tier
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Subsidized academic rates for graduate researchers, standard faculty passes, and institutional delegations.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-                {/* Tier 1: Student / Scholar */}
-                <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Early Career Track</span>
-                    <h3 className="text-2xl font-black text-slate-900 mt-1">{conf.tier1Name}</h3>
-                    <div className="my-6">
-                      <span className="text-4xl sm:text-5xl font-black text-slate-900">{conf.tier1Price}</span>
-                      <span className="text-xs text-slate-500 font-semibold ml-2">/ Delegate</span>
-                    </div>
-                    <ul className="space-y-3 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-6">
-                      {conf.tier1Perks.split(',').map((p: string, idx: number) => (
-                        <li key={idx} className="flex items-start space-x-2.5">
-                          <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span>{p.trim()}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <button
-                    onClick={() => {
-                      setSelectedTier(conf.tier1Name);
-                      setRegModalOpen(true);
-                    }}
-                    className="mt-8 w-full py-3.5 rounded-xl border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold text-xs uppercase tracking-wider transition"
-                  >
-                    Select Scholar Pass
-                  </button>
-                </div>
-
-                {/* Tier 2: Standard Faculty (Featured) */}
-                <div className="p-8 rounded-3xl bg-blue-700 text-white shadow-xl shadow-blue-700/20 relative flex flex-col justify-between scale-105 border-2 border-blue-500">
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-400 text-slate-900 text-[10px] font-black uppercase tracking-wider shadow-md">
-                    Most Popular Choice
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-200">Recommended for Faculty</span>
-                    <h3 className="text-2xl font-black text-white mt-1">{conf.tier2Name}</h3>
-                    <div className="my-6">
-                      <span className="text-4xl sm:text-5xl font-black text-white">{conf.tier2Price}</span>
-                      <span className="text-xs text-blue-200 font-semibold ml-2">/ Delegate</span>
-                    </div>
-                    <ul className="space-y-3 text-xs sm:text-sm text-blue-50 border-t border-blue-600/70 pt-6">
-                      {conf.tier2Perks.split(',').map((p: string, idx: number) => (
-                        <li key={idx} className="flex items-start space-x-2.5">
-                          <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                          <span>{p.trim()}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <SummitReveal variant="up" delayMs={420}>
+                <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                   <button
                     onClick={() => {
                       setSelectedTier(conf.tier2Name);
                       setRegModalOpen(true);
                     }}
-                    className="mt-8 w-full py-3.5 rounded-xl bg-white text-blue-900 hover:bg-blue-50 font-black text-xs uppercase tracking-wider shadow-lg transition"
+                    className="group inline-flex items-center gap-2.5 px-9 py-3.5 rounded-full bg-[#FF3366] hover:bg-white text-white hover:text-[#222222] text-xs sm:text-sm font-semibold uppercase tracking-wider shadow-xl transition-all duration-300"
                   >
-                    Enroll as Faculty
+                    <span>{conf.heroCtaText}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
-                </div>
-
-                {/* Tier 3: Institutional VIP */}
-                <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Executive &amp; Deans</span>
-                    <h3 className="text-2xl font-black text-slate-900 mt-1">{conf.tier3Name}</h3>
-                    <div className="my-6">
-                      <span className="text-4xl sm:text-5xl font-black text-slate-900">{conf.tier3Price}</span>
-                      <span className="text-xs text-slate-500 font-semibold ml-2">/ Institutional Pass</span>
-                    </div>
-                    <ul className="space-y-3 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-6">
-                      {conf.tier3Perks.split(',').map((p: string, idx: number) => (
-                        <li key={idx} className="flex items-start space-x-2.5">
-                          <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span>{p.trim()}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
                   <button
-                    onClick={() => {
-                      setSelectedTier(conf.tier3Name);
-                      setRegModalOpen(true);
-                    }}
-                    className="mt-8 w-full py-3.5 rounded-xl border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold text-xs uppercase tracking-wider transition"
+                    onClick={() => navigateTo('home', 'schedule')}
+                    className="inline-flex items-center gap-2 px-9 py-3.5 rounded-full border-[1.5px] border-white text-white hover:bg-white hover:text-[#222222] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300"
                   >
-                    Select VIP Package
+                    <span>View Schedule</span>
                   </button>
                 </div>
+              </SummitReveal>
+            </div>
+          </section>
+
+          {/* --------------------------------------------------------------- */}
+          {/* 2. ABOUT SECTION (#FFFFFF + Collage + #FF3366 Animated Counters) */}
+          {/* --------------------------------------------------------------- */}
+          <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+              <SummitReveal variant="left" className="lg:col-span-6">
+                <div className="relative pb-10 pr-6">
+                  <div className="rounded-lg overflow-hidden shadow-xl border border-slate-200">
+                    <img
+                      src={images.introImg}
+                      alt={conf.introTitle}
+                      className="w-full h-[320px] sm:h-[420px] object-cover hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="hidden sm:block absolute -bottom-2 right-0 w-56 h-40 rounded-lg overflow-hidden border-4 border-white shadow-2xl">
+                    <img
+                      src={images.heroSecondary}
+                      alt="Collaborative Academic Workshop"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </SummitReveal>
+
+              <SummitReveal variant="right" className="lg:col-span-6 space-y-6">
+                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
+                  {conf.introSubtitle}
+                </span>
+                <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#222222] tracking-[-0.5px] leading-[1.14]">
+                  {conf.introTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
+                  {conf.introDescription}
+                </p>
+
+                <ul className="space-y-3 pt-1">
+                  {[conf.introCheck1, conf.introCheck2, conf.introCheck3].map((chk, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-[#333333]">
+                      <CheckCircle className="w-5 h-5 text-[#FF3366] shrink-0 mt-0.5" />
+                      <span>{chk}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {conf.aboutQuote && (
+                  <blockquote className="p-4 rounded-lg bg-[#F0F0F0] border-l-4 border-[#FF3366] text-sm italic text-[#333333]">
+                    "{conf.aboutQuote}"
+                    {conf.aboutQuoteAuthor && (
+                      <footer className="mt-1 not-italic text-xs font-bold text-[#222222]">
+                        — {conf.aboutQuoteAuthor}
+                      </footer>
+                    )}
+                  </blockquote>
+                )}
+
+                <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#DEDEDE]">
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-bold text-[#FF3366]">
+                      <AnimatedCounter target={120} suffix="+" duration={2200} />
+                    </div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#555555] mt-1">
+                      Speakers
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-bold text-[#FF3366]">
+                      <AnimatedCounter target={4500} suffix="+" duration={2400} />
+                    </div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#555555] mt-1">
+                      Attendees
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-bold text-[#FF3366]">
+                      <AnimatedCounter target={48} duration={2000} />
+                    </div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#555555] mt-1">
+                      Programs
+                    </div>
+                  </div>
+                </div>
+              </SummitReveal>
+            </div>
+          </section>
+
+          {/* --------------------------------------------------------------- */}
+          {/* 3. MAIN GOALS & SPLIT HIGHLIGHT (#F0F0F0 + White 50/50 Card)    */}
+          {/* --------------------------------------------------------------- */}
+          <section id="programs" className="py-20 sm:py-28 px-4 sm:px-6 bg-[#F0F0F0]">
+            <div className="max-w-7xl mx-auto space-y-14">
+              <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
+                  Academic Mission
+                </span>
+                <h2 className="text-3xl sm:text-5xl font-bold text-[#222222] tracking-[-0.5px]">
+                  The Main Goals of The Summit
+                </h2>
+                <p className="text-sm sm:text-base text-[#555555]">
+                  Connecting faculty, researchers, and educational innovators around actionable curriculum transformation.
+                </p>
+              </SummitReveal>
+
+              <SummitReveal variant="up" delayMs={120}>
+                <div className="bg-white rounded-md border border-[#D0D0D0] shadow-[0_0_20px_rgba(0,0,0,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                  <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-center space-y-6">
+                    <h3 className="text-2xl sm:text-4xl font-bold text-[#222222] tracking-[-0.4px] leading-tight">
+                      New Pedagogies &amp; Global Possibilities
+                    </h3>
+                    <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
+                      From AI-assisted classrooms to cross-border academic accreditation, every track is built for measurable institutional impact.
+                    </p>
+                    <div className="space-y-3 pt-2">
+                      <h5 className="text-sm font-bold uppercase tracking-wider text-[#222222]">
+                        Who Should Attend?
+                      </h5>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        {featuresList.slice(0, 4).map((feat) => (
+                          <div key={feat.num} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#444444]">
+                            <Check className="w-4 h-4 text-[#FF3366] shrink-0 mt-0.5 stroke-[2.5]" />
+                            <span className="font-medium">{feat.title}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="lg:col-span-6 min-h-[300px] lg:min-h-[420px] relative">
+                    <img
+                      src={images.features[0]}
+                      alt="Summit Academic Goals"
+                      className="w-full h-full object-cover lg:absolute lg:inset-0"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </SummitReveal>
+            </div>
+          </section>
+
+          {/* --------------------------------------------------------------- */}
+          {/* 4. CONFERENCE SCHEDULE (#FFFFFF + 3 Equal Tabs + 2-Col Agenda)  */}
+          {/* --------------------------------------------------------------- */}
+          <section id="schedule" className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
+            <div className="max-w-6xl mx-auto space-y-12">
+              <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
+                  Event Program
+                </span>
+                <h2 className="text-3xl sm:text-5xl font-bold text-[#222222] tracking-[-0.5px]">
+                  Conference Schedule
+                </h2>
+                <p className="text-sm sm:text-base text-[#555555]">
+                  Explore keynotes, interactive research workshops, and leadership roundtables across all summit days.
+                </p>
+              </SummitReveal>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#F0F0F0] p-1.5 rounded-md">
+                {scheduleDayTabs.map((d) => {
+                  const isActive = resolvedDay === d.key;
+                  return (
+                    <button
+                      key={d.key}
+                      onClick={() => setActiveDay(d.key)}
+                      className={`py-3.5 px-4 rounded text-center text-xs sm:text-sm font-semibold transition-all duration-300 ${
+                        isActive
+                          ? 'bg-[#FF3366] text-white shadow-sm'
+                          : 'bg-transparent text-[#333333] hover:bg-white/70'
+                      }`}
+                    >
+                      {d.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="divide-y divide-[#DEDEDE] border-t border-b border-[#DEDEDE]">
+                {currentSchedule.map((item: any, idx: number) => (
+                  <SummitReveal key={`${resolvedDay}-${idx}`} variant="up" delayMs={idx * 70}>
+                    <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-slate-50/80 px-3 transition-colors">
+                      <div className="md:col-span-3 flex items-center gap-2 text-sm font-semibold text-[#FF3366]">
+                        <Clock className="w-4 h-4 shrink-0" />
+                        <span>{item.time}</span>
+                      </div>
+                      <div className="md:col-span-9 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <h5 className="text-lg sm:text-[21px] font-bold text-[#222222]">
+                            {item.title}
+                          </h5>
+                          {item.type && (
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#F0F0F0] text-[#555555] text-[10px] font-semibold uppercase tracking-wider">
+                              {item.type}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs sm:text-sm font-semibold text-[#555555]">
+                          {item.speaker} {item.room ? `• ${item.room}` : ''}
+                        </p>
+                      </div>
+                    </div>
+                  </SummitReveal>
+                ))}
               </div>
             </div>
           </section>
 
-          {/* ================================================================= */}
-          {/* 9. EDUCATION GALLERY (Classrooms, Workshops, Lightbox)            */}
-          {/* ================================================================= */}
-          <section id="gallery" className="py-20 sm:py-28 px-6 bg-white">
+          {/* --------------------------------------------------------------- */}
+          {/* 5. FILTERABLE GALLERY (#2C353F + Filter Pills + Hover Overlay)  */}
+          {/* --------------------------------------------------------------- */}
+          <section id="gallery" className="py-20 sm:py-28 px-4 sm:px-6 bg-[#2C353F] text-white">
             <div className="max-w-7xl mx-auto space-y-12">
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
+              <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
                   Campus &amp; Session Archive
                 </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                  Education Summit in Action
+                <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-[-0.5px]">
+                  Gallery From Previous Summits
                 </h2>
-                <p className="text-sm text-slate-600">
-                  Scenes from keynotes, research laboratory tours, pedagogy clinics, and collaborative student sessions.
+                <p className="text-sm sm:text-base text-white/75">
+                  Highlights from keynotes, laboratory sessions, and global faculty collaborations.
                 </p>
+              </SummitReveal>
+
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                {galleryCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setGalleryFilter(cat)}
+                    className={`px-6 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 ${
+                      galleryFilter === cat
+                        ? 'bg-[#FF3366] text-white shadow-md'
+                        : 'bg-white/10 text-white/80 hover:bg-white/20'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
               </div>
 
-              {/* Gallery Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {images.gallery.map((item, idx) => (
+                {filteredGallery.map((item) => (
                   <div
-                    key={idx}
-                    onClick={() => setLightboxIndex(idx)}
-                    className="group relative h-64 rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200"
+                    key={item.originalIdx}
+                    onClick={() => setLightboxIndex(item.originalIdx)}
+                    className="group relative aspect-square rounded-md overflow-hidden cursor-pointer bg-slate-900"
                   >
                     <img
                       src={item.url}
                       alt={item.caption}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      className="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-400"
+                      loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
-                      <Search className="w-6 h-6 text-blue-400 mb-2" />
-                      <p className="text-xs font-bold leading-tight">{item.caption}</p>
+                    <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                      <div className="translate-x-4 group-hover:translate-x-0 transition-transform duration-300 space-y-1">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#FF3366]">
+                          {item.category}
+                        </span>
+                        <p className="text-base font-bold text-white leading-snug">{item.caption}</p>
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Interactive Lightbox */}
               {lightboxIndex !== null && (
                 <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
                   <button
                     onClick={() => setLightboxIndex(null)}
-                    className="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"
+                    className="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-[#FF3366] text-white transition"
                   >
                     <X className="w-6 h-6" />
                   </button>
@@ -1307,19 +1121,19 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                     <img
                       src={images.gallery[lightboxIndex]?.url}
                       alt={images.gallery[lightboxIndex]?.caption}
-                      className="max-h-[70vh] mx-auto rounded-2xl object-contain shadow-2xl"
+                      className="max-h-[70vh] mx-auto rounded-lg object-contain shadow-2xl"
                     />
                     <p className="text-sm text-slate-200 font-semibold">{images.gallery[lightboxIndex]?.caption}</p>
                     <div className="flex justify-center space-x-4">
                       <button
                         onClick={() => setLightboxIndex((lightboxIndex - 1 + images.gallery.length) % images.gallery.length)}
-                        className="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
+                        className="px-5 py-2 rounded-full bg-white/15 hover:bg-[#FF3366] text-white text-xs font-semibold transition"
                       >
                         &larr; Previous
                       </button>
                       <button
                         onClick={() => setLightboxIndex((lightboxIndex + 1) % images.gallery.length)}
-                        className="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
+                        className="px-5 py-2 rounded-full bg-white/15 hover:bg-[#FF3366] text-white text-xs font-semibold transition"
                       >
                         Next &rarr;
                       </button>
@@ -1330,206 +1144,197 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
             </div>
           </section>
 
-          {/* ================================================================= */}
-          {/* 10. REGISTRATION CTA (Promotional Institutional Banner)            */}
-          {/* ================================================================= */}
-          <section className="relative py-24 sm:py-28 px-6 overflow-hidden bg-blue-900 text-white">
-            <div className="absolute inset-0 z-0">
-              <img
-                src={images.ctaBanner}
-                alt="University Convocation Hall"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-950/95 via-blue-900/90 to-blue-800/85" />
-            </div>
+          {/* --------------------------------------------------------------- */}
+          {/* 8. CONFERENCE TICKETS / PRICING (#F0F0F0 + 3 Pergo Cards)       */}
+          {/* --------------------------------------------------------------- */}
+          <section id="pricing" className="py-20 sm:py-28 px-4 sm:px-6 bg-[#F0F0F0]">
+            <div className="max-w-7xl mx-auto space-y-14">
+              <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
+                  Registration &amp; Enrollment
+                </span>
+                <h2 className="text-3xl sm:text-5xl font-bold text-[#222222] tracking-[-0.5px]">
+                  Conference Tickets
+                </h2>
+                <p className="text-sm sm:text-base text-[#555555]">
+                  Subsidized academic rates for graduate researchers, standard faculty passes, and institutional delegations.
+                </p>
+              </SummitReveal>
 
-            <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-              <span className="text-xs font-black uppercase tracking-widest text-amber-400 bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-full inline-block">
-                Limited Institutional Delegation Seats
-              </span>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                {[
+                  { name: conf.tier1Name, price: conf.tier1Price, perks: conf.tier1Perks, delay: 0 },
+                  { name: conf.tier2Name, price: conf.tier2Price, perks: conf.tier2Perks, delay: 120, featured: true },
+                  { name: conf.tier3Name, price: conf.tier3Price, perks: conf.tier3Perks, delay: 240 },
+                ].map((tier) => (
+                  <SummitReveal key={tier.name} variant="up" delayMs={tier.delay} className="h-full">
+                    <div
+                      className={`h-full bg-white rounded-[6px] border p-8 sm:p-10 shadow-[0_0_10px_rgba(0,0,0,0.08)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center ${
+                        tier.featured ? 'border-[#FF3366]' : 'border-[#D0D0D0]'
+                      }`}
+                    >
+                      <div>
+                        <h4 className="text-lg font-bold text-[#222222]">{tier.name}</h4>
+                        <div className="my-6">
+                          <span className="text-5xl sm:text-[64px] font-bold text-[#222222] tracking-tight leading-none">
+                            {tier.price}
+                          </span>
+                          <span className="block text-xs text-[#666666] mt-2">Price excluding VAT</span>
+                        </div>
+                        <ul className="space-y-2.5 text-xs sm:text-sm text-[#555555] border-t border-b border-[#DEDEDE] py-6 text-left">
+                          {tier.perks.split(',').map((p: string, idx: number) => (
+                            <li key={idx} className="flex items-start gap-2.5">
+                              <Check className="w-4 h-4 text-[#FF3366] shrink-0 mt-0.5" />
+                              <span>{p.trim()}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
 
-              <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
-                Advance Your Pedagogy &amp; Institutional Research
-              </h2>
-
-              <p className="text-sm sm:text-base text-blue-100 max-w-2xl mx-auto leading-relaxed">
-                Connect with 4,500+ global educators, earn continuing education units, and experience four days of transformative academic collaboration.
-              </p>
-
-              <div className="pt-4 flex flex-wrap justify-center items-center gap-4">
-                <button
-                  onClick={() => {
-                    setSelectedTier('Standard Faculty Pass');
-                    setRegModalOpen(true);
-                  }}
-                  className="px-8 py-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl transition active:scale-95"
-                >
-                  Register Now
-                </button>
-                <button
-                  onClick={() => navigateTo('contact')}
-                  className="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/30 text-xs sm:text-sm font-bold uppercase tracking-wider transition"
-                >
-                  Institutional Inquiries
-                </button>
+                      <button
+                        onClick={() => {
+                          setSelectedTier(tier.name);
+                          setRegModalOpen(true);
+                        }}
+                        className={`mt-8 w-full py-3.5 px-6 rounded-full border-[1.5px] text-xs font-semibold uppercase tracking-wider transition-all duration-300 ${
+                          tier.featured
+                            ? 'bg-[#FF3366] border-[#FF3366] text-white hover:bg-[#222222] hover:border-[#222222]'
+                            : 'border-[#3A3A3A] text-[#222222] hover:bg-[#FF3366] hover:border-[#FF3366] hover:text-white'
+                        }`}
+                      >
+                        Book Now
+                      </button>
+                    </div>
+                  </SummitReveal>
+                ))}
               </div>
             </div>
           </section>
 
-          {/* ================================================================= */}
-          {/* 11. CONTACT SECTION (Inquiries, Form, Map & Headquarters)          */}
-          {/* ================================================================= */}
-          <section id="contact" className="py-20 sm:py-28 px-6 bg-slate-50 border-t border-slate-200">
-            <div className="max-w-7xl mx-auto space-y-16">
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-100/70 border border-blue-200 px-3.5 py-1 rounded-full">
-                  Connect With Organizers
+          {/* --------------------------------------------------------------- */}
+          {/* 9. KEYNOTE SPEAKERS (#FFFFFF + 4-Col Grid)                      */}
+          {/* --------------------------------------------------------------- */}
+          <section id="speakers" className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
+            <div className="max-w-7xl mx-auto space-y-14">
+              <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
+                  Academic Voices
                 </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                  {conf.contactHeading}
+                <h2 className="text-3xl sm:text-5xl font-bold text-[#222222] tracking-[-0.5px]">
+                  Keynote Speakers
                 </h2>
-                <p className="text-sm text-slate-600">
-                  {conf.contactSubheading}
+                <p className="text-sm sm:text-base text-[#555555]">
+                  Meet the university deans, cognitive scientists, and policy leaders guiding the summit.
                 </p>
-              </div>
+              </SummitReveal>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                {/* Form */}
-                <div className="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-md">
-                  <h3 className="text-xl font-bold text-slate-900 mb-6">Send an Academic Inquiry</h3>
-                  {contactStatus && (
-                    <div className="mb-6 p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold">
-                      {contactStatus}
-                    </div>
-                  )}
-                  <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">First Name *</label>
-                        <input
-                          type="text"
-                          required
-                          value={contactFirstName}
-                          onChange={(e) => setContactFirstName(e.target.value)}
-                          placeholder="e.g. Jennifer"
-                          className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Last Name</label>
-                        <input
-                          type="text"
-                          value={contactLastName}
-                          onChange={(e) => setContactLastName(e.target.value)}
-                          placeholder="e.g. Collins"
-                          className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
-                        />
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Phone Number *</label>
-                        <input
-                          type="tel"
-                          required
-                          value={contactPhoneInput}
-                          onChange={(e) => setContactPhoneInput(e.target.value)}
-                          placeholder="+92 313 5399064"
-                          className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address *</label>
-                        <input
-                          type="email"
-                          required
-                          value={contactEmail}
-                          onChange={(e) => setContactEmail(e.target.value)}
-                          placeholder="e.g. jcollins@university.edu"
-                          className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Subject</label>
-                      <input
-                        type="text"
-                        value={contactSubject}
-                        onChange={(e) => setContactSubject(e.target.value)}
-                        placeholder="e.g. Institutional Delegation / Paper Submission"
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Message</label>
-                      <textarea
-                        rows={4}
-                        value={contactMessage}
-                        onChange={(e) => setContactMessage(e.target.value)}
-                        placeholder="How can our summit coordinators help your institution?"
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      disabled={contactLoading}
-                      className="w-full px-8 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs uppercase tracking-wider shadow-md transition disabled:opacity-50"
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {speakersList.map((sp: any, idx: number) => (
+                  <SummitReveal key={sp.id || idx} variant="up" delayMs={idx * 90}>
+                    <div
+                      onClick={() => openSpeakerDetails(sp)}
+                      className="group cursor-pointer space-y-4"
                     >
-                      {contactLoading ? 'Sending...' : 'Send Message'}
-                    </button>
-                  </form>
-                </div>
-
-                {/* Venue Details & Map Placeholder */}
-                <div className="lg:col-span-5 space-y-6">
-                  <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md space-y-5">
-                    <h3 className="font-bold text-lg text-slate-900">Summit Headquarters &amp; Venue</h3>
-                    <div className="space-y-3.5 text-xs text-slate-600">
-                      <div className="flex items-start space-x-3">
-                        <MapPin className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
-                        <div>
-                          <strong className="block text-slate-900">{conf.venue}</strong>
-                          <span>{conf.contactLocation || conf.venueAddress}</span>
-                        </div>
+                      <div className="aspect-square rounded-md overflow-hidden bg-slate-100 border border-[#DEDEDE]">
+                        <img
+                          src={sp.avatarUrl}
+                          alt={sp.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                        />
                       </div>
-                      <div className="flex items-center space-x-3">
-                        <Phone className="w-4 h-4 text-blue-700 shrink-0" />
-                        <span>{conf.contactPhone}</span>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <Mail className="w-4 h-4 text-blue-700 shrink-0" />
-                        <span>{conf.contactEmail}</span>
+                      <div className="space-y-1">
+                        <h3 className="text-lg font-bold text-[#222222] group-hover:text-[#FF3366] transition-colors">
+                          {sp.name}
+                        </h3>
+                        <p className="text-xs font-semibold text-[#FF3366]">{sp.company || sp.roleTitle}</p>
+                        <p className="text-xs text-[#555555] leading-relaxed line-clamp-2 pt-1">{sp.bio}</p>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Map Graphic Box */}
-                  <div className="h-56 rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 relative flex items-center justify-center text-center p-6 shadow-sm">
-                    <div className="space-y-2">
-                      <MapPin className="w-8 h-8 text-blue-700 mx-auto animate-bounce" />
-                      <h4 className="font-bold text-sm text-slate-900">Harvard Science Center Campus</h4>
-                      <p className="text-xs text-slate-500">Oxford Street &bull; Cambridge MA</p>
-                      <span className="inline-block text-[11px] font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">
-                        Directions &bull; Parking &bull; Campus Shuttle
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                  </SummitReveal>
+                ))}
               </div>
             </div>
+          </section>
 
-            {/* University & Sponsor Partners Bar */}
-            <div className="max-w-7xl mx-auto mt-16 pt-12 border-t border-slate-200 text-center space-y-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
-                {conf.sponsorsTagline}
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-80 hover:opacity-100 transition-opacity">
+          {/* --------------------------------------------------------------- */}
+          {/* 10. SEAT RESERVATION FORM (#2C353F + Solid #FF3366 CTA)         */}
+          {/* --------------------------------------------------------------- */}
+          <section className="py-20 sm:py-24 px-4 sm:px-6 bg-[#2C353F] text-white">
+            <div className="max-w-xl mx-auto text-center space-y-8">
+              <SummitReveal variant="up" className="space-y-3">
+                <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-[-0.5px]">
+                  Don&apos;t Miss The Last Seats!
+                </h2>
+                <p className="text-sm sm:text-base text-white/75">
+                  Reserve your seat for {conf.summitName} in seconds.
+                </p>
+              </SummitReveal>
+
+              <SummitReveal variant="up" delayMs={120}>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setRegModalOpen(true);
+                  }}
+                  className="space-y-4 text-left"
+                >
+                  <input
+                    type="text"
+                    value={regName}
+                    onChange={(e) => setRegName(e.target.value)}
+                    placeholder="First Name"
+                    className="w-full px-4 py-3.5 bg-white text-[#222222] text-sm placeholder-[#777777] focus:outline-none"
+                  />
+                  <input
+                    type="email"
+                    value={regEmail}
+                    onChange={(e) => setRegEmail(e.target.value)}
+                    placeholder="Email Address"
+                    className="w-full px-4 py-3.5 bg-white text-[#222222] text-sm placeholder-[#777777] focus:outline-none"
+                  />
+                  <select
+                    value={selectedTier}
+                    onChange={(e) => setSelectedTier(e.target.value)}
+                    className="w-full px-4 py-3.5 bg-white text-[#222222] text-sm focus:outline-none"
+                  >
+                    <option value={conf.tier1Name}>{conf.tier1Name} ({conf.tier1Price})</option>
+                    <option value={conf.tier2Name}>{conf.tier2Name} ({conf.tier2Price})</option>
+                    <option value={conf.tier3Name}>{conf.tier3Name} ({conf.tier3Price})</option>
+                  </select>
+                  <button
+                    type="submit"
+                    className="w-full py-4 bg-[#FF3366] hover:bg-[#e62958] text-white font-semibold text-base transition-colors"
+                  >
+                    Reserve My Seat
+                  </button>
+                </form>
+              </SummitReveal>
+            </div>
+          </section>
+
+          {/* --------------------------------------------------------------- */}
+          {/* 11. SPONSORS & PARTNERS (#FFFFFF + Logo Grid)                   */}
+          {/* --------------------------------------------------------------- */}
+          <section className="py-20 px-4 sm:px-6 bg-white border-b border-[#DEDEDE]">
+            <div className="max-w-7xl mx-auto space-y-12 text-center">
+              <SummitReveal variant="up" className="max-w-2xl mx-auto space-y-3">
+                <h2 className="text-3xl sm:text-5xl font-bold text-[#222222] tracking-[-0.5px]">
+                  Our Sponsors &amp; Partners
+                </h2>
+                <p className="text-sm sm:text-base text-[#555555]">{conf.sponsorsTagline}</p>
+              </SummitReveal>
+
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center">
                 {sponsorsList.map((sp: any, idx: number) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center">
+                  <div
+                    key={idx}
+                    className="p-5 rounded-md border border-[#DEDEDE] bg-white hover:border-[#FF3366] transition-colors flex items-center justify-center min-h-[84px]"
+                  >
                     {sp.logoUrl ? (
-                      <img src={sp.logoUrl} alt={sp.name} className="h-8 max-w-[130px] object-contain" />
+                      <img src={sp.logoUrl} alt={sp.name} className="h-9 max-w-[130px] object-contain" />
                     ) : (
-                      <span className="text-xs font-mono font-bold tracking-wider text-slate-700">
+                      <span className="text-xs font-bold tracking-wider text-[#333333]">
                         {sp.logoText || sp.name}
                       </span>
                     )}
@@ -1538,522 +1343,162 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
               </div>
             </div>
           </section>
-        </main>
-      )}
 
-      {/* =================================================================== */}
-      {/* INNER PAGES (Cleanly Integrated Views)                              */}
-      {/* =================================================================== */}
+          {/* --------------------------------------------------------------- */}
+          {/* 13. CONTACT FORM (#FFFFFF)                                      */}
+          {/* --------------------------------------------------------------- */}
+          <section id="contact" className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
+            <div className="max-w-7xl mx-auto space-y-12">
+              <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
+                <h2 className="text-3xl sm:text-5xl font-bold text-[#222222] tracking-[-0.5px]">
+                  {conf.contactHeading}
+                </h2>
+                <p className="text-sm sm:text-base text-[#555555]">{conf.contactSubheading}</p>
+              </SummitReveal>
 
-      {/* A. INNER PAGE: ABOUT THE EVENT */}
-      {currentView === 'about' && (
-        <div className="py-16 px-6 max-w-5xl mx-auto space-y-12 animate-fadeIn">
-          <div className="space-y-4 text-center max-w-3xl mx-auto">
-            <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1.5 rounded-full inline-block">
-              Institutional Heritage &amp; Mission
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
-              About the Global Education Summit
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Founded by an international consortium of university deans and researchers, the Education Summit serves as the benchmark convention for advancing evidence-based teaching methodologies.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-6">
-            <div className="rounded-3xl overflow-hidden shadow-lg border border-slate-200 h-80">
-              <img src={images.introImg} alt="Academic Seminar" className="w-full h-full object-cover" />
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-slate-900">Our Core Objectives</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                We believe that modern higher education requires cross-institutional collaboration. Through curated workshops and peer-reviewed presentations, our mission is to translate cognitive research into scalable classroom solutions.
-              </p>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
-                <li className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-blue-700 shrink-0" />
-                  <span>Equitable access to advanced STEM research frameworks</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-blue-700 shrink-0" />
-                  <span>Responsible, ethical integration of AI learning diagnostics</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-blue-700 shrink-0" />
-                  <span>Global accreditation harmonization and micro-credentialing</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-8 text-center">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-blue-700 hover:underline">
-              &larr; Return to Summit Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* B. INNER PAGE: PROGRAMS & WORKSHOPS */}
-      {currentView === 'programs' && (
-        <div className="py-16 px-6 max-w-6xl mx-auto space-y-12 animate-fadeIn">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1.5 rounded-full inline-block">
-              Curriculum Tracks
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900">
-              Programs &amp; Workshops Directory
-            </h1>
-            <p className="text-sm text-slate-600">
-              Explore specialized active learning tracks designed for department chairs, research coordinators, and teaching fellows.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuresList.map((f: any, idx: number) => {
-              const IconComp = f.icon;
-              return (
-                <div key={idx} className="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
-                    <IconComp className="w-6 h-6" />
+              <div className="max-w-3xl mx-auto bg-[#F0F0F0] p-8 sm:p-10 rounded-md border border-[#DEDEDE]">
+                {contactStatus && (
+                  <div className="mb-6 p-4 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center space-x-2">
+                    <CheckCircle className="w-4 h-4 shrink-0" />
+                    <span>{contactStatus}</span>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">{f.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{f.desc}</p>
-                  <span className="inline-block text-[11px] font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">
-                    Track {f.num} &bull; 8 CEU Hours
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="pt-8 text-center">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-blue-700 hover:underline">
-              &larr; Return to Summit Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* C. INNER PAGE: SCHEDULE */}
-      {currentView === 'schedule' && (
-        <div className="py-16 px-6 max-w-5xl mx-auto space-y-10 animate-fadeIn">
-          <div className="text-center space-y-3">
-            <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
-              Full Program Matrix
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900">
-              Interactive Summit Schedule
-            </h1>
-            <p className="text-sm text-slate-600 max-w-xl mx-auto">
-              Daily keynotes, masterclasses, and networking opportunities.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-2">
-            {scheduleDayTabs.map((d) => (
-              <button
-                key={d.id}
-                onClick={() => setActiveDay(d.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold ${resolvedDay === d.id ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700'
-                  }`}
-              >
-                {d.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="space-y-4">
-            {currentSchedule.map((s: any, idx: number) => (
-              <div key={idx} className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                  <span className="text-xs font-mono font-bold text-blue-700">{s.time}</span>
-                  <h3 className="text-base font-bold text-slate-900 mt-1">{s.title}</h3>
-                  <p className="text-xs text-slate-500">Instructor: {s.speaker} &bull; {s.room}</p>
-                </div>
-                <button
-                  onClick={() => {
-                    setSelectedTier('Standard Faculty Pass');
-                    setRegModalOpen(true);
-                  }}
-                  className="px-4 py-2 rounded-xl bg-blue-700 text-white text-xs font-bold uppercase"
-                >
-                  Reserve
-                </button>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center pt-8">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-blue-700 hover:underline">
-              &larr; Return to Summit Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* D. INNER PAGE: SPEAKERS */}
-      {currentView === 'speakers' && (
-        <div className="py-16 px-6 max-w-6xl mx-auto space-y-12 animate-fadeIn">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
-              Faculty Directory
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900">
-              Instructors &amp; Guest Lecturers
-            </h1>
-            <p className="text-sm text-slate-600">
-              Browse confirmed academic keynotes and masterclass instructors.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {speakersList.map((sp: any) => (
-              <div
-                key={sp.id}
-                onClick={() => openSpeakerDetails(sp)}
-                className="p-6 rounded-3xl bg-slate-50 border border-slate-200 hover:border-blue-500 cursor-pointer transition shadow-sm hover:shadow-md flex flex-col justify-between"
-              >
-                <div>
-                  <img src={sp.avatarUrl} alt={sp.name} className="w-full h-52 object-cover rounded-2xl mb-4" />
-                  <h3 className="text-lg font-bold text-slate-900">{sp.name}</h3>
-                  <span className="text-xs text-blue-700 font-bold block">{sp.roleTitle}</span>
-                  <span className="text-xs text-slate-500 font-semibold">{sp.company}</span>
-                  <p className="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed">{sp.bio}</p>
-                </div>
-                <div className="pt-4 mt-4 border-t border-slate-200 flex justify-between items-center text-xs">
-                  <span className="text-blue-700 font-bold">View Profile &rarr;</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center pt-8">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-blue-700 hover:underline">
-              &larr; Return to Summit Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* E. INNER PAGE: SPEAKER DETAILS */}
-      {currentView === 'speaker-detail' && selectedSpeaker && (
-        <div className="py-16 px-6 max-w-4xl mx-auto space-y-10 animate-fadeIn">
-          <button onClick={() => navigateTo('speakers')} className="text-xs font-bold text-blue-700 hover:underline inline-flex items-center space-x-1">
-            <span>&larr; Back to All Instructors</span>
-          </button>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start bg-slate-50 p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
-            <div className="md:col-span-5 rounded-2xl overflow-hidden shadow-md">
-              <img src={selectedSpeaker.avatarUrl} alt={selectedSpeaker.name} className="w-full h-80 object-cover" />
-            </div>
-            <div className="md:col-span-7 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100/70 px-3 py-1 rounded-full">
-                {selectedSpeaker.company}
-              </span>
-              <h1 className="text-3xl font-black text-slate-900">{selectedSpeaker.name}</h1>
-              <h3 className="text-sm font-semibold text-blue-800">{selectedSpeaker.roleTitle}</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-2">
-                {selectedSpeaker.bio}
-              </p>
-              <div className="pt-4 border-t border-slate-200 flex space-x-3 text-xs">
-                <button
-                  onClick={() => {
-                    setSelectedTier('Standard Faculty Pass');
-                    setRegModalOpen(true);
-                  }}
-                  className="px-5 py-2.5 rounded-xl bg-blue-700 text-white font-bold"
-                >
-                  Book Session with {selectedSpeaker.name}
-                </button>
+                )}
+                <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      required
+                      value={contactFirstName}
+                      onChange={(e) => setContactFirstName(e.target.value)}
+                      placeholder="First Name *"
+                      className="w-full px-4 py-3 bg-white border border-[#D0D0D0] text-sm text-[#222222] focus:outline-none focus:border-[#FF3366]"
+                    />
+                    <input
+                      type="text"
+                      value={contactLastName}
+                      onChange={(e) => setContactLastName(e.target.value)}
+                      placeholder="Last Name"
+                      className="w-full px-4 py-3 bg-white border border-[#D0D0D0] text-sm text-[#222222] focus:outline-none focus:border-[#FF3366]"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="tel"
+                      required
+                      value={contactPhoneInput}
+                      onChange={(e) => setContactPhoneInput(e.target.value)}
+                      placeholder="Phone Number *"
+                      className="w-full px-4 py-3 bg-white border border-[#D0D0D0] text-sm text-[#222222] focus:outline-none focus:border-[#FF3366]"
+                    />
+                    <input
+                      type="email"
+                      required
+                      value={contactEmail}
+                      onChange={(e) => setContactEmail(e.target.value)}
+                      placeholder="Email Address *"
+                      className="w-full px-4 py-3 bg-white border border-[#D0D0D0] text-sm text-[#222222] focus:outline-none focus:border-[#FF3366]"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={contactSubject}
+                    onChange={(e) => setContactSubject(e.target.value)}
+                    placeholder="Subject"
+                    className="w-full px-4 py-3 bg-white border border-[#D0D0D0] text-sm text-[#222222] focus:outline-none focus:border-[#FF3366]"
+                  />
+                  <textarea
+                    rows={4}
+                    required
+                    value={contactMessage}
+                    onChange={(e) => setContactMessage(e.target.value)}
+                    placeholder="Your academic or institutional message..."
+                    className="w-full px-4 py-3 bg-white border border-[#D0D0D0] text-sm text-[#222222] focus:outline-none focus:border-[#FF3366]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={contactLoading}
+                    className="w-full py-3.5 bg-[#FF3366] hover:bg-[#222222] text-white font-semibold text-sm uppercase tracking-wider transition-colors disabled:opacity-50"
+                  >
+                    {contactLoading ? 'Sending...' : 'Send Message'}
+                  </button>
+                </form>
               </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* F. INNER PAGE: PRICING */}
-      {currentView === 'pricing' && (
-        <div className="py-16 px-6 max-w-6xl mx-auto space-y-12 animate-fadeIn">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
-              Passes &amp; Funding
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900">
-              Registration Packages &amp; Pricing
-            </h1>
-            <p className="text-sm text-slate-600">
-              Review full credential inclusions and institutional funding packages.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {[
-              { name: conf.tier1Name, price: conf.tier1Price, perks: conf.tier1Perks },
-              { name: conf.tier2Name, price: conf.tier2Price, perks: conf.tier2Perks, featured: true },
-              { name: conf.tier3Name, price: conf.tier3Price, perks: conf.tier3Perks },
-            ].map((t, idx) => (
-              <div key={idx} className={`p-8 rounded-3xl border ${t.featured ? 'bg-blue-700 text-white border-blue-500 shadow-xl' : 'bg-slate-50 text-slate-900 border-slate-200'}`}>
-                <h3 className="text-xl font-bold">{t.name}</h3>
-                <div className="my-4 text-3xl font-black">{t.price}</div>
-                <ul className="space-y-2 text-xs pt-4 border-t border-slate-200/50">
-                  {t.perks.split(',').map((p: string, i: number) => (
-                    <li key={i} className="flex items-center space-x-2">
-                      <Check className="w-3.5 h-3.5 shrink-0" />
-                      <span>{p.trim()}</span>
-                    </li>
-                  ))}
-                </ul>
-                <button
-                  onClick={() => {
-                    setSelectedTier(t.name);
-                    setRegModalOpen(true);
-                  }}
-                  className={`mt-6 w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider ${t.featured ? 'bg-white text-blue-900' : 'bg-slate-900 text-white'}`}
-                >
-                  Register
-                </button>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center pt-8">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-blue-700 hover:underline">
-              &larr; Return to Summit Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* G. INNER PAGE: GALLERY */}
-      {currentView === 'gallery' && (
-        <div className="py-16 px-6 max-w-6xl mx-auto space-y-10 animate-fadeIn">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
-              Photo Archive
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900">
-              Campus &amp; Session Gallery
-            </h1>
-            <p className="text-sm text-slate-600">High-resolution photography from previous summits and research events.</p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {images.gallery.map((g, idx) => (
-              <div key={idx} onClick={() => setLightboxIndex(idx)} className="h-64 rounded-3xl overflow-hidden cursor-pointer shadow-sm border border-slate-200 group">
-                <img src={g.url} alt={g.caption} className="w-full h-full object-cover group-hover:scale-105 transition" />
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center pt-8">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-blue-700 hover:underline">
-              &larr; Return to Summit Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* H. INNER PAGE: CONTACT */}
-      {currentView === 'contact' && (
-        <div className="py-16 px-6 max-w-4xl mx-auto space-y-8 animate-fadeIn">
-          <div className="text-center space-y-3">
-            <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
-              Get in Touch
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900">Contact Summit Secretariat</h1>
-            <p className="text-sm text-slate-600">Our academic coordination team is available to assist your institution.</p>
-          </div>
-
-          <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-slate-700">
-              <div>
-                <strong className="block text-slate-900 mb-1">Email Inquiries</strong>
-                <a href={`mailto:${conf.contactEmail}`} className="text-blue-700 hover:underline">{conf.contactEmail}</a>
-              </div>
-              <div>
-                <strong className="block text-slate-900 mb-1">Phone Helpline</strong>
-                <a href={`tel:${conf.contactPhone}`} className="text-blue-700 hover:underline">{conf.contactPhone}</a>
-              </div>
-              <div>
-                <strong className="block text-slate-900 mb-1">Venue Address</strong>
-                <span>{conf.venueAddress}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="text-center pt-6">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-blue-700 hover:underline">
-              &larr; Return to Summit Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* I. INNER PAGE: FAQ */}
-      {currentView === 'faq' && (
-        <div className="py-16 px-6 max-w-4xl mx-auto space-y-10 animate-fadeIn">
-          <div className="text-center space-y-3">
-            <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
-              Help &amp; Documentation
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900">Frequently Asked Questions</h1>
-            <p className="text-sm text-slate-600">Common questions regarding accreditation, CEU credits, and travel grants.</p>
-          </div>
-
-          <div className="space-y-4">
-            {conf.faqs.map((f: any, idx: number) => (
-              <div key={idx} className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <h3 className="font-bold text-base text-slate-900 flex items-center space-x-2">
-                  <HelpCircle className="w-4 h-4 text-blue-700 shrink-0" />
-                  <span>{f.q}</span>
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pl-6">{f.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center pt-8">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-blue-700 hover:underline">
-              &larr; Return to Summit Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* J. INNER PAGE: COMING SOON */}
-      {currentView === 'coming-soon' && (
-        <div className="py-24 px-6 max-w-3xl mx-auto text-center space-y-6 animate-fadeIn">
-          <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full">
-            Future Cycle
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-black text-slate-900">
-            Education Summit 2027 Pre-Registration
-          </h1>
-          <p className="text-sm text-slate-600">
-            Host institution selection and research call for papers will be announced in December 2026. Join the academic waitlist below.
-          </p>
-          <div className="max-w-md mx-auto pt-4">
-            <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
-              <input
-                type="email"
-                required
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="Enter university email"
-                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-xs"
-              />
-              <button type="submit" className="px-5 py-2.5 rounded-xl bg-blue-700 text-white font-bold text-xs uppercase">
-                Notify Me
-              </button>
-            </form>
-          </div>
-          <div className="pt-8">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-blue-700 hover:underline">
-              &larr; Return to Summit Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* K. INNER PAGE: 404 NOT FOUND */}
-      {currentView === 'not-found' && (
-        <div className="py-24 px-6 max-w-xl mx-auto text-center space-y-6 animate-fadeIn">
-          <span className="text-6xl font-black text-blue-700 font-mono">404</span>
-          <h1 className="text-3xl font-black text-slate-900">Academic Page Not Found</h1>
-          <p className="text-xs sm:text-sm text-slate-600">
-            The curriculum module or document you are seeking may have been archived or moved to the summit portal.
-          </p>
-          <button
-            onClick={() => navigateTo('home')}
-            className="px-6 py-3 rounded-xl bg-blue-700 text-white font-bold text-xs uppercase shadow-md"
-          >
-            Return to Summit Home
-          </button>
-        </div>
-      )}
-
+          </section>
+        </main>
       {/* =================================================================== */}
-      {/* 14. FOOTER (Clean, Light Institutional Footer)                     */}
+      {/* 14. FOOTER (3-Column Layout: Brand, Quick Nav, Location & Contact)  */}
       {/* =================================================================== */}
-      <footer className="bg-slate-900 text-slate-300 border-t border-slate-800 py-16 px-6">
+      <footer id="footer-venue" className="bg-white text-[#555555] border-t border-[#DEDEDE] py-16 px-6">
         <div className="max-w-7xl mx-auto space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
             {/* Col 1: Brand & Description */}
-            <div className="space-y-4">
+            <div className="md:col-span-5 space-y-4">
               <div className="flex items-center space-x-3">
                 {theme.logoUrl ? (
                   <img src={theme.logoUrl} alt={conf.summitName} className="h-9 max-w-[140px] object-contain rounded-lg" />
                 ) : (
                   <div
                     className="w-9 h-9 rounded-xl flex items-center justify-center text-white"
-                    style={{ background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #1e40af 100%)` }}
+                    style={{ backgroundColor: '#FF3366' }}
                   >
                     <GraduationCap className="w-5 h-5" />
                   </div>
                 )}
-                <span className="font-black text-base text-white uppercase tracking-tight">
+                <span className="font-bold text-base text-[#222222] uppercase tracking-tight">
                   {conf.summitName}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-[#666666] leading-relaxed font-normal max-w-sm">
                 Annual benchmark academic convention uniting higher-education deans, doctoral researchers, and EdTech practitioners worldwide.
               </p>
             </div>
 
             {/* Col 2: Quick Navigation */}
-            <div>
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-200 mb-4">Summit Navigation</h4>
-              <ul className="space-y-2 text-xs text-slate-400">
-                <li><button onClick={() => navigateTo('home')} className="hover:text-blue-400">Home</button></li>
-                <li><button onClick={() => navigateTo('about')} className="hover:text-blue-400">About the Summit</button></li>
-                <li><button onClick={() => navigateTo('programs')} className="hover:text-blue-400">Programs &amp; Workshops</button></li>
-                <li><button onClick={() => navigateTo('schedule')} className="hover:text-blue-400">Academic Schedule</button></li>
-                <li><button onClick={() => navigateTo('speakers')} className="hover:text-blue-400">Faculty Directory</button></li>
+            <div className="md:col-span-3">
+              <h4 className="font-bold text-xs uppercase tracking-wider text-[#222222] mb-4">Quick Navigation</h4>
+              <ul className="space-y-2.5 text-xs sm:text-sm text-[#555555]">
+                <li><button onClick={() => navigateTo('home')} className="hover:text-[#FF3366] transition-colors">Home</button></li>
+                <li><button onClick={() => navigateTo('about')} className="hover:text-[#FF3366] transition-colors">About the Summit</button></li>
+                <li><button onClick={() => navigateTo('schedule')} className="hover:text-[#FF3366] transition-colors">Academic Schedule</button></li>
+                <li><button onClick={() => navigateTo('speakers')} className="hover:text-[#FF3366] transition-colors">Keynote Speakers</button></li>
+                <li><button onClick={() => navigateTo('pricing')} className="hover:text-[#FF3366] transition-colors">Passes &amp; Funding</button></li>
               </ul>
             </div>
 
-            {/* Col 3: Resources & Accreditations */}
-            <div>
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-200 mb-4">Academic Resources</h4>
-              <ul className="space-y-2 text-xs text-slate-400">
-                <li><button onClick={() => navigateTo('pricing')} className="hover:text-blue-400">Passes &amp; Funding</button></li>
-                <li><button onClick={() => navigateTo('gallery')} className="hover:text-blue-400">Campus Photo Archive</button></li>
-                <li><button onClick={() => navigateTo('faq')} className="hover:text-blue-400">CEU Credits &amp; FAQ</button></li>
-                <li><button onClick={() => navigateTo('coming-soon')} className="hover:text-blue-400">Education Summit 2027</button></li>
+            {/* Col 3: Location & Contact */}
+            <div className="md:col-span-4">
+              <h4 className="font-bold text-xs uppercase tracking-wider text-[#222222] mb-4">Location &amp; Contact</h4>
+              <ul className="space-y-3 text-xs sm:text-sm text-[#555555]">
+                <li className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#FF3366] shrink-0 mt-0.5" />
+                  <span>
+                    {conf.venue}
+                    {(conf.contactLocation || conf.venueAddress) ? `, ${conf.contactLocation || conf.venueAddress}` : ''}
+                  </span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Mail className="w-4 h-4 text-[#FF3366] shrink-0" />
+                  <span>{conf.contactEmail}</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Phone className="w-4 h-4 text-[#FF3366] shrink-0" />
+                  <span>{conf.contactPhone}</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Clock className="w-4 h-4 text-[#FF3366] shrink-0" />
+                  <span>{conf.displayDates} • 08:30 AM – 06:00 PM</span>
+                </li>
               </ul>
-            </div>
-
-            {/* Col 4: Newsletter Digest */}
-            <div className="space-y-3">
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-200">Academic Digest</h4>
-              <p className="text-xs text-slate-400">Subscribe for fellowship alerts, paper calls, and curriculum updates.</p>
-              <form onSubmit={handleNewsletterSubmit} className="space-y-2">
-                <input
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Enter university email"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
-                />
-                <button
-                  type="submit"
-                  className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider transition"
-                >
-                  Subscribe
-                </button>
-              </form>
-              {newsletterStatus && <div className="text-[11px] text-blue-300">{newsletterStatus}</div>}
             </div>
           </div>
 
-          <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-4">
+          <div className="pt-8 border-t border-[#DEDEDE] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#666666] gap-4">
             <p>&copy; 2026 {conf.summitName}. All Rights Reserved. Built with Confera Platform.</p>
             <div className="flex space-x-6">
-              <a href="#" className="hover:text-blue-400">Privacy Policy</a>
-              <a href="#" className="hover:text-blue-400">Academic Integrity</a>
-              <a href="#" className="hover:text-blue-400">Terms of Enrollment</a>
+              <a href="#" className="hover:text-[#FF3366] transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-[#FF3366] transition-colors">Academic Integrity</a>
+              <a href="#" className="hover:text-[#FF3366] transition-colors">Terms of Enrollment</a>
             </div>
           </div>
         </div>
@@ -2213,6 +1658,61 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
             )}
           </div>
         </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* SPEAKER DETAIL MODAL (One-Page Friendly)                            */}
+      {/* =================================================================== */}
+      {selectedSpeaker && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative">
+            <button
+              onClick={() => setSelectedSpeaker(null)}
+              aria-label="Close speaker details"
+              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
+              <div className="sm:col-span-5 rounded-2xl overflow-hidden shadow-md aspect-square">
+                <img src={selectedSpeaker.avatarUrl} alt={selectedSpeaker.name} className="w-full h-full object-cover" />
+              </div>
+              <div className="sm:col-span-7 space-y-3">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF3366] bg-[#FF3366]/10 px-3 py-1 rounded-full inline-block">
+                  {selectedSpeaker.company}
+                </span>
+                <h3 className="text-2xl font-bold text-[#222222]">{selectedSpeaker.name}</h3>
+                <p className="text-xs font-semibold text-[#555555]">{selectedSpeaker.roleTitle}</p>
+                <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">{selectedSpeaker.bio}</p>
+                <div className="pt-2">
+                  <button
+                    onClick={() => {
+                      setSelectedSpeaker(null);
+                      setSelectedTier(conf.tier2Name);
+                      setRegModalOpen(true);
+                    }}
+                    className="px-5 py-2.5 rounded-full bg-[#FF3366] hover:bg-[#222222] text-white font-semibold text-xs uppercase tracking-wider transition-colors"
+                  >
+                    Book Session Pass
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* BACK TO TOP FLOATING BUTTON (#scrollUp)                             */}
+      {/* =================================================================== */}
+      {showScrollTop && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+          className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#222222]/85 hover:bg-[#FF3366] text-white flex items-center justify-center shadow-lg transition-all duration-300"
+        >
+          <ArrowUp className="w-5 h-5" />
+        </button>
       )}
     </div>
   );

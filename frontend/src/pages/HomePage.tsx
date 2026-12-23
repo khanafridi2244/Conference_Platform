@@ -157,7 +157,7 @@ export const HomePage: React.FC = () => {
     },
     {
       question: 'What starter designs and templates are included out of the box?',
-      answer: "Confera's website studio allows organizers to fully customize their conference layout, branding colors, typography, multi-track schedules, and keynote spotlights. Choose from our production-ready Design Conference, Education Summit, Music Festival, and Exhibition & Trade Show templates."
+      answer: "Confera's website studio allows organizers to fully customize their conference layout, branding colors, typography, multi-track schedules, and keynote spotlights. Choose from our production-ready Design Conference, Academic, Music Festival, and Exhibition & Trade Show templates."
     },
     {
       question: 'How do attendee tickets and QR check-ins work on site?',
@@ -571,41 +571,39 @@ export const HomePage: React.FC = () => {
                 },
               ].map((service) => (
                 <Reveal key={service.title} variant="up" delayMs={service.delay} className="h-full">
-                  <div className="flex flex-col h-full bg-white rounded-[24px] overflow-hidden border border-slate-200/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group p-4">
-                    <div className="h-[190px] w-full overflow-hidden rounded-[18px] bg-slate-100 relative shrink-0">
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                      <span className="absolute bottom-3 right-3 px-3.5 py-1 rounded-full bg-white text-[#16423C] text-[11px] font-semibold uppercase tracking-wider shadow-sm">
+                  <div className="group relative min-h-[340px] sm:min-h-[360px] h-full rounded-[20px] overflow-hidden bg-[#0D1718] shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between p-6">
+                    {/* Full-bleed service background image */}
+                    <div
+                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                      style={{ backgroundImage: `url('${service.image}')` }}
+                    />
+                    {/* Gradient overlay matching .card::after */}
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background:
+                          'linear-gradient(to top, rgba(5, 20, 17, 0.92) 30%, rgba(5, 20, 17, 0.42) 55%, transparent 76%)',
+                      }}
+                    />
+
+                    {/* Bottom content: category pill, title, hover-reveal description, Learn More CTA */}
+                    <div className="relative z-10 mt-auto pt-24">
+                      <span className="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white/95 text-[11px] font-medium">
                         {service.badge}
                       </span>
-                    </div>
 
-                    <div className="pt-5 px-1.5 pb-1.5 flex flex-col flex-1 justify-between">
-                      <div>
-                        <h3 className="text-lg font-semibold text-[#0D1718] tracking-[-0.4px] leading-snug mb-2 group-hover:text-[#16423C] transition-colors">
-                          {service.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[#4F5757] leading-relaxed font-normal mb-3.5">
-                          {service.description}
-                        </p>
-                        <ul className="space-y-1.5 text-xs text-[#4F5757]">
-                          {service.topics.map((topic) => (
-                            <li key={topic} className="flex items-center gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#4CA986] shrink-0" />
-                              <span>{topic}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <h3 className="text-xl font-bold text-white tracking-tight leading-snug mt-2.5">
+                        {service.title}
+                      </h3>
 
-                      <div className="pt-5 mt-auto">
+                      <p className="max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-out group-hover:max-h-24 group-hover:opacity-100 group-hover:mt-1.5 text-xs text-white/85 leading-relaxed">
+                        {service.description}
+                      </p>
+
+                      <div className="mt-4">
                         <Link
                           to="/register"
-                          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+                          className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full bg-[#4CA986] hover:bg-[#3d9473] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
                         >
                           <span>Learn More</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -653,7 +651,7 @@ export const HomePage: React.FC = () => {
               {
                 key: 'education-summit',
                 category: 'Education',
-                title: 'Education Summit',
+                title: 'Academic',
                 description: 'A professional website for educational conferences, academic seminars, workshops, and learning events.',
                 image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
                 delay: 80,

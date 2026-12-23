@@ -1809,12 +1809,12 @@ export const BuilderPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 3. Education Summit (Production Template) */}
+                {/* 3. Academic (Production Template) */}
                 <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'education-summit' ? 'border-blue-600 ring-2 ring-blue-500/20 bg-blue-50/20' : 'border-[#dedee5] bg-white'}`}>
                   <div className="relative h-32 rounded-xl overflow-hidden bg-slate-100 mb-3 border border-slate-200">
                     <img
                       src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80"
-                      alt="Education Summit Preview"
+                      alt="Academic Preview"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-2.5 left-2.5">
@@ -1826,7 +1826,7 @@ export const BuilderPage: React.FC = () => {
 
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-[#101114]">Education Summit</h4>
+                      <h4 className="text-sm font-bold text-[#101114]">Academic</h4>
                       <p className="text-[11px] text-[#686b82] mt-0.5 leading-relaxed">
                         Academic and educational conference theme with learning labs, faculty directory, interactive curriculum schedule, accredited CEU badges, and registration packages.
                       </p>
@@ -2897,7 +2897,7 @@ export const BuilderPage: React.FC = () => {
                     {themeConfig.templateKey === 'music-festival'
                       ? '6 festival experience pillars (01-06) displayed on the Music Festival homepage — all editable live.'
                       : themeConfig.templateKey === 'education-summit'
-                        ? '6 educational value cards (01-06) displayed on the Education Summit homepage — all editable live.'
+                        ? '6 educational value cards (01-06) displayed on the Academic homepage — all editable live.'
                         : themeConfig.templateKey === 'exhibition-trade-show'
                           ? '6 exhibition value cards (01-06) displayed on the Exhibition & Trade Show homepage — all editable live.'
                           : '4 feature cards shown in the Design Conference template — all fully editable.'}
