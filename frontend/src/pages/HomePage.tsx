@@ -552,7 +552,7 @@ export const HomePage: React.FC = () => {
                     'Startup & Innovation',
                     'Digital Transformation',
                   ],
-                  image: '/images/tech-vr-hero.jpg',
+                  image: '/images/photo-1581091226033-d5c48150dbaa.avif',
                   delay: 240,
                 },
                 {
@@ -566,7 +566,7 @@ export const HomePage: React.FC = () => {
                     'Pharmaceutical Forums',
                     'Professional Development',
                   ],
-                  image: '/images/conference-speaker.webp',
+                  image: '/images/photo-1773828755374-0ee802d9f44b.avif',
                   delay: 360,
                 },
               ].map((service) => (
