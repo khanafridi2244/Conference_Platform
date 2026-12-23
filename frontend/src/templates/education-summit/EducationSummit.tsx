@@ -629,11 +629,11 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
             : 'bg-[#2C353F]/95 backdrop-blur-md border-b border-white/10'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           {/* Logo & University Brand */}
           <button
             onClick={() => navigateTo('home')}
-            className="flex items-center space-x-3.5 group text-left"
+            className="flex items-center space-x-3.5 group text-left shrink-0"
           >
             {theme.logoUrl ? (
               <img src={theme.logoUrl} alt={conf.summitName} className="h-11 max-w-[170px] object-contain rounded-lg" />
@@ -661,7 +661,7 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
 
           {/* Desktop Navigation */}
           <nav
-            className={`hidden lg:flex items-center space-x-6 text-xs font-semibold uppercase tracking-wider transition-colors ${
+            className={`hidden lg:flex items-center space-x-5 xl:space-x-6 text-xs font-semibold uppercase tracking-wider transition-colors ${
               isLightHeader ? 'text-[#555555]' : 'text-white/85'
             }`}
           >
@@ -671,20 +671,19 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
               { id: 'schedule', label: 'Agenda' },
               { id: 'pricing', label: 'Pricing' },
               { id: 'speakers', label: 'Speakers' },
-              { id: 'gallery', label: 'Gallery' },
               { id: 'contact', label: 'Contact' },
             ].map((item) => (
               <button
                 key={item.id}
                 onClick={() => navigateTo(item.id)}
-                className="hover:text-[#FF3366] transition-colors py-1"
+                className="hover:text-[#FF3366] transition-colors py-1 whitespace-nowrap"
               >
                 {item.label}
               </button>
             ))}
             <Link
               to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
-              className="text-[#FF3366] hover:opacity-80 transition py-1"
+              className="text-[#FF3366] hover:opacity-80 transition py-1 whitespace-nowrap"
             >
               Find My Ticket
             </Link>
@@ -725,11 +724,9 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
             <div className="flex flex-col space-y-2 text-xs font-semibold uppercase tracking-wider text-[#333333]">
               <button onClick={() => navigateTo('home')} className="text-left py-2 hover:text-[#FF3366]">Home</button>
               <button onClick={() => navigateTo('about')} className="text-left py-2 hover:text-[#FF3366]">About</button>
-              <button onClick={() => navigateTo('programs')} className="text-left py-2 hover:text-[#FF3366]">Programs</button>
               <button onClick={() => navigateTo('speakers')} className="text-left py-2 hover:text-[#FF3366]">Speakers</button>
               <button onClick={() => navigateTo('schedule')} className="text-left py-2 hover:text-[#FF3366]">Agenda</button>
               <button onClick={() => navigateTo('pricing')} className="text-left py-2 hover:text-[#FF3366]">Pricing</button>
-              <button onClick={() => navigateTo('gallery')} className="text-left py-2 hover:text-[#FF3366]">Gallery</button>
               <button onClick={() => navigateTo('contact')} className="text-left py-2 hover:text-[#FF3366]">Contact</button>
               <button onClick={() => navigateTo('footer-venue')} className="text-left py-2 hover:text-[#FF3366]">Venue</button>
               <Link
@@ -781,16 +778,16 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
               />
             </div>
 
-            <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-20 text-center space-y-8">
+            <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center space-y-7">
               <SummitReveal variant="up" delayMs={0}>
-                <div className="inline-flex flex-wrap items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#FF3366] text-white text-sm sm:text-lg font-semibold tracking-wide shadow-lg">
-                  <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2 rounded-full bg-[#FF3366] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-lg">
+                  <Calendar className="w-4 h-4" />
                   <span>{conf.displayDates} &bull; {conf.venue}</span>
                 </div>
               </SummitReveal>
 
               <SummitReveal variant="up" delayMs={120}>
-                <h1 className="text-4xl sm:text-6xl lg:text-[78px] font-bold uppercase tracking-[1px] leading-[1.06] text-white">
+                <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-bold uppercase tracking-[1px] leading-[1.08] text-white">
                   {conf.heroHeading}
                 </h1>
               </SummitReveal>
@@ -803,18 +800,21 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
 
               {/* 4-Column Countdown Clock */}
               <SummitReveal variant="up" delayMs={320}>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 max-w-2xl mx-auto pt-4 pb-2 border-y border-white/15">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto pt-2">
                   {[
                     { val: String(timeLeft.days).padStart(2, '0'), label: 'DAYS' },
                     { val: String(timeLeft.hours).padStart(2, '0'), label: 'HRS' },
                     { val: String(timeLeft.minutes).padStart(2, '0'), label: 'MIN' },
                     { val: String(timeLeft.seconds).padStart(2, '0'), label: 'SEC' },
                   ].map((unit) => (
-                    <div key={unit.label} className="text-center py-2">
-                      <div className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-none">
+                    <div
+                      key={unit.label}
+                      className="text-center py-4 px-3 rounded-xl bg-white/5 border border-white/15 backdrop-blur-sm"
+                    >
+                      <div className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-none">
                         {unit.val}
                       </div>
-                      <div className="text-xs font-semibold uppercase tracking-[2px] text-[#FF3366] mt-2">
+                      <div className="text-[11px] font-semibold uppercase tracking-[2px] text-[#FF3366] mt-2">
                         {unit.label}
                       </div>
                     </div>
@@ -848,11 +848,11 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
           {/* --------------------------------------------------------------- */}
           {/* 2. ABOUT SECTION (#FFFFFF + Collage + #FF3366 Animated Counters) */}
           {/* --------------------------------------------------------------- */}
-          <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
+          <section id="about" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               <SummitReveal variant="left" className="lg:col-span-6">
-                <div className="relative pb-10 pr-6">
-                  <div className="rounded-lg overflow-hidden shadow-xl border border-slate-200">
+                <div className="relative pb-0 sm:pb-8 pr-0 sm:pr-6">
+                  <div className="rounded-xl overflow-hidden shadow-xl border border-slate-200">
                     <img
                       src={images.introImg}
                       alt={conf.introTitle}
@@ -860,7 +860,7 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                       loading="lazy"
                     />
                   </div>
-                  <div className="hidden sm:block absolute -bottom-2 right-0 w-56 h-40 rounded-lg overflow-hidden border-4 border-white shadow-2xl">
+                  <div className="hidden sm:block absolute -bottom-2 right-0 w-56 h-40 rounded-xl overflow-hidden border-4 border-white shadow-2xl">
                     <img
                       src={images.heroSecondary}
                       alt="Collaborative Academic Workshop"
@@ -935,8 +935,8 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
           {/* --------------------------------------------------------------- */}
           {/* 3. MAIN GOALS & SPLIT HIGHLIGHT (#F0F0F0 + White 50/50 Card)    */}
           {/* --------------------------------------------------------------- */}
-          <section id="programs" className="py-20 sm:py-28 px-4 sm:px-6 bg-[#F0F0F0]">
-            <div className="max-w-7xl mx-auto space-y-14">
+          <section id="programs" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F0F0F0]">
+            <div className="max-w-7xl mx-auto space-y-12">
               <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
                 <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
                   Academic Mission
@@ -950,7 +950,7 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
               </SummitReveal>
 
               <SummitReveal variant="up" delayMs={120}>
-                <div className="bg-white rounded-md border border-[#D0D0D0] shadow-[0_0_20px_rgba(0,0,0,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div className="bg-white rounded-xl border border-[#DEDEDE] shadow-[0_4px_24px_rgba(0,0,0,0.05)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                   <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-center space-y-6">
                     <h3 className="text-2xl sm:text-4xl font-bold text-[#222222] tracking-[-0.4px] leading-tight">
                       New Pedagogies &amp; Global Possibilities
@@ -988,8 +988,8 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
           {/* --------------------------------------------------------------- */}
           {/* 4. CONFERENCE SCHEDULE (#FFFFFF + 3 Equal Tabs + 2-Col Agenda)  */}
           {/* --------------------------------------------------------------- */}
-          <section id="schedule" className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
-            <div className="max-w-6xl mx-auto space-y-12">
+          <section id="schedule" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+            <div className="max-w-7xl mx-auto space-y-12">
               <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
                 <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
                   Event Program
@@ -1002,29 +1002,30 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                 </p>
               </SummitReveal>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#F0F0F0] p-1.5 rounded-md">
-                {scheduleDayTabs.map((d) => {
-                  const isActive = resolvedDay === d.key;
-                  return (
-                    <button
-                      key={d.key}
-                      onClick={() => setActiveDay(d.key)}
-                      className={`py-3.5 px-4 rounded text-center text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                        isActive
-                          ? 'bg-[#FF3366] text-white shadow-sm'
-                          : 'bg-transparent text-[#333333] hover:bg-white/70'
-                      }`}
-                    >
-                      {d.label}
-                    </button>
-                  );
-                })}
-              </div>
+              <div className="max-w-5xl mx-auto space-y-8">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#F0F0F0] p-1.5 rounded-xl border border-[#DEDEDE]">
+                  {scheduleDayTabs.map((d) => {
+                    const isActive = resolvedDay === d.key;
+                    return (
+                      <button
+                        key={d.key}
+                        onClick={() => setActiveDay(d.key)}
+                        className={`py-3.5 px-4 rounded-lg text-center text-xs sm:text-sm font-semibold transition-all duration-300 ${
+                          isActive
+                            ? 'bg-[#FF3366] text-white shadow-sm'
+                            : 'bg-transparent text-[#333333] hover:bg-white/80'
+                        }`}
+                      >
+                        {d.label}
+                      </button>
+                    );
+                  })}
+                </div>
 
-              <div className="divide-y divide-[#DEDEDE] border-t border-b border-[#DEDEDE]">
-                {currentSchedule.map((item: any, idx: number) => (
-                  <SummitReveal key={`${resolvedDay}-${idx}`} variant="up" delayMs={idx * 70}>
-                    <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-slate-50/80 px-3 transition-colors">
+                <div className="divide-y divide-[#DEDEDE] border-t border-b border-[#DEDEDE]">
+                  {currentSchedule.map((item: any, idx: number) => (
+                    <SummitReveal key={`${resolvedDay}-${idx}`} variant="up" delayMs={idx * 70}>
+                      <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-[#F8F9FA] rounded-lg px-4 transition-colors">
                       <div className="md:col-span-3 flex items-center gap-2 text-sm font-semibold text-[#FF3366]">
                         <Clock className="w-4 h-4 shrink-0" />
                         <span>{item.time}</span>
@@ -1048,13 +1049,14 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                   </SummitReveal>
                 ))}
               </div>
+              </div>
             </div>
           </section>
 
           {/* --------------------------------------------------------------- */}
           {/* 5. FILTERABLE GALLERY (#2C353F + Filter Pills + Hover Overlay)  */}
           {/* --------------------------------------------------------------- */}
-          <section id="gallery" className="py-20 sm:py-28 px-4 sm:px-6 bg-[#2C353F] text-white">
+          <section id="gallery" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#2C353F] text-white">
             <div className="max-w-7xl mx-auto space-y-12">
               <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
                 <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
@@ -1085,12 +1087,12 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredGallery.map((item) => (
-                  <div
-                    key={item.originalIdx}
-                    onClick={() => setLightboxIndex(item.originalIdx)}
-                    className="group relative aspect-square rounded-md overflow-hidden cursor-pointer bg-slate-900"
-                  >
+                {filteredGallery.map((item, idx) => (
+                  <SummitReveal key={item.originalIdx} variant="up" delayMs={idx * 70}>
+                    <div
+                      onClick={() => setLightboxIndex(item.originalIdx)}
+                      className="group relative aspect-square rounded-xl overflow-hidden cursor-pointer bg-[#1E252D] border border-white/10 shadow-lg"
+                    >
                     <img
                       src={item.url}
                       alt={item.caption}
@@ -1105,7 +1107,8 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                         <p className="text-base font-bold text-white leading-snug">{item.caption}</p>
                       </div>
                     </div>
-                  </div>
+                    </div>
+                  </SummitReveal>
                 ))}
               </div>
 
@@ -1147,8 +1150,8 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
           {/* --------------------------------------------------------------- */}
           {/* 8. CONFERENCE TICKETS / PRICING (#F0F0F0 + 3 Pergo Cards)       */}
           {/* --------------------------------------------------------------- */}
-          <section id="pricing" className="py-20 sm:py-28 px-4 sm:px-6 bg-[#F0F0F0]">
-            <div className="max-w-7xl mx-auto space-y-14">
+          <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F0F0F0]">
+            <div className="max-w-7xl mx-auto space-y-12">
               <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
                 <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
                   Registration &amp; Enrollment
@@ -1169,11 +1172,16 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                 ].map((tier) => (
                   <SummitReveal key={tier.name} variant="up" delayMs={tier.delay} className="h-full">
                     <div
-                      className={`h-full bg-white rounded-[6px] border p-8 sm:p-10 shadow-[0_0_10px_rgba(0,0,0,0.08)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center ${
-                        tier.featured ? 'border-[#FF3366]' : 'border-[#D0D0D0]'
+                      className={`h-full bg-white rounded-xl border p-8 sm:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center relative ${
+                        tier.featured ? 'border-[#FF3366] ring-1 ring-[#FF3366]/20' : 'border-[#DEDEDE]'
                       }`}
                     >
                       <div>
+                        {tier.featured && (
+                          <span className="inline-block mb-3 px-3 py-1 rounded-full bg-[#FF3366]/10 text-[#FF3366] text-[10px] font-bold uppercase tracking-wider">
+                            Recommended
+                          </span>
+                        )}
                         <h4 className="text-lg font-bold text-[#222222]">{tier.name}</h4>
                         <div className="my-6">
                           <span className="text-5xl sm:text-[64px] font-bold text-[#222222] tracking-tight leading-none">
@@ -1214,8 +1222,8 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
           {/* --------------------------------------------------------------- */}
           {/* 9. KEYNOTE SPEAKERS (#FFFFFF + 4-Col Grid)                      */}
           {/* --------------------------------------------------------------- */}
-          <section id="speakers" className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
-            <div className="max-w-7xl mx-auto space-y-14">
+          <section id="speakers" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+            <div className="max-w-7xl mx-auto space-y-12">
               <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
                 <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
                   Academic Voices
@@ -1233,9 +1241,9 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                   <SummitReveal key={sp.id || idx} variant="up" delayMs={idx * 90}>
                     <div
                       onClick={() => openSpeakerDetails(sp)}
-                      className="group cursor-pointer space-y-4"
+                      className="group cursor-pointer rounded-xl border border-[#DEDEDE] bg-white overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full"
                     >
-                      <div className="aspect-square rounded-md overflow-hidden bg-slate-100 border border-[#DEDEDE]">
+                      <div className="aspect-square overflow-hidden bg-slate-100">
                         <img
                           src={sp.avatarUrl}
                           alt={sp.name}
@@ -1243,12 +1251,18 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                           loading="lazy"
                         />
                       </div>
-                      <div className="space-y-1">
-                        <h3 className="text-lg font-bold text-[#222222] group-hover:text-[#FF3366] transition-colors">
-                          {sp.name}
-                        </h3>
-                        <p className="text-xs font-semibold text-[#FF3366]">{sp.company || sp.roleTitle}</p>
-                        <p className="text-xs text-[#555555] leading-relaxed line-clamp-2 pt-1">{sp.bio}</p>
+                      <div className="p-5 space-y-1.5 flex-1 flex flex-col justify-between">
+                        <div className="space-y-1">
+                          <h3 className="text-lg font-bold text-[#222222] group-hover:text-[#FF3366] transition-colors">
+                            {sp.name}
+                          </h3>
+                          <p className="text-xs font-semibold text-[#FF3366]">{sp.company || sp.roleTitle}</p>
+                          <p className="text-xs text-[#555555] leading-relaxed line-clamp-2 pt-1">{sp.bio}</p>
+                        </div>
+                        <span className="text-[11px] font-semibold text-[#222222] group-hover:text-[#FF3366] pt-2 inline-flex items-center gap-1 transition-colors">
+                          <span>View Profile</span>
+                          <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                        </span>
                       </div>
                     </div>
                   </SummitReveal>
@@ -1260,9 +1274,12 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
           {/* --------------------------------------------------------------- */}
           {/* 10. SEAT RESERVATION FORM (#2C353F + Solid #FF3366 CTA)         */}
           {/* --------------------------------------------------------------- */}
-          <section className="py-20 sm:py-24 px-4 sm:px-6 bg-[#2C353F] text-white">
+          <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#2C353F] text-white">
             <div className="max-w-xl mx-auto text-center space-y-8">
               <SummitReveal variant="up" className="space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
+                  Priority Enrollment
+                </span>
                 <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-[-0.5px]">
                   Don&apos;t Miss The Last Seats!
                 </h2>
@@ -1277,26 +1294,26 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                     e.preventDefault();
                     setRegModalOpen(true);
                   }}
-                  className="space-y-4 text-left"
+                  className="space-y-4 text-left bg-white/5 border border-white/10 p-6 sm:p-8 rounded-xl backdrop-blur-sm"
                 >
                   <input
                     type="text"
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
                     placeholder="First Name"
-                    className="w-full px-4 py-3.5 bg-white text-[#222222] text-sm placeholder-[#777777] focus:outline-none"
+                    className="w-full px-4 py-3.5 rounded-lg bg-white text-[#222222] text-sm placeholder-[#777777] focus:outline-none focus:ring-2 focus:ring-[#FF3366]"
                   />
                   <input
                     type="email"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     placeholder="Email Address"
-                    className="w-full px-4 py-3.5 bg-white text-[#222222] text-sm placeholder-[#777777] focus:outline-none"
+                    className="w-full px-4 py-3.5 rounded-lg bg-white text-[#222222] text-sm placeholder-[#777777] focus:outline-none focus:ring-2 focus:ring-[#FF3366]"
                   />
                   <select
                     value={selectedTier}
                     onChange={(e) => setSelectedTier(e.target.value)}
-                    className="w-full px-4 py-3.5 bg-white text-[#222222] text-sm focus:outline-none"
+                    className="w-full px-4 py-3.5 rounded-lg bg-white text-[#222222] text-sm focus:outline-none focus:ring-2 focus:ring-[#FF3366]"
                   >
                     <option value={conf.tier1Name}>{conf.tier1Name} ({conf.tier1Price})</option>
                     <option value={conf.tier2Name}>{conf.tier2Name} ({conf.tier2Price})</option>
@@ -1304,7 +1321,7 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                   </select>
                   <button
                     type="submit"
-                    className="w-full py-4 bg-[#FF3366] hover:bg-[#e62958] text-white font-semibold text-base transition-colors"
+                    className="w-full py-3.5 rounded-full bg-[#FF3366] hover:bg-[#e62958] text-white font-semibold text-sm uppercase tracking-wider transition-colors shadow-lg"
                   >
                     Reserve My Seat
                   </button>
@@ -1316,47 +1333,56 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
           {/* --------------------------------------------------------------- */}
           {/* 11. SPONSORS & PARTNERS (#FFFFFF + Logo Grid)                   */}
           {/* --------------------------------------------------------------- */}
-          <section className="py-20 px-4 sm:px-6 bg-white border-b border-[#DEDEDE]">
+          <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
             <div className="max-w-7xl mx-auto space-y-12 text-center">
               <SummitReveal variant="up" className="max-w-2xl mx-auto space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
+                  Institutional Partners
+                </span>
                 <h2 className="text-3xl sm:text-5xl font-bold text-[#222222] tracking-[-0.5px]">
                   Our Sponsors &amp; Partners
                 </h2>
                 <p className="text-sm sm:text-base text-[#555555]">{conf.sponsorsTagline}</p>
               </SummitReveal>
 
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center">
-                {sponsorsList.map((sp: any, idx: number) => (
-                  <div
-                    key={idx}
-                    className="p-5 rounded-md border border-[#DEDEDE] bg-white hover:border-[#FF3366] transition-colors flex items-center justify-center min-h-[84px]"
-                  >
-                    {sp.logoUrl ? (
-                      <img src={sp.logoUrl} alt={sp.name} className="h-9 max-w-[130px] object-contain" />
-                    ) : (
-                      <span className="text-xs font-bold tracking-wider text-[#333333]">
-                        {sp.logoText || sp.name}
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
+              <SummitReveal variant="up" delayMs={100}>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center">
+                  {sponsorsList.map((sp: any, idx: number) => (
+                    <div
+                      key={idx}
+                      className="p-5 rounded-xl border border-[#DEDEDE] bg-white hover:border-[#FF3366] hover:shadow-md transition-all flex items-center justify-center min-h-[88px]"
+                    >
+                      {sp.logoUrl ? (
+                        <img src={sp.logoUrl} alt={sp.name} className="h-9 max-w-[130px] object-contain" />
+                      ) : (
+                        <span className="text-xs font-bold tracking-wider text-[#333333]">
+                          {sp.logoText || sp.name}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </SummitReveal>
             </div>
           </section>
 
           {/* --------------------------------------------------------------- */}
-          {/* 13. CONTACT FORM (#FFFFFF)                                      */}
+          {/* 13. CONTACT FORM (#F0F0F0 + Crisp White Card)                   */}
           {/* --------------------------------------------------------------- */}
-          <section id="contact" className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
+          <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F0F0F0]">
             <div className="max-w-7xl mx-auto space-y-12">
               <SummitReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#FF3366] block">
+                  Secretariat Desk
+                </span>
                 <h2 className="text-3xl sm:text-5xl font-bold text-[#222222] tracking-[-0.5px]">
                   {conf.contactHeading}
                 </h2>
                 <p className="text-sm sm:text-base text-[#555555]">{conf.contactSubheading}</p>
               </SummitReveal>
 
-              <div className="max-w-3xl mx-auto bg-[#F0F0F0] p-8 sm:p-10 rounded-md border border-[#DEDEDE]">
+              <SummitReveal variant="up" delayMs={100}>
+                <div className="max-w-3xl mx-auto bg-white p-6 sm:p-10 rounded-xl border border-[#DEDEDE] shadow-sm">
                 {contactStatus && (
                   <div className="mb-6 p-4 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center space-x-2">
                     <CheckCircle className="w-4 h-4 shrink-0" />
@@ -1417,12 +1443,13 @@ export const EducationSummit: React.FC<EducationSummitProps> = ({
                   <button
                     type="submit"
                     disabled={contactLoading}
-                    className="w-full py-3.5 bg-[#FF3366] hover:bg-[#222222] text-white font-semibold text-sm uppercase tracking-wider transition-colors disabled:opacity-50"
+                    className="w-full py-3.5 rounded-full bg-[#FF3366] hover:bg-[#222222] text-white font-semibold text-sm uppercase tracking-wider transition-colors disabled:opacity-50"
                   >
                     {contactLoading ? 'Sending...' : 'Send Message'}
                   </button>
                 </form>
-              </div>
+                </div>
+              </SummitReveal>
             </div>
           </section>
         </main>
