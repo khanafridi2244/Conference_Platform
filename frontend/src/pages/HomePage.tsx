@@ -5,7 +5,6 @@ import api from '../services/api';
 import { validateContactFields } from '../utils/contactValidation';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
-import { PrimaryButton } from '../components/ui/Buttons';
 import {
   Calendar,
   Users,
@@ -338,13 +337,13 @@ export const HomePage: React.FC = () => {
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
-                <PrimaryButton
+                <Link
                   to={isAuthenticated ? '/dashboard' : '/register'}
-                  size="lg"
-                  className="px-8 h-12 text-sm font-semibold bg-white hover:bg-[#C4DAD2] text-[#0D1718] rounded-full shadow-lg transition-all active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 px-7 h-12 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm hover:bg-[#4CA986] hover:border-[#4CA986] text-sm font-semibold text-white transition-all active:scale-[0.98]"
                 >
-                  <span>{isAuthenticated ? 'Go to Workspace →' : 'Book The Conference →'}</span>
-                </PrimaryButton>
+                  <span>{isAuthenticated ? 'Go to Workspace' : 'Book The Conference'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
 
                 <a
                   href="#templates"
@@ -500,130 +499,122 @@ export const HomePage: React.FC = () => {
                   We Offer a Range of Conference Services.
                 </h2>
                 <p className="text-sm text-[#4F5757] max-w-xl font-normal">
-                  Tailored workflows for conferences, singing &amp; music festivals, and academic symposiums.
+                  Tailored workflows for business, academic, technology, and healthcare conferences of every scale.
                 </p>
               </div>
 
-              <PrimaryButton
+              <Link
                 to="/register"
-                size="sm"
-                className="px-7 py-3 text-xs font-semibold bg-[#4CA986] hover:bg-[#16423C] text-white rounded-full shadow-sm transition-colors self-start md:self-auto"
+                className="inline-flex items-center justify-center px-7 py-3 text-xs font-semibold bg-[#4CA986] hover:bg-[#16423C] text-white rounded-full shadow-sm transition-colors self-start md:self-auto"
               >
                 <span>View All Services →</span>
-              </PrimaryButton>
+              </Link>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {/* 1. Conferences & Corporate Summits */}
-              <Reveal variant="up" delayMs={0}>
-                <div className="flex flex-col h-full bg-white rounded-[24px] overflow-hidden border border-slate-200/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group p-4">
-                  <div className="h-[210px] w-full overflow-hidden rounded-[18px] bg-slate-100 relative">
-                    <img
-                      src="/images/photo-1573164574572-cb89e39749b4.avif"
-                      alt="Conferences & Corporate Summits"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute bottom-3 right-3 px-3.5 py-1 rounded-full bg-white text-[#16423C] text-[11px] font-semibold uppercase tracking-wider shadow-sm">
-                      Corporate
-                    </span>
-                  </div>
-
-                  <div className="pt-5 px-2 pb-2 flex flex-col flex-1 justify-between">
-                    <div>
-                      <h3 className="text-xl font-semibold text-[#0D1718] tracking-[-0.5px] mb-2 group-hover:text-[#16423C] transition-colors">
-                        Conferences &amp; Corporate Summits
-                      </h3>
-                      <p className="text-sm text-[#4F5757] leading-relaxed font-normal">
-                        Professionally managed keynotes, multi-track agendas, and sponsor showcases for corporate audiences of any size.
-                      </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+              {[
+                {
+                  badge: 'Business',
+                  title: 'Business & Corporate Conferences',
+                  description:
+                    'Executive keynotes, sponsor showcases, and multi-track agendas built for corporate leadership.',
+                  topics: [
+                    'Business Summits',
+                    'Leadership Conferences',
+                    'Entrepreneurship & Strategy',
+                    'Industry Networking',
+                  ],
+                  image: '/images/photo-1573164574572-cb89e39749b4.avif',
+                  delay: 0,
+                },
+                {
+                  badge: 'Academic',
+                  title: 'Academic & Research Conferences',
+                  description:
+                    'Structured paper sessions, peer-reviewed tracks, and symposium portals for universities.',
+                  topics: [
+                    'University Conferences',
+                    'Scientific & Engineering',
+                    'Research Symposiums',
+                    'International Academic',
+                  ],
+                  image: '/images/photo-1758270704262-ecc82b23dc37.avif',
+                  delay: 120,
+                },
+                {
+                  badge: 'Technology',
+                  title: 'Technology & Innovation Conferences',
+                  description:
+                    'High-capacity portals with live schedules, speaker profiles, and developer track passes.',
+                  topics: [
+                    'AI & Machine Learning',
+                    'Software & Cybersecurity',
+                    'Startup & Innovation',
+                    'Digital Transformation',
+                  ],
+                  image: '/images/tech-vr-hero.jpg',
+                  delay: 240,
+                },
+                {
+                  badge: 'Healthcare',
+                  title: 'Healthcare & Professional Conferences',
+                  description:
+                    'Compliant registration, accredited session tracks, and seamless QR badge check-in.',
+                  topics: [
+                    'Medical & Healthcare Summits',
+                    'Nursing Conferences',
+                    'Pharmaceutical Forums',
+                    'Professional Development',
+                  ],
+                  image: '/images/conference-speaker.webp',
+                  delay: 360,
+                },
+              ].map((service) => (
+                <Reveal key={service.title} variant="up" delayMs={service.delay} className="h-full">
+                  <div className="flex flex-col h-full bg-white rounded-[24px] overflow-hidden border border-slate-200/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group p-4">
+                    <div className="h-[190px] w-full overflow-hidden rounded-[18px] bg-slate-100 relative shrink-0">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      <span className="absolute bottom-3 right-3 px-3.5 py-1 rounded-full bg-white text-[#16423C] text-[11px] font-semibold uppercase tracking-wider shadow-sm">
+                        {service.badge}
+                      </span>
                     </div>
 
-                    <div className="pt-5 mt-auto">
-                      <Link
-                        to="/register"
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
-                      >
-                        <span>Learn More</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
+                    <div className="pt-5 px-1.5 pb-1.5 flex flex-col flex-1 justify-between">
+                      <div>
+                        <h3 className="text-lg font-semibold text-[#0D1718] tracking-[-0.4px] leading-snug mb-2 group-hover:text-[#16423C] transition-colors">
+                          {service.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#4F5757] leading-relaxed font-normal mb-3.5">
+                          {service.description}
+                        </p>
+                        <ul className="space-y-1.5 text-xs text-[#4F5757]">
+                          {service.topics.map((topic) => (
+                            <li key={topic} className="flex items-center gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#4CA986] shrink-0" />
+                              <span>{topic}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="pt-5 mt-auto">
+                        <Link
+                          to="/register"
+                          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+                        >
+                          <span>Learn More</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </Reveal>
-
-              {/* 2. Music & Electronic Events */}
-              <Reveal variant="up" delayMs={100}>
-                <div className="flex flex-col h-full bg-white rounded-[24px] overflow-hidden border border-slate-200/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group p-4">
-                  <div className="h-[210px] w-full overflow-hidden rounded-[18px] bg-slate-100 relative">
-                    <img
-                      src="\images\photo-1514320291840-2e0a9bf2a9ae.avif"
-                      alt="Music & Electronic Events"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute bottom-3 right-3 px-3.5 py-1 rounded-full bg-white text-[#16423C] text-[11px] font-semibold uppercase tracking-wider shadow-sm">
-                      Live Events
-                    </span>
-                  </div>
-
-                  <div className="pt-5 px-2 pb-2 flex flex-col flex-1 justify-between">
-                    <div>
-                      <h3 className="text-xl font-semibold text-[#0D1718] tracking-[-0.5px] mb-2 group-hover:text-[#16423C] transition-colors">
-                        Music &amp; Electronic Events
-                      </h3>
-                      <p className="text-sm text-[#4F5757] leading-relaxed font-normal">
-                        Stage-ready layouts with lineup schedules, ticket tiers, and instant QR entry for live music and festival nights.
-                      </p>
-                    </div>
-
-                    <div className="pt-5 mt-auto">
-                      <Link
-                        to="/register"
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
-                      >
-                        <span>Learn More</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* 3. Academic & Educational Summits */}
-              <Reveal variant="up" delayMs={200} className="md:col-span-2 lg:col-span-1">
-                <div className="flex flex-col h-full bg-white rounded-[24px] overflow-hidden border border-slate-200/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group p-4">
-                  <div className="h-[210px] w-full overflow-hidden rounded-[18px] bg-slate-100 relative">
-                    <img
-                      src="/images/photo-1758270704262-ecc82b23dc37.avif"
-                      alt="Academic & Educational Summits"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute bottom-3 right-3 px-3.5 py-1 rounded-full bg-white text-[#16423C] text-[11px] font-semibold uppercase tracking-wider shadow-sm">
-                      Academic
-                    </span>
-                  </div>
-
-                  <div className="pt-5 px-2 pb-2 flex flex-col flex-1 justify-between">
-                    <div>
-                      <h3 className="text-xl font-semibold text-[#0D1718] tracking-[-0.5px] mb-2 group-hover:text-[#16423C] transition-colors">
-                        Academic &amp; Educational Summits
-                      </h3>
-                      <p className="text-sm text-[#4F5757] leading-relaxed font-normal">
-                        Structured sessions, speaker profiles, and attendee passes built for universities, research forums, and workshops.
-                      </p>
-                    </div>
-
-                    <div className="pt-5 mt-auto">
-                      <Link
-                        to="/register"
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#4CA986] hover:bg-[#16423C] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
-                      >
-                        <span>Learn More</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
+                </Reveal>
+              ))}
             </div>
           </div>
         </div>
@@ -840,14 +831,13 @@ export const HomePage: React.FC = () => {
 
               {/* Action Strip */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 pt-1">
-                <PrimaryButton
+                <Link
                   to="/register"
-                  size="md"
-                  className="px-8 py-3.5 text-sm font-semibold bg-[#4CA986] hover:bg-[#16423C] text-white rounded-full shadow-sm transition-colors flex items-center gap-2 group"
+                  className="px-8 py-3.5 text-sm font-semibold bg-[#4CA986] hover:bg-[#16423C] text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2 group"
                 >
                   <span>More About Us</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </PrimaryButton>
+                </Link>
 
                 <a
                   href="tel:+1232341234"
@@ -1131,7 +1121,7 @@ export const HomePage: React.FC = () => {
                       'Basic organizer analytics',
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#0D1718] shrink-0 mt-0.5 stroke-[2.5]" />
+                        <Check className="w-4 h-4 text-[#4CA986] shrink-0 mt-0.5 stroke-[2.5]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -1173,7 +1163,7 @@ export const HomePage: React.FC = () => {
                       'OTP ticket recovery & PDF badges',
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#0D1718] shrink-0 mt-0.5 stroke-[2.5]" />
+                        <Check className="w-4 h-4 text-[#4CA986] shrink-0 mt-0.5 stroke-[2.5]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -1182,11 +1172,11 @@ export const HomePage: React.FC = () => {
               </div>
             </Reveal>
 
-            {/* 3. VIP PASS (Highlighted Sage Green Card) */}
+            {/* 3. VIP PASS (Highlighted Deep Forest Teal Card) */}
             <Reveal variant="up" delayMs={200}>
-              <div className="h-full bg-[#4CA986] text-white rounded-[24px] p-8 sm:p-9 shadow-[0_18px_44px_rgba(76,169,134,0.28)] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+              <div className="h-full bg-[#16423C] text-white rounded-[24px] p-8 sm:p-9 shadow-[0_18px_44px_rgba(22,66,60,0.28)] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-[1.2px] text-white/90 block">
+                  <span className="text-xs font-semibold uppercase tracking-[1.2px] text-[#9DE2CC] block">
                     VIP Pass
                   </span>
                   <div className="mt-4 mb-6">
@@ -1197,7 +1187,7 @@ export const HomePage: React.FC = () => {
 
                   <Link
                     to={isAuthenticated ? '/dashboard' : '/register'}
-                    className="w-full inline-flex items-center justify-center py-3 px-6 rounded-full bg-white hover:bg-[#16423C] text-[#0D1718] hover:text-white text-sm font-semibold transition-colors"
+                    className="w-full inline-flex items-center justify-center py-3 px-6 rounded-full bg-white hover:bg-[#4CA986] text-[#0D1718] hover:text-white text-sm font-semibold transition-colors"
                   >
                     Choose VIP Pass
                   </Link>
@@ -1206,7 +1196,7 @@ export const HomePage: React.FC = () => {
                     VIP Pass Includes :
                   </h3>
 
-                  <ul className="space-y-3 text-sm text-white/95">
+                  <ul className="space-y-3 text-sm text-white/90">
                     {[
                       'Unlimited conference portals & domains',
                       'Dedicated database isolation & SLA',
@@ -1214,7 +1204,7 @@ export const HomePage: React.FC = () => {
                       '24/7 dedicated technical operations',
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-white shrink-0 mt-0.5 stroke-[2.5]" />
+                        <Check className="w-4 h-4 text-[#9DE2CC] shrink-0 mt-0.5 stroke-[2.5]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -1447,11 +1437,10 @@ export const HomePage: React.FC = () => {
                       />
                     </div>
 
-                    <PrimaryButton
+                    <button
                       type="submit"
-                      size="md"
                       disabled={contactLoading}
-                      className="w-full flex items-center justify-center space-x-2 bg-[#4CA986] hover:bg-[#16423C] py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full flex items-center justify-center space-x-2 bg-[#4CA986] hover:bg-[#16423C] text-white py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {contactLoading ? (
                         <>
@@ -1464,7 +1453,7 @@ export const HomePage: React.FC = () => {
                           <span>Send Message</span>
                         </>
                       )}
-                    </PrimaryButton>
+                    </button>
                   </form>
                 )}
               </div>
