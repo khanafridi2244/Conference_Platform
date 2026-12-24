@@ -1637,7 +1637,7 @@ export const BuilderPage: React.FC = () => {
                   </p>
                 </div>
 
-                {/* 1. Design Conference (First Complete Confera Template) */}
+                {/* 1. Business (First Complete Confera Template) */}
                 <div
                   className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'design-conference'
                       ? 'border-[#7132f5] bg-[#f5f0ff]/40 ring-2 ring-[#7132f5]/20 shadow-md'
@@ -1647,7 +1647,7 @@ export const BuilderPage: React.FC = () => {
                   <div className="relative h-36 rounded-xl overflow-hidden bg-slate-900 mb-3 border border-slate-200">
                     <img
                       src="/templates/conference/images/gallery/design-conf-preview.jpg"
-                      alt="Design Conference Preview"
+                      alt="Business Preview"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-2.5 left-2.5">
@@ -1659,7 +1659,7 @@ export const BuilderPage: React.FC = () => {
 
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-[#101114]">Design Conference</h4>
+                      <h4 className="text-sm font-bold text-[#101114]">Business</h4>
                       <p className="text-[11px] text-[#686b82] mt-0.5 leading-relaxed">
                         Grand design-conference layout featuring 4-day interactive agenda tabs, visionary speakers grid, early-bird passes, and responsive sponsor showcase.
                       </p>
@@ -2900,7 +2900,7 @@ export const BuilderPage: React.FC = () => {
                         ? '6 educational value cards (01-06) displayed on the Academic homepage — all editable live.'
                         : themeConfig.templateKey === 'exhibition-trade-show'
                           ? '6 exhibition value cards (01-06) displayed on the Exhibition & Trade Show homepage — all editable live.'
-                          : '4 feature cards shown in the Design Conference template — all fully editable.'}
+                          : '4 feature cards shown in the Business template — all fully editable.'}
                   </p>
                 </div>
                 {(themeConfig.templateKey === 'music-festival' ? [

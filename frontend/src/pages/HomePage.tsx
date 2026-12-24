@@ -157,7 +157,7 @@ export const HomePage: React.FC = () => {
     },
     {
       question: 'What starter designs and templates are included out of the box?',
-      answer: "Confera's website studio allows organizers to fully customize their conference layout, branding colors, typography, multi-track schedules, and keynote spotlights. Choose from our production-ready Design Conference, Academic, Music Festival, and Exhibition & Trade Show templates."
+      answer: "Confera's website studio allows organizers to fully customize their conference layout, branding colors, typography, multi-track schedules, and keynote spotlights. Choose from our production-ready Business, Academic, Music Festival, and Exhibition & Trade Show templates."
     },
     {
       question: 'How do attendee tickets and QR check-ins work on site?',
@@ -643,7 +643,7 @@ export const HomePage: React.FC = () => {
               {
                 key: 'design-conference',
                 category: 'Conference',
-                title: 'Design Conference',
+                title: 'Business',
                 description: 'A clean and modern template for design, tech and creative events.',
                 image: '/templates/conference/images/hero/hero-bg.jpg',
                 delay: 0,

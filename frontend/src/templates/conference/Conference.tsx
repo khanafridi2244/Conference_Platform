@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   TicketPassCard,
@@ -120,6 +120,58 @@ const DEFAULT_4DAY_SCHEDULE = {
     { id: 'd4-6', time: '16:00 - 18:00', title: 'Grand Closing Keynote & Design Awards Ceremony', speaker: 'Kevin Chase', role: 'Chairman Tesla', category: 'Ceremony', venue: 'Main Auditorium', description: 'Annual Confera Design Awards recognizing best-in-class product design and creative innovation.' },
     { id: 'd4-7', time: '18:30 - 22:00', title: 'Official Design Conference Gala & After Party', isBreak: true, type: 'party', category: 'Gala', venue: 'San Diego Bay Pavilion', description: 'Closing gala dinner, awards celebration, DJ sets, and celebratory toasts.' },
   ]
+};
+
+// =============================================================================
+// SCROLL-TRIGGERED REVEAL ANIMATION (Growkin Fade-In Motion)
+// =============================================================================
+const GrowkinReveal: React.FC<{
+  children: React.ReactNode;
+  variant?: 'up' | 'left' | 'right';
+  delayMs?: number;
+  className?: string;
+}> = ({ children, variant = 'up', delayMs = 0, className = '' }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const hiddenTransform =
+    variant === 'left'
+      ? '-translate-x-7'
+      : variant === 'right'
+        ? 'translate-x-7'
+        : 'translate-y-7';
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`transition-all duration-700 ease-out will-change-transform ${
+        visible ? 'opacity-100 translate-x-0 translate-y-0' : `opacity-0 ${hiddenTransform}`
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
 };
 
 // =============================================================================
@@ -445,65 +497,102 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
     { val: customConfig.stat4Val || '16', label: customConfig.stat4Label || 'Master Workshops' },
   ];
 
-  // Primary brand accent color
-  const primaryColor = theme.primaryColor || '#6366f1';
+  // Primary brand accent color (Growkin Lime #A6E781 default)
+  const primaryColor =
+    theme.primaryColor && theme.primaryColor !== '#6366f1'
+      ? theme.primaryColor
+      : '#A6E781';
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-white text-[#101114] font-sans antialiased selection:bg-indigo-500 selection:text-white">
+    <div
+      className="min-h-screen overflow-x-clip bg-[#033820] text-white antialiased selection:bg-[#A6E781] selection:text-black"
+      style={
+        {
+          fontFamily: "'Manrope', system-ui, -apple-system, sans-serif",
+          '--growkin-accent': primaryColor,
+        } as React.CSSProperties
+      }
+    >
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+        .growkin-display {
+          font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+        .growkin-btn {
+          background-color: var(--growkin-accent, #A6E781);
+          color: #000000;
+          border-radius: 0px 30px 30px 16px;
+          transition: background-color 0.3s linear, color 0.3s linear, transform 0.2s ease;
+        }
+        .growkin-btn:hover {
+          background-color: #000000;
+          color: #ffffff;
+        }
+      `}</style>
 
       {/* =================================================================== */}
-      {/* A. HEADER / NAVIGATION                                              */}
+      {/* A. HEADER / NAVIGATION (Growkin Forest Green #205234)               */}
       {/* =================================================================== */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#205234]/95 backdrop-blur-md border-b border-white/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           {/* Logo / Brand Name */}
-          <a href="#home" className="flex items-center space-x-3 group">
+          <a href="#home" className="flex items-center space-x-3 group shrink-0">
             {theme.logoUrl ? (
-              <img src={theme.logoUrl} alt={confTitle} className="h-9 max-w-[140px] object-contain rounded-lg" />
+              <img src={theme.logoUrl} alt={confTitle} className="h-9 max-w-[140px] object-contain rounded-[5px_14px_14px_14px]" />
             ) : (
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-white text-base shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform shrink-0"
+                className="w-10 h-10 rounded-[5px_18px_18px_18px] flex items-center justify-center font-extrabold text-black text-base group-hover:scale-105 transition-transform shrink-0"
                 style={{ backgroundColor: primaryColor }}
               >
                 <Sparkles className="w-5 h-5" />
               </div>
             )}
             <div className="flex flex-col">
-              <span className="font-extrabold text-base tracking-tight text-slate-900 leading-tight">
+              <span className="growkin-display font-bold text-base sm:text-lg tracking-tight text-white leading-tight">
                 {site.name || confTitle || 'Grand Design'}
+                <span style={{ color: primaryColor }}>.</span>
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">
+              <span
+                className="text-[10px] font-semibold uppercase tracking-[0.14em]"
+                style={{ color: primaryColor }}
+              >
                 Conference 2026
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
-            <a href="#home" className="hover:text-indigo-600 transition">Home</a>
-            <a href="#about" className="hover:text-indigo-600 transition">About</a>
-            <a href="#schedules" className="hover:text-indigo-600 transition">Schedules</a>
-            <a href="#speakers" className="hover:text-indigo-600 transition">Speakers</a>
-            <a href="#sponsors" className="hover:text-indigo-600 transition">Sponsors</a>
-            <a href="#contact" className="hover:text-indigo-600 transition">Contact</a>
-            <Link to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'} className="text-indigo-600 hover:text-indigo-700 transition">Find My Ticket</Link>
+          <nav className="hidden lg:flex items-center space-x-7 text-[15px] font-medium text-white/90">
+            <a href="#home" className="hover:text-[#A6E781] transition-colors" style={{ color: primaryColor }}>Home</a>
+            <a href="#about" className="hover:text-[#A6E781] transition-colors">About</a>
+            <a href="#schedules" className="hover:text-[#A6E781] transition-colors">Schedules</a>
+            <a href="#speakers" className="hover:text-[#A6E781] transition-colors">Speakers</a>
+            <a href="#sponsors" className="hover:text-[#A6E781] transition-colors">Sponsors</a>
+            <a href="#contact" className="hover:text-[#A6E781] transition-colors">Contact</a>
+            <Link
+              to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
+              className="font-semibold hover:opacity-80 transition-opacity"
+              style={{ color: primaryColor }}
+            >
+              Find My Ticket
+            </Link>
           </nav>
 
           {/* Header Action Button */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-4 shrink-0">
             <button
               onClick={() => setRegModalOpen(true)}
-              style={{ backgroundColor: primaryColor }}
-              className="px-6 py-2.5 rounded-full text-white text-xs font-extrabold tracking-wide uppercase shadow-lg shadow-indigo-500/25 hover:opacity-95 hover:shadow-xl transition transform active:scale-95"
+              className="growkin-btn inline-flex items-center gap-2 px-6 py-3 text-sm font-medium active:scale-95"
             >
-              {theme.heroCtaText || 'Get Tickets'}
+              <span>{theme.heroCtaText || 'Get Tickets'}</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
           {/* Mobile Hamburger Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition"
+            className="lg:hidden p-2 rounded-[5px_14px_14px_14px] text-white hover:bg-white/10 transition"
             aria-label="Toggle Navigation"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -512,309 +601,349 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-slate-200 bg-white px-6 py-5 space-y-4 shadow-xl animate-fadeIn">
-            <nav className="flex flex-col space-y-3 text-sm font-semibold text-slate-700">
-              <a href="#home" onClick={() => setMobileMenuOpen(false)} className="hover:text-indigo-600 py-1">Home</a>
-              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="hover:text-indigo-600 py-1">About</a>
-              <a href="#schedules" onClick={() => setMobileMenuOpen(false)} className="hover:text-indigo-600 py-1">Schedules</a>
-              <a href="#speakers" onClick={() => setMobileMenuOpen(false)} className="hover:text-indigo-600 py-1">Speakers</a>
-              <a href="#sponsors" onClick={() => setMobileMenuOpen(false)} className="hover:text-indigo-600 py-1">Sponsors</a>
-              <Link to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'} onClick={() => setMobileMenuOpen(false)} className="text-indigo-600 hover:text-indigo-700 py-1">Find My Ticket</Link>
+          <div className="lg:hidden border-b border-white/15 bg-[#033820] px-6 py-5 space-y-4">
+            <nav className="flex flex-col space-y-3 text-sm font-medium text-white/90">
+              <a href="#home" onClick={() => setMobileMenuOpen(false)} className="py-1" style={{ color: primaryColor }}>Home</a>
+              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">About</a>
+              <a href="#schedules" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">Schedules</a>
+              <a href="#speakers" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">Speakers</a>
+              <a href="#sponsors" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">Sponsors</a>
+              <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">Contact</a>
+              <Link
+                to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-semibold py-1"
+                style={{ color: primaryColor }}
+              >
+                Find My Ticket
+              </Link>
             </nav>
             <button
               onClick={() => { setMobileMenuOpen(false); setRegModalOpen(true); }}
-              style={{ backgroundColor: primaryColor }}
-              className="w-full py-3 rounded-full text-white text-xs font-extrabold tracking-wider uppercase shadow-md"
+              className="growkin-btn w-full py-3.5 text-sm font-medium flex items-center justify-center gap-2"
             >
-              {theme.heroCtaText || 'Get Tickets'}
+              <span>{theme.heroCtaText || 'Get Tickets'}</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         )}
       </header>
 
       {/* =================================================================== */}
-      {/* B. HERO SECTION (Creative Design Conference Style)                  */}
+      {/* B. HERO SECTION (Growkin Full-Bleed Botanical Dark Green Scrim)     */}
       {/* =================================================================== */}
       <section
         id="home"
-        className="relative min-h-[640px] md:min-h-[720px] flex items-center justify-center text-white overflow-hidden"
+        className="relative min-h-[680px] lg:min-h-[780px] flex items-center text-white overflow-hidden bg-[#033820]"
       >
-        {/* Background Image with Dark Elegant Gradient Overlay */}
+        {/* Background Image with Deep Pine / Forest Scrim */}
         <div className="absolute inset-0 z-0">
           <img
             src={images.heroBg}
             alt="Design Conference Background"
-            className="w-full h-full object-cover object-center transform scale-105 transition-transform duration-1000"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/75 to-black/60 backdrop-blur-[1px]" />
-          <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/30 to-black/80" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(125deg, rgba(3, 56, 32, 0.92) 0%, rgba(32, 82, 52, 0.78) 55%, rgba(3, 56, 32, 0.92) 100%)',
+            }}
+          />
         </div>
 
         {/* Content Container */}
-        <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center flex flex-col items-center">
-          {/* Decorative Tag / Badge */}
-
-          {/* Large Hero Heading */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] text-white max-w-4xl drop-shadow-sm break-words">
-            {heroHeading}
-          </h1>
-
-          {/* Hero Subtitle */}
-          <p className="mt-6 text-base sm:text-xl text-white/85 max-w-2xl mx-auto font-normal leading-relaxed drop-shadow-sm">
-            {confSubtitle}
-          </p>
-
-          {/* Date & Location Information Pills */}
-          <div className="mt-8 flex flex-wrap justify-center items-center gap-4 text-xs sm:text-sm font-semibold">
-            <div className="flex items-center space-x-2 px-4 py-2 rounded-full bg-black/40 border border-white/20 backdrop-blur-md">
-              <Calendar className="w-4 h-4 text-indigo-400" />
-              <span>{confDates}</span>
-            </div>
-            <div className="flex items-center space-x-2 px-4 py-2 rounded-full bg-black/40 border border-white/20 backdrop-blur-md">
-              <MapPin className="w-4 h-4 text-indigo-400" />
-              <span>{confVenue}</span>
-            </div>
-          </div>
-
-          {/* Live Event Countdown */}
-          <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/20 backdrop-blur-md max-w-md w-full shadow-xl">
-            {timeLeft.status === 'LIVE' ? (
-              <div className="py-2 text-center">
-                <span className="inline-flex items-center space-x-2 text-sm sm:text-base font-black uppercase tracking-widest text-emerald-300">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Event Is Live</span>
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-10">
+          {/* Top Eyebrow & Venue Callout Row (Growkin Hero Signature) */}
+          <GrowkinReveal variant="up">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/25">
+              <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium uppercase tracking-[0.09em] text-white">
+                <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
+                <span>{confDates}</span>
+              </div>
+              <div className="flex items-center gap-4 text-xs sm:text-sm text-white/90">
+                <span className="hidden sm:inline-block w-14 h-px bg-white/70" />
+                <span className="inline-flex items-center gap-2 font-medium">
+                  <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                  <span>{confVenue}</span>
                 </span>
               </div>
-            ) : timeLeft.status === 'ENDED' ? (
-              <div className="py-2 text-center">
-                <span className="text-sm sm:text-base font-black uppercase tracking-widest text-slate-300">
-                  Event Has Ended
-                </span>
-              </div>
-            ) : (
-              <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
-                <div className="p-2 sm:p-3 rounded-xl bg-white/10 border border-white/10">
-                  <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                    {String(timeLeft.days).padStart(2, '0')}
-                  </span>
-                  <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-indigo-300">Days</span>
-                </div>
-                <div className="p-2 sm:p-3 rounded-xl bg-white/10 border border-white/10">
-                  <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                    {String(timeLeft.hours).padStart(2, '0')}
-                  </span>
-                  <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-indigo-300">Hours</span>
-                </div>
-                <div className="p-2 sm:p-3 rounded-xl bg-white/10 border border-white/10">
-                  <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                    {String(timeLeft.minutes).padStart(2, '0')}
-                  </span>
-                  <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-indigo-300">Mins</span>
-                </div>
-                <div className="p-2 sm:p-3 rounded-xl bg-white/10 border border-white/10">
-                  <span className="block text-xl sm:text-3xl font-black text-white font-mono">
-                    {String(timeLeft.seconds).padStart(2, '0')}
-                  </span>
-                  <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-indigo-300">Secs</span>
-                </div>
-              </div>
-            )}
-          </div>
+            </div>
+          </GrowkinReveal>
 
-          {/* Prominent CTA Button */}
-          <div className="mt-10 flex flex-wrap justify-center items-center gap-4">
-            <button
-              onClick={() => setRegModalOpen(true)}
-              style={{ backgroundColor: primaryColor }}
-              className="inline-flex items-center space-x-2 px-8 py-4 rounded-full font-extrabold text-xs sm:text-sm uppercase tracking-wider text-white shadow-2xl shadow-indigo-500/40 hover:opacity-95 hover:scale-105 active:scale-95 transition-all"
-            >
-              <span>{theme.heroCtaText || 'Claim Your Pass'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <a
-              href="#schedules"
-              className="px-7 py-4 rounded-full font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md transition"
-            >
-              View Full Schedule
-            </a>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <div className="lg:col-span-8 space-y-6">
+              <GrowkinReveal variant="up" delayMs={80}>
+                <h1 className="growkin-display text-4xl sm:text-5xl lg:text-[64px] font-bold leading-[1.2] tracking-tight text-white break-words">
+                  {heroHeading}
+                </h1>
+              </GrowkinReveal>
+
+              <GrowkinReveal variant="up" delayMs={160}>
+                <p className="text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed font-normal">
+                  {confSubtitle}
+                </p>
+              </GrowkinReveal>
+
+              <GrowkinReveal variant="up" delayMs={240}>
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <button
+                    onClick={() => setRegModalOpen(true)}
+                    className="growkin-btn inline-flex items-center gap-2.5 px-8 py-4 text-base font-medium active:scale-95"
+                  >
+                    <span>{theme.heroCtaText || 'Claim Your Pass'}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <a
+                    href="#schedules"
+                    className="px-7 py-4 rounded-[0px_30px_30px_16px] font-medium text-sm sm:text-base bg-white/10 hover:bg-white hover:text-black text-white border border-white/30 backdrop-blur-sm transition-all duration-300"
+                  >
+                    View Full Schedule
+                  </a>
+                </div>
+              </GrowkinReveal>
+            </div>
+
+            {/* Live Event Countdown Card */}
+            <GrowkinReveal variant="right" delayMs={200} className="lg:col-span-4">
+              <div className="p-6 rounded-[5px_36px_36px_36px] bg-[#205234]/90 border border-white/20 backdrop-blur-md">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] mb-4" style={{ color: primaryColor }}>
+                  Event Countdown
+                </div>
+                {timeLeft.status === 'LIVE' ? (
+                  <div className="py-4 text-center">
+                    <span className="inline-flex items-center space-x-2 text-base font-bold uppercase tracking-widest text-[#A6E781]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#A6E781] animate-pulse" />
+                      <span>Event Is Live</span>
+                    </span>
+                  </div>
+                ) : timeLeft.status === 'ENDED' ? (
+                  <div className="py-4 text-center">
+                    <span className="text-base font-bold uppercase tracking-widest text-white/75">
+                      Event Has Ended
+                    </span>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-4 gap-2.5 text-center">
+                    {[
+                      { val: timeLeft.days, label: 'Days' },
+                      { val: timeLeft.hours, label: 'Hours' },
+                      { val: timeLeft.minutes, label: 'Mins' },
+                      { val: timeLeft.seconds, label: 'Secs' },
+                    ].map((unit) => (
+                      <div
+                        key={unit.label}
+                        className="p-3 rounded-[5px_18px_18px_18px] bg-[#033820] border border-white/10"
+                      >
+                        <span className="block text-2xl sm:text-3xl font-semibold text-white">
+                          {String(unit.val).padStart(2, '0')}
+                        </span>
+                        <span className="text-[10px] font-semibold uppercase tracking-wider mt-1 block" style={{ color: primaryColor }}>
+                          {unit.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </GrowkinReveal>
           </div>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* C. CONFERENCE STATISTICS                                            */}
+      {/* C. CONFERENCE STATISTICS (Growkin #033820 + 4 White Leaf Cards)     */}
       {/* =================================================================== */}
-      <section className="bg-slate-900 text-white py-14 px-6 border-y border-slate-800">
-        <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <section className="bg-[#033820] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {stats.map((item, idx) => (
-            <div key={idx} className="flex flex-col items-center p-4 rounded-2xl bg-slate-800/40 border border-slate-700/50">
-              <span className="text-3xl sm:text-5xl font-black text-indigo-400 tracking-tight">
-                {item.val}
-              </span>
-              <span className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-300">
-                {item.label}
-              </span>
-            </div>
+            <GrowkinReveal key={idx} variant="up" delayMs={idx * 80}>
+              <div className="bg-white text-[#033820] p-6 sm:p-8 rounded-[5px_36px_36px_36px] text-center h-full flex flex-col items-center justify-center">
+                <span className="text-3xl sm:text-5xl font-medium tracking-tight text-[#033820]">
+                  {item.val}
+                </span>
+                <span className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.08em] text-[#205234]">
+                  {item.label}
+                </span>
+              </div>
+            </GrowkinReveal>
           ))}
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* D. INTRODUCTION SECTION                                             */}
+      {/* D. INTRODUCTION SECTION (Growkin #205234 + Leaf Image + Emerald)    */}
       {/* =================================================================== */}
-      <section id="about" className="py-24 px-6 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section id="about" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#205234] text-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Visual Showcase */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3]">
+          <GrowkinReveal variant="left" className="lg:col-span-6 relative">
+            <div className="relative rounded-[5px_36px_36px_36px] overflow-hidden border border-white/15 aspect-[4/3]">
               <img
                 src={images.introImg}
                 alt="Conference Masterclass"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>
-            {/* Floating Highlight Card */}
-            <div className="absolute -bottom-6 -right-4 sm:right-6 bg-white p-5 rounded-2xl shadow-xl border border-slate-100 max-w-xs hidden sm:block">
+            {/* Floating White Stat / Highlight Card (Growkin Signature) */}
+            <div className="hidden sm:block absolute -top-5 -left-4 sm:left-4 bg-white text-[#033820] p-5 rounded-[5px_28px_28px_28px] max-w-[240px]">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                <div className="w-11 h-11 rounded-[5px_16px_16px_16px] bg-[#007643] text-[#A6E781] flex items-center justify-center shrink-0">
                   <Award className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-extrabold text-sm text-slate-900">Global Recognition</div>
-                  <div className="text-xs text-slate-500">World-class design standards</div>
+                  <div className="font-bold text-sm text-[#033820]">Global Recognition</div>
+                  <div className="text-xs text-[#205234]">World-class design standards</div>
                 </div>
               </div>
             </div>
-          </div>
+          </GrowkinReveal>
 
-          {/* Right Column: Copy & Highlight Quote */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+          {/* Right Column: Copy & Emerald Mission/Quote Callout */}
+          <GrowkinReveal variant="right" className="lg:col-span-6 space-y-6">
+            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.09em]" style={{ color: primaryColor }}>
+              <Sparkles className="w-4 h-4" />
               <span>{aboutTitle}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h2 className="growkin-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.2]">
               {aboutHeading}
             </h2>
 
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-white/85 leading-relaxed">
               {aboutBody}
             </p>
 
-            {/* Quote Callout */}
-            <div className="p-5 rounded-2xl bg-white border-l-4 border-indigo-600 shadow-sm space-y-2">
-              <p className="italic text-sm font-medium text-slate-800 leading-relaxed">
+            {/* Emerald Quote Callout (Growkin Mission Pill Style) */}
+            <div className="p-6 rounded-[5px_24px_24px_24px] bg-[#007643] text-white space-y-2">
+              <p className="italic text-sm sm:text-base font-medium text-white leading-relaxed">
                 {aboutQuote}
               </p>
-              <div className="text-xs font-bold text-indigo-600 uppercase tracking-wider">
+              <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: primaryColor }}>
                 {aboutQuoteAuthor}
               </div>
             </div>
 
-            <div>
+            <div className="pt-2">
               <button
                 onClick={() => setRegModalOpen(true)}
-                style={{ backgroundColor: primaryColor }}
-                className="px-6 py-3 rounded-full text-white text-xs font-bold uppercase tracking-wider shadow-md hover:opacity-95 transition"
+                className="growkin-btn inline-flex items-center gap-2 px-7 py-3.5 text-sm sm:text-base font-medium"
               >
-                Register For This Experience &rarr;
+                <span>Register For This Experience</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-          </div>
+          </GrowkinReveal>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* E. WHAT YOU WILL GET SECTION (4 Feature Cards)                      */}
+      {/* E. WHAT YOU WILL GET SECTION (Growkin #033820 + 4 Feature Cards)    */}
       {/* =================================================================== */}
-      <section className="py-24 px-6 bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto space-y-16">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1 rounded-full">
-              Experience & Value
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#033820] text-white">
+        <div className="max-w-7xl mx-auto space-y-14">
+          <GrowkinReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.09em]" style={{ color: primaryColor }}>
+              <Sparkles className="w-4 h-4" />
+              <span>Experience &amp; Value</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              What You Will Get
+            <h2 className="growkin-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+              <span className="font-normal">What You</span> Will Get
             </h2>
-            <p className="text-sm text-slate-500 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
               Carefully engineered to elevate your strategic thinking, refine your technical craft, and expand your professional orbit.
             </p>
-          </div>
+          </GrowkinReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featureCards.map((card, i) => (
-              <div
-                key={i}
-                className="group p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-indigo-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-14 h-14 rounded-2xl bg-white p-2.5 border border-slate-200 shadow-sm flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                    <img src={card.img} alt={card.title} className="w-full h-full object-contain" />
+          <div className="border-t pt-12" style={{ borderColor: `${primaryColor}55` }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {featureCards.map((card, i) => (
+                <GrowkinReveal key={i} variant="up" delayMs={i * 90}>
+                  <div className="group p-7 rounded-[5px_36px_36px_36px] bg-[#205234] border border-white/10 hover:border-[#A6E781]/60 transition-all duration-300 flex flex-col justify-between h-full">
+                    <div>
+                      <div className="w-14 h-14 rounded-[5px_20px_20px_20px] bg-[#007643] p-2.5 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <img src={card.img} alt={card.title} className="w-full h-full object-contain" />
+                      </div>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: primaryColor }}>
+                        {card.badge}
+                      </span>
+                      <h3 className="text-xl font-bold text-white mt-1.5 mb-2.5">
+                        {card.title}
+                      </h3>
+                      <p className="text-sm text-white/80 leading-relaxed">
+                        {card.desc}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setRegModalOpen(true)}
+                      className="mt-6 pt-4 border-t border-white/15 flex items-center text-xs font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform text-left"
+                      style={{ color: primaryColor }}
+                    >
+                      <span>Learn more</span>
+                      <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                    </button>
                   </div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">
-                    {card.badge}
-                  </span>
-                  <h3 className="text-lg font-bold text-slate-900 mt-1 mb-2">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {card.desc}
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center text-xs font-bold text-indigo-600 group-hover:translate-x-1 transition-transform">
-                  <span>Learn more</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                </div>
-              </div>
-            ))}
+                </GrowkinReveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* F. TRUSTED ORGANIZATIONS / SPONSORS                                 */}
+      {/* F. TRUSTED ORGANIZATIONS / SPONSORS (Growkin #205234)               */}
       {/* =================================================================== */}
-      <section id="sponsors" className="py-16 px-6 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-6xl mx-auto space-y-8 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
-            {sponsorsTagline}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-80 grayscale hover:grayscale-0 transition-all duration-300">
-            {displayedSponsors.map((sp: any) => (
-              <div key={sp.id} className="h-10 sm:h-12 flex items-center justify-center p-1">
-                <img src={sp.logoUrl} alt={sp.name} className="max-h-full max-w-[130px] object-contain" />
-              </div>
-            ))}
-          </div>
+      <section id="sponsors" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#205234] border-y border-white/10">
+        <div className="max-w-7xl mx-auto space-y-10 text-center">
+          <GrowkinReveal variant="up">
+            <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.1em]" style={{ color: primaryColor }}>
+              {sponsorsTagline}
+            </p>
+          </GrowkinReveal>
+          <GrowkinReveal variant="up" delayMs={80}>
+            <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
+              {displayedSponsors.map((sp: any) => (
+                <div
+                  key={sp.id}
+                  className="h-16 px-6 rounded-[5px_24px_24px_24px] bg-white flex items-center justify-center opacity-95 hover:opacity-100 transition-opacity"
+                >
+                  <img src={sp.logoUrl} alt={sp.name} className="max-h-9 max-w-[130px] object-contain" />
+                </div>
+              ))}
+            </div>
+          </GrowkinReveal>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* G. CONFERENCE SCHEDULE (Interactive 4-Day Timeline)                 */}
+      {/* G. CONFERENCE SCHEDULE (Growkin #033820 + Interactive 4-Day Tabs)   */}
       {/* =================================================================== */}
-      <section id="schedules" className="py-24 px-6 bg-white border-b border-slate-200">
+      <section id="schedules" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#033820] text-white">
         <div className="max-w-5xl mx-auto space-y-12">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200">
-            <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
-                {hasCustomSchedule ? `${dayTabs.length}-Day Program` : '4-Day Program'}
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-2">
-                Event Schedules
-              </h2>
+          <GrowkinReveal variant="up">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b" style={{ borderColor: `${primaryColor}55` }}>
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.09em]" style={{ color: primaryColor }}>
+                  <Clock className="w-4 h-4" />
+                  <span>{hasCustomSchedule ? `${dayTabs.length}-Day Program` : '4-Day Program'}</span>
+                </span>
+                <h2 className="growkin-display text-3xl sm:text-5xl font-bold text-white tracking-tight mt-2">
+                  <span className="font-normal">Event</span> Schedules
+                </h2>
+              </div>
+              <button
+                onClick={handleToggleExpandAll}
+                className="inline-flex items-center space-x-1.5 px-5 py-2.5 rounded-[0px_20px_20px_12px] border border-white/25 text-xs font-semibold text-white hover:bg-white hover:text-black transition self-start sm:self-auto"
+              >
+                <span>{expandAll ? 'Collapse All' : 'Expand All'}</span>
+                {expandAll ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              </button>
             </div>
-            <button
-              onClick={handleToggleExpandAll}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition self-start sm:self-auto"
-            >
-              <span>{expandAll ? 'Collapse All' : 'Expand All'}</span>
-              {expandAll ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-            </button>
-          </div>
+          </GrowkinReveal>
 
           {/* Interactive Day Tabs */}
-          <div className="flex space-x-2 border-b border-slate-200 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex space-x-3 overflow-x-auto pb-2 scrollbar-none">
             {dayTabs.map((tab) => (
               <button
                 key={tab.key}
@@ -823,10 +952,12 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                   setExpandedSessionIds({});
                   setExpandAll(false);
                 }}
-                className={`px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition flex flex-col items-center min-w-[120px] ${resolvedDay === tab.key
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
+                style={resolvedDay === tab.key ? { backgroundColor: primaryColor, color: '#000000' } : undefined}
+                className={`px-6 py-3.5 rounded-[5px_24px_24px_24px] text-xs sm:text-sm font-semibold transition flex flex-col items-center min-w-[130px] ${
+                  resolvedDay === tab.key
+                    ? 'shadow-md'
+                    : 'bg-[#205234] text-white/85 hover:bg-[#007643]'
+                }`}
               >
                 <span>{tab.label}</span>
                 <span className="text-[10px] font-normal opacity-80">{tab.date}</span>
@@ -841,18 +972,22 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
               return (
                 <div
                   key={session.id}
-                  className={`rounded-2xl border transition-all ${session.isBreak
-                      ? 'bg-amber-50/40 border-amber-200/60'
-                      : 'bg-white border-slate-200 hover:border-indigo-300 hover:shadow-md'
-                    }`}
+                  className={`rounded-[5px_28px_28px_28px] border transition-all ${
+                    session.isBreak
+                      ? 'bg-[#007643]/60 border-[#A6E781]/30'
+                      : 'bg-[#205234] border-white/10 hover:border-[#A6E781]/50'
+                  }`}
                 >
                   <div
                     onClick={() => toggleSession(session.id)}
-                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer select-none"
+                    className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer select-none"
                   >
                     {/* Time & Title */}
                     <div className="flex items-start sm:items-center space-x-4">
-                      <div className="flex items-center space-x-1.5 text-xs font-mono font-bold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-xl shrink-0">
+                      <div
+                        className="flex items-center space-x-1.5 text-xs font-semibold bg-[#007643] px-3.5 py-2 rounded-[5px_16px_16px_16px] shrink-0"
+                        style={{ color: primaryColor }}
+                      >
                         <Clock className="w-3.5 h-3.5" />
                         <span>{session.time}</span>
                       </div>
@@ -860,34 +995,37 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                         <div className="flex items-center space-x-2">
                           {session.isBreak ? (
                             session.type === 'coffee' ? (
-                              <Coffee className="w-4 h-4 text-amber-600 shrink-0" />
+                              <Coffee className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                             ) : session.type === 'party' ? (
-                              <PartyPopper className="w-4 h-4 text-purple-600 shrink-0" />
+                              <PartyPopper className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                             ) : (
-                              <Utensils className="w-4 h-4 text-emerald-600 shrink-0" />
+                              <Utensils className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                             )
                           ) : null}
-                          <h4 className="text-base font-bold text-slate-900">
+                          <h4 className="text-base sm:text-lg font-bold text-white">
                             {session.title}
                           </h4>
                         </div>
                         {session.speaker && (
-                          <div className="text-xs text-slate-500 mt-0.5">
-                            By <strong className="text-slate-800">{session.speaker}</strong>{session.role ? ` • ${session.role}` : ''}
+                          <div className="text-xs text-white/75 mt-1">
+                            By <strong className="text-white">{session.speaker}</strong>{session.role ? ` • ${session.role}` : ''}
                           </div>
                         )}
                       </div>
                     </div>
 
                     {/* Metadata Badges & Toggle Arrow */}
-                    <div className="flex items-center space-x-3 self-end sm:self-auto shrink-0">
-                      <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
+                    <div className="flex items-center space-x-2.5 self-end sm:self-auto shrink-0">
+                      <span className="text-[10px] font-semibold uppercase px-3 py-1 rounded-full bg-[#033820] text-white/85 border border-white/15">
                         {session.venue}
                       </span>
-                      <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700">
+                      <span
+                        className="text-[10px] font-semibold uppercase px-3 py-1 rounded-full bg-[#007643]"
+                        style={{ color: primaryColor }}
+                      >
                         {session.category}
                       </span>
-                      <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+                      <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white">
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </div>
                     </div>
@@ -895,7 +1033,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
 
                   {/* Expandable Description Details */}
                   {isExpanded && (
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-100 bg-slate-50/50 rounded-b-2xl">
+                    <div className="px-6 pb-6 pt-3 text-xs sm:text-sm text-white/80 border-t border-white/10 bg-[#033820]/40 rounded-b-[36px]">
                       <p className="leading-relaxed">{session.description}</p>
                     </div>
                   )}
@@ -907,113 +1045,126 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
       </section>
 
       {/* =================================================================== */}
-      {/* H. SPEAKERS SECTION (Grid Showcase)                                 */}
+      {/* H. SPEAKERS SECTION (Growkin #205234 + #033820 Leaf Cards)          */}
       {/* =================================================================== */}
-      <section id="speakers" className="py-24 px-6 bg-slate-900 text-white">
-        <div className="max-w-6xl mx-auto space-y-16">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-indigo-400 bg-indigo-950/70 border border-indigo-500/30 px-3.5 py-1 rounded-full">
-              Worldclass Lineup
+      <section id="speakers" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#205234] text-white">
+        <div className="max-w-7xl mx-auto space-y-14">
+          <GrowkinReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.09em]" style={{ color: primaryColor }}>
+              <Users className="w-4 h-4" />
+              <span>Worldclass Lineup</span>
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-              Our Visionary Speakers
+            <h2 className="growkin-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+              <span className="font-normal">Our Visionary</span> Speakers
             </h2>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
               Global leaders, renowned design directors, and creative visionaries sharing actionable insights.
             </p>
-          </div>
+          </GrowkinReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {displayedSpeakers.map((sp: any) => (
-              <div
-                key={sp.id}
-                className="group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700/60 p-4 flex flex-col items-center text-center hover:border-indigo-500 hover:shadow-2xl transition-all duration-300"
-              >
-                <div className="w-36 h-36 rounded-2xl overflow-hidden mb-4 ring-2 ring-slate-700 group-hover:ring-indigo-400 transition">
+            {displayedSpeakers.map((sp: any, idx: number) => (
+              <GrowkinReveal key={sp.id} variant="up" delayMs={idx * 70}>
+                <div className="group rounded-[5px_36px_36px_36px] overflow-hidden bg-[#033820] border border-white/10 p-6 flex flex-col items-center text-center hover:border-[#A6E781]/60 transition-all duration-300 h-full">
+                  <div className="w-36 h-36 rounded-[5px_28px_28px_28px] overflow-hidden mb-5 ring-2 ring-[#007643] group-hover:ring-[#A6E781] transition">
+                    <img
+                      src={sp.avatarUrl}
+                      alt={sp.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <h3 className="font-bold text-lg text-white group-hover:text-[#A6E781] transition">
+                    {sp.name}
+                  </h3>
+                  <p className="text-xs font-semibold mt-1" style={{ color: primaryColor }}>
+                    {sp.roleTitle}
+                  </p>
+                  <span className="text-xs text-white/70 mt-1">
+                    {sp.company}
+                  </span>
+                </div>
+              </GrowkinReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================== */}
+      {/* GALLERY / EVENT HIGHLIGHTS (Growkin #033820 Bento Leaf Grid)       */}
+      {/* =================================================================== */}
+      <section id="gallery" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#033820] text-white">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <GrowkinReveal variant="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-3 max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.09em]" style={{ color: primaryColor }}>
+                <BookOpen className="w-4 h-4" />
+                <span>Atmosphere &amp; Highlights</span>
+              </span>
+              <h2 className="growkin-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+                <span className="font-normal">Event Highlights</span> &amp; Gallery
+              </h2>
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+                Explore keynotes, masterclasses, and executive roundtables from previous gatherings.
+              </p>
+            </div>
+            <button
+              onClick={() => setRegModalOpen(true)}
+              className="growkin-btn inline-flex items-center gap-2 px-6 py-3 text-sm font-medium self-start sm:self-auto"
+            >
+              <span>Explore More</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </GrowkinReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {images.gallery.map((imgUrl: string, idx: number) => (
+              <GrowkinReveal key={idx} variant="up" delayMs={idx * 80}>
+                <div className="group relative rounded-[5px_36px_36px_36px] overflow-hidden aspect-[4/3] bg-[#205234] border border-white/10">
                   <img
-                    src={sp.avatarUrl}
-                    alt={sp.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    src={imgUrl}
+                    alt={`Gallery Highlight ${idx + 1}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <h3 className="font-bold text-base text-white group-hover:text-indigo-300 transition">
-                  {sp.name}
-                </h3>
-                <p className="text-xs font-semibold text-indigo-400 mt-0.5">
-                  {sp.roleTitle}
-                </p>
-                <span className="text-[11px] text-slate-400 mt-1">
-                  {sp.company}
-                </span>
-              </div>
+              </GrowkinReveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* GALLERY / EVENT HIGHLIGHTS SECTION                                  */}
+      {/* I. EARLY BIRD TICKETS SECTION (Growkin #205234 + #033820 Cards)     */}
       {/* =================================================================== */}
-      <section id="gallery" className="py-20 px-6 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-6xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1 rounded-full">
-              Atmosphere &amp; Highlights
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Event Highlights &amp; Gallery
-            </h2>
-            <p className="text-sm text-slate-500 leading-relaxed">
-              Explore keynotes, masterclasses, and executive roundtables from previous gatherings.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {images.gallery.map((imgUrl: string, idx: number) => (
-              <div key={idx} className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 shadow-md border border-slate-200">
-                <img
-                  src={imgUrl}
-                  alt={`Gallery Highlight ${idx + 1}`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================== */}
-      {/* I. EARLY BIRD TICKETS SECTION                                       */}
-      {/* =================================================================== */}
-      <section id="tickets" className="py-24 px-6 bg-white border-b border-slate-200">
-        <div className="max-w-5xl mx-auto space-y-12">
-          {/* Promotional Banner */}
-          <div
-            className="rounded-3xl p-8 sm:p-12 text-white text-center relative overflow-hidden shadow-2xl"
-            style={{
-              background: `linear-gradient(135deg, ${primaryColor} 0%, #312e81 100%)`
-            }}
-          >
-            <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-white/20 text-white">
-                Limited Availability
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-                Early Bird Tickets Available!
-              </h2>
-              <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-                Conference for creatives that focuses on community and unforgettable experiences. Reserve your delegate pass before early bird pricing closes.
-              </p>
-              <div className="pt-4">
-                <button
-                  onClick={() => setRegModalOpen(true)}
-                  className="px-8 py-3.5 rounded-full bg-white text-slate-900 font-extrabold text-xs uppercase tracking-wider shadow-xl hover:bg-slate-100 hover:scale-105 active:scale-95 transition"
+      <section id="tickets" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#205234] text-white">
+        <div className="max-w-7xl mx-auto space-y-14">
+          {/* Promotional Banner (Emerald #007643) */}
+          <GrowkinReveal variant="up">
+            <div className="rounded-[5px_36px_36px_36px] p-8 sm:p-12 bg-[#007643] border border-[#A6E781]/30 text-white text-center relative overflow-hidden">
+              <div className="relative z-10 max-w-2xl mx-auto space-y-4">
+                <span
+                  className="text-xs font-semibold uppercase tracking-[0.12em] px-4 py-1.5 rounded-full bg-[#033820] inline-block"
+                  style={{ color: primaryColor }}
                 >
-                  Claim Early Bird Pass
-                </button>
+                  Limited Availability
+                </span>
+                <h2 className="growkin-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+                  <span className="font-normal">Early Bird</span> Tickets Available!
+                </h2>
+                <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+                  Conference for creatives that focuses on community and unforgettable experiences. Reserve your delegate pass before early bird pricing closes.
+                </p>
+                <div className="pt-3">
+                  <button
+                    onClick={() => setRegModalOpen(true)}
+                    className="growkin-btn inline-flex items-center gap-2 px-8 py-3.5 text-sm font-medium"
+                  >
+                    <Ticket className="w-4 h-4" />
+                    <span>Claim Early Bird Pass</span>
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+          </GrowkinReveal>
 
           {/* Ticket Tier Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -1037,159 +1188,169 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                 price: customConfig.tier3Price || '$499',
                 features: parseTierPerks(customConfig.tier3Perks || theme.tier3Perks, ['All VIP features', '1-on-1 executive matchmaking', 'Private boardroom sessions', '5-star hotel concierge pass', 'Exclusive after-party pass'])
               },
-            ].map((tier) => (
-              <div
-                key={tier.id}
-                className={`p-6 rounded-3xl border flex flex-col justify-between ${tier.featured
-                    ? 'border-indigo-600 bg-indigo-50/30 shadow-xl relative'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
+            ].map((tier, idx) => (
+              <GrowkinReveal key={tier.id} variant="up" delayMs={idx * 90}>
+                <div
+                  className={`p-7 sm:p-8 rounded-[5px_36px_36px_36px] border flex flex-col justify-between h-full relative ${
+                    tier.featured
+                      ? 'border-[#A6E781] bg-[#033820]'
+                      : 'border-white/15 bg-[#033820]/85 hover:border-white/35'
                   }`}
-              >
-                {tier.featured && (
-                  <span className="absolute -top-3 right-6 text-[9px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-600 text-white">
-                    Most Popular
-                  </span>
-                )}
-                <div>
-                  <h3 className="font-extrabold text-slate-900 text-lg">{tier.name}</h3>
-                  <div className="mt-3 flex items-baseline">
-                    <span className="text-4xl font-black text-slate-900">{tier.price}</span>
-                    <span className="text-xs text-slate-500 ml-1.5">/ delegate</span>
-                  </div>
-                  <ul className="mt-6 space-y-2.5 text-xs text-slate-600">
-                    {tier.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-center space-x-2">
-                        <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <button
-                  onClick={() => {
-                    setSelectedTier(tier.id);
-                    setRegModalOpen(true);
-                  }}
-                  style={{
-                    backgroundColor: tier.featured ? primaryColor : undefined
-                  }}
-                  className={`w-full mt-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition ${tier.featured
-                      ? 'text-white shadow-md hover:opacity-95'
-                      : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-                    }`}
                 >
-                  Select {tier.name}
-                </button>
-              </div>
+                  {tier.featured && (
+                    <span
+                      className="absolute -top-3 right-8 text-[10px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full text-black"
+                      style={{ backgroundColor: primaryColor }}
+                    >
+                      Most Popular
+                    </span>
+                  )}
+                  <div>
+                    <h3 className="font-bold text-white text-xl">{tier.name}</h3>
+                    <div className="mt-4 flex items-baseline">
+                      <span className="text-4xl sm:text-5xl font-medium text-white">{tier.price}</span>
+                      <span className="text-xs text-white/65 ml-2">/ delegate</span>
+                    </div>
+                    <ul className="mt-6 space-y-3 text-xs sm:text-sm text-white/85 border-t border-white/10 pt-6">
+                      {tier.features.map((feat, fIdx) => (
+                        <li key={fIdx} className="flex items-start space-x-2.5">
+                          <CheckCircle className="w-4 h-4 shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setSelectedTier(tier.id);
+                      setRegModalOpen(true);
+                    }}
+                    className={`w-full mt-8 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider transition ${
+                      tier.featured
+                        ? 'growkin-btn'
+                        : 'rounded-[0px_30px_30px_16px] bg-[#007643] text-white hover:bg-[#A6E781] hover:text-black'
+                    }`}
+                  >
+                    Select {tier.name}
+                  </button>
+                </div>
+              </GrowkinReveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* I. CONTACT & NEWSLETTER SECTION                                    */}
+      {/* J. CONTACT & NEWSLETTER SECTION (Growkin #033820)                   */}
       {/* =================================================================== */}
-      <section id="contact" className="py-20 px-6 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section id="contact" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#033820] text-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Col: Contact Form */}
-          <div className="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
-            <span className="text-xs font-black uppercase tracking-wider text-indigo-600">Get In Touch</span>
-            <h3 className="text-2xl font-black text-slate-900 mt-1 mb-6">{displayContactHeading}</h3>
-            {displayContactSubheading && <p className="text-sm text-slate-600 mb-4">{displayContactSubheading}</p>}
+          <GrowkinReveal variant="left" className="lg:col-span-7 bg-[#205234] p-7 sm:p-10 rounded-[5px_36px_36px_36px] border border-white/10">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: primaryColor }}>
+              Get In Touch
+            </span>
+            <h3 className="growkin-display text-2xl sm:text-3xl font-bold text-white mt-1.5 mb-4">
+              {displayContactHeading}
+            </h3>
+            {displayContactSubheading && (
+              <p className="text-sm text-white/80 mb-6">{displayContactSubheading}</p>
+            )}
             {contactStatus && (
-              <div className="mb-6 p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold">
+              <div className="mb-6 p-4 rounded-[5px_18px_18px_18px] bg-[#007643] text-white text-xs font-semibold">
                 {contactStatus}
               </div>
             )}
             <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">First Name *</label>
+                  <label className="block text-xs font-semibold text-white/85 uppercase mb-1.5">First Name *</label>
                   <input
                     type="text"
                     required
                     value={contactFirstName}
                     onChange={(e) => setContactFirstName(e.target.value)}
                     placeholder="e.g. Alex"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                    className="w-full px-4 py-3 rounded-[5px_18px_18px_18px] bg-white text-sm text-[#033820] placeholder-[#777777] focus:outline-none focus:ring-2 focus:ring-[#A6E781]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Last Name</label>
+                  <label className="block text-xs font-semibold text-white/85 uppercase mb-1.5">Last Name</label>
                   <input
                     type="text"
                     value={contactLastName}
                     onChange={(e) => setContactLastName(e.target.value)}
                     placeholder="e.g. Morgan"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                    className="w-full px-4 py-3 rounded-[5px_18px_18px_18px] bg-white text-sm text-[#033820] placeholder-[#777777] focus:outline-none focus:ring-2 focus:ring-[#A6E781]"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Phone Number *</label>
+                  <label className="block text-xs font-semibold text-white/85 uppercase mb-1.5">Phone Number *</label>
                   <input
                     type="tel"
                     required
                     value={contactPhoneInput}
                     onChange={(e) => setContactPhoneInput(e.target.value)}
                     placeholder="+92 313 5399064"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                    className="w-full px-4 py-3 rounded-[5px_18px_18px_18px] bg-white text-sm text-[#033820] placeholder-[#777777] focus:outline-none focus:ring-2 focus:ring-[#A6E781]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address *</label>
+                  <label className="block text-xs font-semibold text-white/85 uppercase mb-1.5">Email Address *</label>
                   <input
                     type="email"
                     required
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
                     placeholder="alex@company.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                    className="w-full px-4 py-3 rounded-[5px_18px_18px_18px] bg-white text-sm text-[#033820] placeholder-[#777777] focus:outline-none focus:ring-2 focus:ring-[#A6E781]"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Subject</label>
+                <label className="block text-xs font-semibold text-white/85 uppercase mb-1.5">Subject</label>
                 <input
                   type="text"
                   value={contactSubject}
                   onChange={(e) => setContactSubject(e.target.value)}
                   placeholder="e.g. Speaking, Sponsorship or Group Pass Inquiry"
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                  className="w-full px-4 py-3 rounded-[5px_18px_18px_18px] bg-white text-sm text-[#033820] placeholder-[#777777] focus:outline-none focus:ring-2 focus:ring-[#A6E781]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Message</label>
+                <label className="block text-xs font-semibold text-white/85 uppercase mb-1.5">Message</label>
                 <textarea
                   rows={4}
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
                   placeholder="How can our team help you?"
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 resize-none"
+                  className="w-full px-4 py-3 rounded-[5px_18px_18px_18px] bg-white text-sm text-[#033820] placeholder-[#777777] focus:outline-none focus:ring-2 focus:ring-[#A6E781] resize-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={contactLoading}
-                style={{ backgroundColor: primaryColor }}
-                className="w-full py-3 rounded-full text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:opacity-95 transition disabled:opacity-50"
+                className="growkin-btn w-full py-3.5 text-sm font-semibold uppercase tracking-wider disabled:opacity-50"
               >
                 {contactLoading ? 'Sending...' : 'Send Message'}
               </button>
             </form>
-          </div>
+          </GrowkinReveal>
 
           {/* Right Col: Newsletter & Direct Details */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-slate-900 text-white p-8 rounded-3xl shadow-xl space-y-4">
-              <span className="text-xs font-black uppercase tracking-wider text-indigo-400">Stay Ahead</span>
-              <h3 className="text-xl font-bold">Subscribe to Design Digest</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
+          <GrowkinReveal variant="right" className="lg:col-span-5 space-y-6">
+            <div className="bg-[#007643] text-white p-8 rounded-[5px_36px_36px_36px] space-y-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: primaryColor }}>
+                Stay Ahead
+              </span>
+              <h3 className="growkin-display text-2xl font-bold">Subscribe to Design Digest</h3>
+              <p className="text-sm text-white/85 leading-relaxed">
                 Receive curated keynote transcripts, speaker announcements, early-bird ticket releases, and exclusive design workshops directly in your inbox.
               </p>
               {newsletterStatus && (
-                <div className="p-3 rounded-xl bg-white/10 text-emerald-300 text-xs font-bold">
+                <div className="p-3 rounded-[5px_14px_14px_14px] bg-[#033820] text-[#A6E781] text-xs font-semibold">
                   {newsletterStatus}
                 </div>
               )}
@@ -1200,122 +1361,126 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your design portfolio email"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400"
+                  className="w-full px-5 py-3.5 rounded-[0px_8px_8px_36px] bg-white text-sm text-[#033820] placeholder-[#777777] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={newsletterLoading}
-                  style={{ backgroundColor: primaryColor }}
-                  className="w-full py-3 rounded-xl text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:opacity-95 transition disabled:opacity-50"
+                  className="w-full py-3.5 rounded-[36px] bg-[#A6E781] hover:bg-black text-black hover:text-white font-semibold text-xs uppercase tracking-wider transition-colors disabled:opacity-50"
                 >
-                  {newsletterLoading ? 'Subscribing...' : 'Subscribe to Updates'}
+                  {newsletterLoading ? 'Subscribing...' : 'Sign Up'}
                 </button>
               </form>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-3">
-              <div className="font-bold text-slate-900 text-sm">Direct Contact Desk</div>
-              <div className="flex items-center space-x-2">
-                <Mail className="w-4 h-4 text-indigo-600 shrink-0" />
+            <div className="bg-[#205234] p-7 rounded-[5px_36px_36px_36px] border border-white/10 text-sm text-white/85 space-y-3.5">
+              <div className="font-bold text-white text-base">Direct Contact Desk</div>
+              <div className="flex items-center space-x-3">
+                <Mail className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                 <span>{displayContactEmail}</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <Phone className="w-4 h-4 text-indigo-600 shrink-0" />
+              <div className="flex items-center space-x-3">
+                <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                 <span>{contactPhone}</span>
               </div>
-              <div className="flex items-start space-x-2 pt-1 text-slate-500">
-                <MapPin className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+              <div className="flex items-start space-x-3 pt-1">
+                <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: primaryColor }} />
                 <span>{displayContactLocation}</span>
               </div>
             </div>
-          </div>
+          </GrowkinReveal>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* J. FOLLOW US & FOOTER                                               */}
+      {/* K. FOOTER (Growkin Forest Green #205234)                            */}
       {/* =================================================================== */}
-      <footer className="bg-slate-950 text-white py-16 px-6 border-t border-slate-800">
-        <div className="max-w-6xl mx-auto space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-slate-800">
+      <footer className="bg-[#205234] text-white py-16 px-4 sm:px-6 lg:px-8 border-t border-white/15">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/40">
             {/* Brand column */}
-            <div className="space-y-4 md:col-span-2">
-              <div className="flex items-center space-x-2.5">
+            <div className="space-y-4 md:col-span-5">
+              <div className="flex items-center space-x-3">
                 {theme.logoUrl ? (
-                  <img src={theme.logoUrl} alt={confTitle} className="h-9 max-w-[140px] object-contain rounded-lg" />
+                  <img src={theme.logoUrl} alt={confTitle} className="h-9 max-w-[140px] object-contain rounded-[5px_14px_14px_14px]" />
                 ) : (
                   <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-white text-sm shrink-0"
+                    className="w-9 h-9 rounded-[5px_16px_16px_16px] flex items-center justify-center font-bold text-black text-sm shrink-0"
                     style={{ backgroundColor: primaryColor }}
                   >
                     <Sparkles className="w-4 h-4" />
                   </div>
                 )}
-                <span className="font-extrabold text-lg text-white">
+                <span className="growkin-display font-bold text-lg text-white">
                   {site.name || confTitle}
+                  <span style={{ color: primaryColor }}>.</span>
                 </span>
               </div>
-              <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/75 max-w-sm leading-relaxed">
                 Organized with Confera Conference Platform. Connecting creative visionaries and product leaders worldwide.
               </p>
-              <div className="flex items-center space-x-3 text-slate-400 pt-2">
-                <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-slate-600 transition">
+              <div className="flex items-center space-x-3 text-white/80 pt-2">
+                <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-[#033820] border border-white/15 flex items-center justify-center hover:bg-[#A6E781] hover:text-black transition">
                   <Instagram className="w-4 h-4" />
                 </a>
-                <a href="https://twitter.com" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-slate-600 transition">
+                <a href="https://twitter.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-[#033820] border border-white/15 flex items-center justify-center hover:bg-[#A6E781] hover:text-black transition">
                   <Twitter className="w-4 h-4" />
                 </a>
-                <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-slate-600 transition">
+                <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-[#033820] border border-white/15 flex items-center justify-center hover:bg-[#A6E781] hover:text-black transition">
                   <Facebook className="w-4 h-4" />
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-slate-600 transition">
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-[#033820] border border-white/15 flex items-center justify-center hover:bg-[#A6E781] hover:text-black transition">
                   <Linkedin className="w-4 h-4" />
                 </a>
               </div>
             </div>
 
             {/* Quick links */}
-            <div>
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-300 mb-4">Quick Navigation</h4>
-              <ul className="space-y-2 text-xs text-slate-400">
-                <li><a href="#home" className="hover:text-white transition">Home</a></li>
-                <li><a href="#about" className="hover:text-white transition">About Conference</a></li>
-                <li><a href="#schedules" className="hover:text-white transition">4-Day Schedules</a></li>
-                <li><a href="#speakers" className="hover:text-white transition">Visionary Speakers</a></li>
-                <li><a href="#tickets" className="hover:text-white transition">Early Bird Tickets</a></li>
+            <div className="md:col-span-3">
+              <h4 className="font-bold text-xs uppercase tracking-wider mb-4" style={{ color: primaryColor }}>
+                Quick Navigation
+              </h4>
+              <ul className="space-y-2.5 text-xs sm:text-sm text-white/80">
+                <li><a href="#home" className="hover:text-[#A6E781] transition">Home</a></li>
+                <li><a href="#about" className="hover:text-[#A6E781] transition">About Conference</a></li>
+                <li><a href="#schedules" className="hover:text-[#A6E781] transition">4-Day Schedules</a></li>
+                <li><a href="#speakers" className="hover:text-[#A6E781] transition">Visionary Speakers</a></li>
+                <li><a href="#tickets" className="hover:text-[#A6E781] transition">Early Bird Tickets</a></li>
               </ul>
             </div>
 
             {/* Venue & Contact */}
-            <div>
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-300 mb-4">Location & Contact</h4>
-              <div className="space-y-2 text-xs text-slate-400">
-                <div className="flex items-start space-x-2">
-                  <MapPin className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+            <div className="md:col-span-4">
+              <h4 className="font-bold text-xs uppercase tracking-wider mb-4" style={{ color: primaryColor }}>
+                Location &amp; Contact
+              </h4>
+              <div className="space-y-3 text-xs sm:text-sm text-white/80">
+                <div className="flex items-start space-x-2.5">
+                  <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: primaryColor }} />
                   <span>{confVenue}</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Mail className="w-4 h-4 text-indigo-400 shrink-0" />
+                <div className="flex items-center space-x-2.5">
+                  <Mail className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                   <span>{displayContactEmail}</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Phone className="w-4 h-4 text-indigo-400 shrink-0" />
+                <div className="flex items-center space-x-2.5">
+                  <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                   <span>{contactPhone}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-white/75 gap-4">
             <div>
               &copy; {new Date().getFullYear()} {confTitle} &bull; Powered by Confera Platform.
             </div>
             <div className="flex items-center space-x-4">
-              <a href="#privacy" className="hover:text-slate-400">Privacy Policy</a>
+              <a href="#privacy" className="hover:text-[#A6E781] transition">Privacy Policy</a>
               <span>&bull;</span>
-              <a href="#terms" className="hover:text-slate-400">Terms of Service</a>
+              <a href="#terms" className="hover:text-[#A6E781] transition">Terms of Service</a>
               <span>&bull;</span>
-              <a href="#code-of-conduct" className="hover:text-slate-400">Code of Conduct</a>
+              <a href="#code-of-conduct" className="hover:text-[#A6E781] transition">Code of Conduct</a>
             </div>
           </div>
         </div>
@@ -1325,8 +1490,8 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
       {/* REGISTRATION MODAL                                                  */}
       {/* =================================================================== */}
       {regModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-slate-900 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-[5px_36px_36px_36px] max-w-md w-full p-6 sm:p-8 text-[#033820] shadow-2xl relative max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => {
                 setRegModalOpen(false);
@@ -1357,13 +1522,13 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                 return (
                   <div className="text-center space-y-4 py-2">
                     <PrintableTicketContainer ticket={passData} />
-                    <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 rounded-full bg-[#007643]/15 text-[#007643] flex items-center justify-center mx-auto">
                       <CheckCircle className="w-7 h-7" />
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-slate-900">Registration Confirmed!</h3>
+                    <h3 className="growkin-display text-xl sm:text-2xl font-bold text-[#033820]">Registration Confirmed!</h3>
                     <p className="text-xs text-slate-600">
                       Download, save, or print your official pass below. You can retrieve it anytime via{' '}
-                      <Link to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'} className="text-indigo-600 font-bold hover:underline">
+                      <Link to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'} className="text-[#007643] font-bold hover:underline">
                         Find My Ticket
                       </Link>.
                     </p>
@@ -1388,10 +1553,10 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
             ) : (
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#007643]">
                     Instant Digital Pass
                   </span>
-                  <h3 className="text-2xl font-black text-slate-900">
+                  <h3 className="growkin-display text-2xl font-bold text-[#033820]">
                     Claim Your Pass
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
@@ -1404,7 +1569,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                   <select
                     value={selectedTier}
                     onChange={(e) => setSelectedTier(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#007643]"
                   >
                     <option value="STANDARD">{customConfig.tier1Name || 'Standard Pass'} ({customConfig.tier1Price || '$149'})</option>
                     <option value="VIP">{customConfig.tier2Name || 'VIP Delegate'} ({customConfig.tier2Price || '$299'})</option>
@@ -1420,7 +1585,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
                     placeholder="e.g. Jane Doe"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#007643]"
                   />
                 </div>
 
@@ -1432,7 +1597,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     placeholder="e.g. jane@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#007643]"
                   />
                 </div>
 
@@ -1443,15 +1608,14 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                     value={regOrg}
                     onChange={(e) => setRegOrg(e.target.value)}
                     placeholder="e.g. Studio Vertex / Creative Director"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#007643]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  style={{ backgroundColor: primaryColor }}
-                  className="w-full mt-2 py-3.5 rounded-full text-white font-extrabold text-xs uppercase tracking-wider shadow-lg hover:opacity-95 transition disabled:opacity-50"
+                  className="growkin-btn w-full mt-2 py-3.5 text-xs font-bold uppercase tracking-wider disabled:opacity-50"
                 >
                   {submitting ? 'Generating Digital Pass...' : 'Confirm Registration & Issue Pass'}
                 </button>

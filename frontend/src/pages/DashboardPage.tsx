@@ -646,7 +646,7 @@ export const DashboardPage: React.FC = () => {
                     className="w-full px-3.5 py-2.5 rounded-[12px] border border-[#dedee5] text-sm text-[#101114] focus:outline-none focus:border-[#7132f5] transition bg-white"
                   >
                     <option value="default">Standard Conference (Default)</option>
-                    <option value="design-conference">Design Conference</option>
+                    <option value="design-conference">Business</option>
                     <option value="music-festival">Music Festival</option>
                     <option value="education-summit">Academic</option>
                     <option value="exhibition-trade-show">Exhibition &amp; Trade Show</option>
