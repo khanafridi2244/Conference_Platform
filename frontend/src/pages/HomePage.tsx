@@ -645,7 +645,7 @@ export const HomePage: React.FC = () => {
                 category: 'Conference',
                 title: 'Business',
                 description: 'A clean and modern template for design, tech and creative events.',
-                image: '/templates/conference/images/hero/hero-bg.jpg',
+                image: '/public/images/photo-1758518731706-be5d5230e5a5.avif',
                 delay: 0,
               },
               {
@@ -670,7 +670,7 @@ export const HomePage: React.FC = () => {
                 category: 'Exhibition',
                 title: 'Exhibition & Trade Show',
                 description: 'A professional website for exhibitions, trade shows, product showcases, industry expos, and business networking events.',
-                image: '/templates/exhibition/images/hero-hall.jpg',
+                image: 'public/images/photo-1530263131525-1c1d26feaa60.avif',
                 delay: 240,
               },
             ].map((tpl) => (
