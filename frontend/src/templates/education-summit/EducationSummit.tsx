@@ -163,7 +163,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       roleTitle: 'Dean of Computer Science & Learning Systems',
       company: 'MIT',
       bio: 'Pioneering researcher in intelligent tutoring systems and equitable STEM pedagogy with over 20 years of curriculum leadership.',
-      avatarUrl: '/templates/education/images/speakers/speaker-1.avif',
+      avatarUrl: '/templates/education/images/speakers/images 1.jfif',
       socials: { twitter: '#', linkedin: '#', web: '#' }
     },
     {
@@ -172,7 +172,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       roleTitle: 'Chair of Global Educational Policy',
       company: 'Oxford University',
       bio: 'Author of three foundational texts on institutional reform, cross-border university credentials, and access in developing economies.',
-      avatarUrl: '/templates/education/images/speakers/speaker-2.avif',
+      avatarUrl: '/templates/education/images/speakers/images 2.jfif',
       socials: { twitter: '#', linkedin: '#', web: '#' }
     },
     {
@@ -181,7 +181,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       roleTitle: 'Director of Cognitive Science & AI Learning',
       company: 'Stanford University',
       bio: 'Leading researcher investigating neural mechanisms of student retention and adaptive learning interfaces.',
-      avatarUrl: '/templates/education/images/speakers/speaker-3.avif',
+      avatarUrl: '/templates/education/images/speakers/images 3.jfif',
       socials: { twitter: '#', linkedin: '#', web: '#' }
     },
     {
@@ -190,7 +190,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       roleTitle: 'Lead Researcher in Pedagogical Technology',
       company: 'Cambridge University',
       bio: 'Advisor to international education ministries on high-impact hybrid instruction and lifelong learning architectures.',
-      avatarUrl: '/templates/education/images/speakers/speaker-4.avif',
+      avatarUrl: '/templates/education/images/speakers/images 4.jfif',
       socials: { twitter: '#', linkedin: '#', web: '#' }
     }
   ],
@@ -263,21 +263,21 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       role: 'Postdoctoral Fellow in Cognitive Science',
       institution: 'Columbia University',
       text: 'The Education Summit provided unparalleled opportunities to present our longitudinal learning findings to deans and researchers who directly implement policy.',
-      avatar: '/templates/education/images/speakers/speaker-1.avif'
+      avatar: '/templates/education/images/speakers/images 1.jfif'
     },
     {
       name: 'James Thornton',
       role: 'Curriculum Director',
       institution: 'Northeast Academic Alliance',
       text: 'The workshop on AI-assisted formative assessment was the most actionable session I have attended in a decade. Truly exceptional professional development.',
-      avatar: '/templates/education/images/speakers/speaker-2.avif'
+      avatar: '/templates/education/images/speakers/images 2.jfif'
     },
     {
       name: 'Prof. Elena Rostova',
       role: 'Chair of Modern Languages',
       institution: 'University of Toronto',
       text: 'A beautifully organized conference with rigorous academic dialogue and high-energy networking. I will bring my entire department next year.',
-      avatar: '/templates/education/images/speakers/speaker-3.avif'
+      avatar: '/templates/education/images/speakers/images 3.jfif'
     }
   ],
 
