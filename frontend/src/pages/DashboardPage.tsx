@@ -647,7 +647,7 @@ export const DashboardPage: React.FC = () => {
                   >
                     <option value="default">Standard Conference (Default)</option>
                     <option value="design-conference">Business</option>
-                    <option value="music-festival">Music Festival</option>
+                    <option value="music-festival">Tech &amp; Innovation</option>
                     <option value="education-summit">Academic</option>
                     <option value="exhibition-trade-show">Exhibition &amp; Trade Show</option>
                   </select>

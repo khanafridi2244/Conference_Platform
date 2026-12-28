@@ -1723,44 +1723,44 @@ export const BuilderPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 2. Music Festival Template */}
+                {/* 2. Tech & Innovation Template */}
                 <div
                   className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'music-festival'
-                      ? 'border-[#c026d3] bg-[#fdf4ff] ring-2 ring-[#c026d3]/20 shadow-md'
-                      : 'border-[#dedee5] bg-white hover:border-[#c026d3]/60'
+                      ? 'border-[#3D52FF] bg-[#f4f6ff] ring-2 ring-[#3D52FF]/20 shadow-md'
+                      : 'border-[#dedee5] bg-white hover:border-[#3D52FF]/60'
                     }`}
                 >
                   <div className="relative h-36 rounded-xl overflow-hidden bg-slate-900 mb-3 border border-slate-200">
                     <img
-                      src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80"
-                      alt="Music Festival Preview"
+                      src="/templates/tech-and-innovation/hero/photo-1581091226825-a6a2a5aee158.avif"
+                      alt="Tech & Innovation Preview"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-2.5 left-2.5">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#c026d3] text-white shadow-sm">
-                        {themeConfig.templateKey === 'music-festival' ? 'Active Template' : 'Music & Concerts'}
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#3D52FF] text-white shadow-sm">
+                        {themeConfig.templateKey === 'music-festival' ? 'Active Template' : 'Tech & AI'}
                       </span>
                     </div>
                   </div>
 
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-[#101114]">Music Festival</h4>
+                      <h4 className="text-sm font-bold text-[#101114]">Tech &amp; Innovation</h4>
                       <p className="text-[11px] text-[#686b82] mt-0.5 leading-relaxed">
-                        High-energy concert and festival layout with artist lineups, multi-stage performance schedules, ticket packages, fan reviews, and gallery lightbox.
+                        Modern light-theme technology summit layout with AI &amp; engineering tracks, keynote speakers, multi-day agenda, ticket tiers, and gallery lightbox.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap gap-1.5 my-3">
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-fuchsia-50 text-fuchsia-700">
-                      Artist Lineup
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700">
+                      AI &amp; Cloud Tracks
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-fuchsia-50 text-fuchsia-700">
-                      Multi-Stage Agenda
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700">
+                      Multi-Day Agenda
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-fuchsia-50 text-fuchsia-700">
-                      Festival Gallery
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700">
+                      Tech Gallery
                     </span>
                   </div>
 
@@ -2080,7 +2080,7 @@ export const BuilderPage: React.FC = () => {
                         <div>
                           <h4 className="text-xs font-bold text-[#101114]">
                             {themeConfig.templateKey === 'music-festival'
-                              ? 'Full-Width Promo CTA Banner'
+                              ? 'Hero Secondary Capsule Image'
                               : themeConfig.templateKey === 'education-summit'
                                 ? 'Hands-on Learning Lab / Secondary Image'
                                 : themeConfig.templateKey === 'exhibition-trade-show'
@@ -2089,7 +2089,7 @@ export const BuilderPage: React.FC = () => {
                           </h4>
                           <p className="text-[11px] text-[#9497a9]">
                             {themeConfig.templateKey === 'music-festival'
-                              ? 'Concert sunset stage visual behind secondary ticket CTA banner'
+                              ? 'Secondary capsule photo in the Tech & Innovation hero collage'
                               : themeConfig.templateKey === 'education-summit'
                                 ? 'Students engaged in collaborative research lab or classroom workshop'
                                 : themeConfig.templateKey === 'exhibition-trade-show'
@@ -2337,10 +2337,10 @@ export const BuilderPage: React.FC = () => {
                       <div className="flex items-center justify-between">
                         <div>
                           <h4 className="text-xs font-bold text-[#101114]">
-                            {themeConfig.templateKey === 'music-festival' ? 'Festival Atmosphere / About Photo' : 'Introduction Section Photo'}
+                            {themeConfig.templateKey === 'music-festival' ? 'Summit Stage / About Photo' : 'Introduction Section Photo'}
                           </h4>
                           <p className="text-[11px] text-[#9497a9]">
-                            {themeConfig.templateKey === 'music-festival' ? 'Featured guitarist live performance photo in About section' : 'Featured stage photo in the About / Intro section'}
+                            {themeConfig.templateKey === 'music-festival' ? 'Featured keynote or engineering lab photo in About section' : 'Featured stage photo in the About / Intro section'}
                           </p>
                         </div>
                         <span className="text-[10px] font-mono text-slate-400">800 x 600</span>
@@ -2399,7 +2399,7 @@ export const BuilderPage: React.FC = () => {
                     <div>
                       <h4 className="text-xs font-bold text-[#101114] mb-2">
                         {themeConfig.templateKey === 'music-festival'
-                          ? 'Festival Moments Gallery (6 Photos)'
+                          ? 'Tech & Innovation Moments Gallery (6 Photos)'
                           : themeConfig.templateKey === 'education-summit'
                             ? 'Campus & Academic Sessions Gallery (6 Photos)'
                             : themeConfig.templateKey === 'exhibition-trade-show'
@@ -2408,12 +2408,12 @@ export const BuilderPage: React.FC = () => {
                       </h4>
                       <div className="grid grid-cols-2 gap-3">
                         {(themeConfig.templateKey === 'music-festival' ? [
-                          { key: 'gallery1', title: 'Highlight 1: Main Arena Crowd', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery1 },
-                          { key: 'gallery2', title: 'Highlight 2: Sunset Stage Acoustics', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery2 },
-                          { key: 'gallery3', title: 'Highlight 3: VIP Lounge Vibe', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery3 },
-                          { key: 'gallery4', title: 'Highlight 4: Laser Audio Array', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery4 },
-                          { key: 'gallery5', title: 'Highlight 5: Electronic Beats Tent', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery5 },
-                          { key: 'gallery6', title: 'Highlight 6: Craft Food Village', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery6 },
+                          { key: 'gallery1', title: 'Highlight 1: AI & ML Main Stage', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery1 },
+                          { key: 'gallery2', title: 'Highlight 2: Autonomous Robotics Lab', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery2 },
+                          { key: 'gallery3', title: 'Highlight 3: Cloud Architecture Workshop', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery3 },
+                          { key: 'gallery4', title: 'Highlight 4: Cybersecurity Panel', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery4 },
+                          { key: 'gallery5', title: 'Highlight 5: Startup Pitch Arena', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery5 },
+                          { key: 'gallery6', title: 'Highlight 6: Networking Lounge', defaultUrl: DEFAULT_MUSIC_FESTIVAL_IMAGES.gallery6 },
                         ] : themeConfig.templateKey === 'education-summit' ? [
                           { key: 'gallery1', title: 'Highlight 1: Harvard Science Center', defaultUrl: DEFAULT_EDUCATION_SUMMIT_IMAGES.gallery1 },
                           { key: 'gallery2', title: 'Highlight 2: Faculty Learning Lab', defaultUrl: DEFAULT_EDUCATION_SUMMIT_IMAGES.gallery2 },
@@ -2886,7 +2886,7 @@ export const BuilderPage: React.FC = () => {
                 <div>
                   <h3 className="text-sm font-bold text-[#101114] mb-1">
                     {themeConfig.templateKey === 'music-festival'
-                      ? 'Festival Highlights (6 Feature Cards)'
+                      ? 'Tech & Innovation Highlights (6 Feature Cards)'
                       : themeConfig.templateKey === 'education-summit'
                         ? 'Why Attend Educational Pillars (6 Feature Cards)'
                         : themeConfig.templateKey === 'exhibition-trade-show'
@@ -2895,7 +2895,7 @@ export const BuilderPage: React.FC = () => {
                   </h3>
                   <p className="text-xs text-[#9497a9]">
                     {themeConfig.templateKey === 'music-festival'
-                      ? '6 festival experience pillars (01-06) displayed on the Music Festival homepage — all editable live.'
+                      ? '6 tech & innovation track pillars (01-06) displayed on the homepage — all editable live.'
                       : themeConfig.templateKey === 'education-summit'
                         ? '6 educational value cards (01-06) displayed on the Academic homepage — all editable live.'
                         : themeConfig.templateKey === 'exhibition-trade-show'
@@ -2904,12 +2904,12 @@ export const BuilderPage: React.FC = () => {
                   </p>
                 </div>
                 {(themeConfig.templateKey === 'music-festival' ? [
-                  { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'World-Class Artists' },
-                  { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Live Music Experiences' },
-                  { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Multiple Music Stages' },
-                  { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Food and Entertainment' },
-                  { num: '05', titleKey: 'feat5Title', descKey: 'feat5Desc', titleDef: 'Meet Music Lovers' },
-                  { num: '06', titleKey: 'feat6Title', descKey: 'feat6Desc', titleDef: 'VIP Sound Arenas' },
+                  { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'AI & Machine Learning' },
+                  { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Cloud & Distributed Systems' },
+                  { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Cybersecurity & Zero Trust' },
+                  { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Robotics & Autonomous Tech' },
+                  { num: '05', titleKey: 'feat5Title', descKey: 'feat5Desc', titleDef: 'Software Craft & DevTools' },
+                  { num: '06', titleKey: 'feat6Title', descKey: 'feat6Desc', titleDef: 'Startups & Digital Transformation' },
                 ] : themeConfig.templateKey === 'education-summit' ? [
                   { num: '01', titleKey: 'feat1Title', descKey: 'feat1Desc', titleDef: 'Interactive Learning Labs' },
                   { num: '02', titleKey: 'feat2Title', descKey: 'feat2Desc', titleDef: 'Global Academic Networking' },
