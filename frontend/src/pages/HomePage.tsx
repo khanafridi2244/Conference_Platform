@@ -658,6 +658,7 @@ export const HomePage: React.FC = () => {
               },
               {
                 key: 'music-festival',
+                previewSlug: 'tech-and-innovation',
                 category: 'Tech And Innovation',
                 title: 'Tech And Innovation',
                 description: 'A modern technology conference website for AI, cloud computing, cybersecurity, robotics, and startup innovation.',
@@ -705,7 +706,7 @@ export const HomePage: React.FC = () => {
 
                     <div className="mt-4 grid grid-cols-2 gap-2.5">
                       <Link
-                        to={`/templates/${tpl.key}`}
+                        to={`/templates/${(tpl as any).previewSlug || tpl.key}`}
                         className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold transition-colors whitespace-nowrap"
                       >
                         Live Preview

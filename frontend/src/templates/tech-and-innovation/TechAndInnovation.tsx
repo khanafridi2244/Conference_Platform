@@ -15,7 +15,6 @@ import {
   Calendar,
   MapPin,
   Clock,
-  Sparkles,
   Ticket,
   ChevronLeft,
   ChevronRight,
@@ -436,6 +435,7 @@ export const TechAndInnovation: React.FC<MusicFestivalProps> = ({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [speakerOffset, setSpeakerOffset] = useState(0);
+  const [speakerSlideDir, setSpeakerSlideDir] = useState<'next' | 'prev' | null>(null);
   const ticketCardRef = useRef<HTMLDivElement>(null);
 
   // Registration Modal State
@@ -729,6 +729,32 @@ export const TechAndInnovation: React.FC<MusicFestivalProps> = ({
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+        @keyframes speakerSlideNext {
+          from {
+            opacity: 0.35;
+            transform: translate3d(28px, 0, 0);
+          }
+          to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        @keyframes speakerSlidePrev {
+          from {
+            opacity: 0.35;
+            transform: translate3d(-28px, 0, 0);
+          }
+          to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        .speaker-slide-next {
+          animation: speakerSlideNext 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .speaker-slide-prev {
+          animation: speakerSlidePrev 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
       `}</style>
 
       {/* =================================================================== */}
@@ -895,15 +921,8 @@ export const TechAndInnovation: React.FC<MusicFestivalProps> = ({
                     />
                   </div>
 
-                  {/* Secondary Smaller Capsule + Sparkle Accent */}
-                  <div className="w-[38%] flex flex-col items-center gap-4 pt-8">
-                    <div
-                      className="w-10 h-10 flex items-center justify-center"
-                      style={{ color: conf.primaryColor }}
-                      aria-hidden="true"
-                    >
-                      <Sparkles className="w-8 h-8" />
-                    </div>
+                  {/* Secondary Smaller Capsule */}
+                  <div className="w-[38%] flex flex-col items-center pt-10">
                     <div className="w-full aspect-[3/4.4] rounded-full overflow-hidden border border-slate-200 shadow-md bg-slate-900">
                       <img
                         src={images.heroSecondary}
@@ -1152,60 +1171,65 @@ export const TechAndInnovation: React.FC<MusicFestivalProps> = ({
                 <p className="text-xs sm:text-sm text-[#5A6075] leading-relaxed">
                   Meet the AI researchers, cloud architects, security leaders, and technical founders shaping the industry.
                 </p>
-
-                <div className="flex items-center gap-3 pt-2">
-                  <button
-                    onClick={() =>
-                      setSpeakerOffset((prev) => (prev - 1 + artistsList.length) % artistsList.length)
-                    }
-                    aria-label="Previous speakers"
-                    className="w-10 h-10 rounded-full border border-slate-300 bg-white text-[#181B2C] flex items-center justify-center hover:border-[#3D52FF] hover:text-[#3D52FF] transition"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setSpeakerOffset((prev) => (prev + 1) % artistsList.length)}
-                    aria-label="Next speakers"
-                    className="w-10 h-10 rounded-full border border-slate-300 bg-white text-[#181B2C] flex items-center justify-center hover:border-[#3D52FF] hover:text-[#3D52FF] transition"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setSpeakerOffset((prev) => (prev + 1) % artistsList.length)}
-                    className="ml-2 text-xs font-semibold hover:underline inline-flex items-center gap-1"
-                    style={{ color: conf.primaryColor }}
-                  >
-                    <span>Explore More</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
               </TechReveal>
 
-              {/* Right Portrait Cards */}
-              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
-                {visibleSpeakers.map((artist: any, idx: number) => (
-                  <TechReveal key={`${artist.id}-${idx}`} variant="up" delayMs={idx * 80}>
-                    <div
-                      onClick={() => openArtistDetails(artist)}
-                      className="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-slate-900 cursor-pointer shadow-md hover:shadow-xl transition-all duration-300"
-                    >
-                      <img
-                        src={artist.image}
-                        alt={artist.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#181B2C]/95 via-[#181B2C]/25 to-transparent" />
-                      <div className="absolute bottom-4 left-4 right-4 text-white">
-                        <h3 className="font-bold text-base leading-snug">{artist.name}</h3>
-                        <p className="text-[11px] font-medium text-white/80 mt-0.5">{artist.genre}</p>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-300 mt-1 block">
-                          {artist.stage}
-                        </span>
+              {/* Right Portrait Cards with Left/Right Edge Arrows */}
+              <TechReveal variant="up" className="lg:col-span-8 relative">
+                <button
+                  onClick={() => {
+                    setSpeakerSlideDir('prev');
+                    setSpeakerOffset((prev) => (prev - 1 + artistsList.length) % artistsList.length);
+                  }}
+                  aria-label="Previous speakers"
+                  className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-slate-200 bg-white/95 backdrop-blur-sm text-[#181B2C] shadow-md flex items-center justify-center hover:border-[#3D52FF] hover:text-[#3D52FF] active:scale-95 transition"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => {
+                    setSpeakerSlideDir('next');
+                    setSpeakerOffset((prev) => (prev + 1) % artistsList.length);
+                  }}
+                  aria-label="Next speakers"
+                  className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-slate-200 bg-white/95 backdrop-blur-sm text-[#181B2C] shadow-md flex items-center justify-center hover:border-[#3D52FF] hover:text-[#3D52FF] active:scale-95 transition"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+
+                <div className="overflow-hidden">
+                  <div
+                    key={speakerOffset}
+                    className={`grid grid-cols-1 sm:grid-cols-3 gap-5 ${
+                      speakerSlideDir === 'next'
+                        ? 'speaker-slide-next'
+                        : speakerSlideDir === 'prev'
+                          ? 'speaker-slide-prev'
+                          : ''
+                    }`}
+                  >
+                    {visibleSpeakers.map((artist: any, idx: number) => (
+                      <div
+                        key={`${artist.id}-${idx}`}
+                        onClick={() => openArtistDetails(artist)}
+                        className="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-slate-900 cursor-pointer shadow-md hover:shadow-xl transition-all duration-300"
+                      >
+                        <img
+                          src={artist.image}
+                          alt={artist.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#181B2C]/95 via-[#181B2C]/25 to-transparent" />
+                        <div className="absolute bottom-4 left-4 right-4 text-white">
+                          <h3 className="font-bold text-base leading-snug !text-white" style={{ color: '#FFFFFF' }}>
+                            {artist.name}
+                          </h3>
+                          <p className="text-[11px] font-medium text-white/85 mt-0.5">{artist.genre}</p>
+                        </div>
                       </div>
-                    </div>
-                  </TechReveal>
-                ))}
-              </div>
+                    ))}
+                  </div>
+                </div>
+              </TechReveal>
             </div>
           </section>
 
