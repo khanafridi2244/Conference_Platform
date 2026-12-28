@@ -11,7 +11,7 @@ import {
   RegistrationLockedNotice,
 } from '../../components/tickets/RegistrationLockedNotice';
 import {
-  Music,
+  Cpu,
   Calendar,
   MapPin,
   Clock,
@@ -20,33 +20,24 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowRight,
+  ArrowUpRight,
   Menu,
   X,
-  Printer,
   CheckCircle,
-  ExternalLink,
   Users,
-  Award,
-  Coffee,
-  Utensils,
-  PartyPopper,
+  ShieldCheck,
+  Cloud,
+  Bot,
+  Rocket,
+  Code2,
   Instagram,
   Twitter,
-  Facebook,
-  Youtube,
+  Linkedin,
   Mail,
   Phone,
-  Flame,
-  Radio,
-  Headphones,
   Compass,
-  Heart,
-  Share2,
   Check,
-  Search,
-  Volume2,
-  Disc,
-  AlertCircle
+  Layers,
 } from 'lucide-react';
 import api from '../../services/api';
 import { buildDynamicSchedule } from '../../utils/scheduleHelpers';
@@ -55,172 +46,210 @@ import { validateContactFields } from '../../utils/contactValidation';
 import { mergeTemplateConfig } from '../../utils/templateConfig';
 
 // =============================================================================
-// CENTRALIZED DEFAULT IMAGES FOR MUSIC FESTIVAL TEMPLATE
+// CENTRALIZED DEFAULT IMAGES FOR TECH & INNOVATION TEMPLATE
+// Stored in public/templates/tech-and-innovation/
 // =============================================================================
 export const DEFAULT_MUSIC_FESTIVAL_IMAGES = {
-  heroBg: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1920&q=80',
-  heroSecondary: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1920&q=80',
-  introImg: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1000&q=80',
-  ctaBanner: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1920&q=80',
-  feature1: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80',
-  feature2: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80',
-  feature3: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80',
-  feature4: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80',
-  gallery1: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80',
-  gallery2: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80',
-  gallery3: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80',
-  gallery4: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
-  gallery5: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=800&q=80',
-  gallery6: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80',
+  heroBg: '/templates/tech-and-innovation/hero/photo-1581091226825-a6a2a5aee158.avif',
+  heroSecondary: '/templates/tech-and-innovation/hero/photo-1581092795360-fd1ca04f0952.avif',
+  introImg: '/templates/tech-and-innovation/about/photo-1498050108023-c5249f4df085.avif',
+  ctaBanner: '/templates/tech-and-innovation/backgrounds/photo-1504384764586-bb4cdc1707b0.avif',
+  feature1: '/templates/tech-and-innovation/backgrounds/photo-1580894908361-967195033215.avif',
+  feature2: '/templates/tech-and-innovation/backgrounds/photo-1581091226033-d5c48150dbaa.avif',
+  feature3: '/templates/tech-and-innovation/backgrounds/photo-1581092334651-ddf26d9a09d0.avif',
+  feature4: '/templates/tech-and-innovation/backgrounds/photo-1531482615713-2afd69097998.avif',
+  gallery1: '/templates/tech-and-innovation/gallery/photo-1565876427310-0695a4ff03b7.avif',
+  gallery2: '/templates/tech-and-innovation/gallery/photo-1581091215367-9b6c00b3035a.avif',
+  gallery3: '/templates/tech-and-innovation/gallery/photo-1605810230434-7631ac76ec81.avif',
+  gallery4: '/templates/tech-and-innovation/gallery/photo-1760655487414-458e27965e89.avif',
+  gallery5: '/templates/tech-and-innovation/gallery/photo-1769839272014-089cd3bbc274.avif',
+  gallery6: '/templates/tech-and-innovation/gallery/photo-1771765856781-3adbac14d75b.avif',
 };
 
 // =============================================================================
-// CENTRALIZED DEFAULT CONFIGURATION FOR MUSIC FESTIVAL TEMPLATE
+// CENTRALIZED DEFAULT CONFIGURATION FOR TECH & INNOVATION TEMPLATE
 // =============================================================================
 export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
-  festivalName: 'SOUNDWAVE FESTIVAL 2026',
-  festivalSubtitle: 'Three Days of Non-Stop Live Music & Visual Spectacle',
-  eventDate: '2026-08-14T18:00:00',
-  displayDates: 'Aug 14 – 16, 2026',
-  venue: 'Riverside Park Amphitheater, Austin TX',
-  venueAddress: '1200 Barton Springs Rd, Austin, TX 78704',
-  phone: '+1 (512) 555-MUSIC',
-  email: 'hello@soundwavefest.com',
-  primaryColor: '#c026d3', // Electric Magenta / Purple
-  secondaryColor: '#f97316', // Neon Sunset Orange
-  heroBadge: 'LIVE MUSIC EXPERIENCE',
-  aboutTitle: 'Experience the Energy of Live Music',
-  aboutSubtitle: 'ABOUT THE FESTIVAL',
+  festivalName: 'NEXTGEN TECH & INNOVATION 2026',
+  festivalSubtitle:
+    'Three Days of Applied AI, Cloud Architecture, Cybersecurity, Robotics, and Venture Innovation.',
+  eventDate: '2026-09-18T09:00:00',
+  displayDates: 'Sep 18 – 20, 2026',
+  venue: 'Moscone West Convention Center, San Francisco CA',
+  venueAddress: '800 Howard St, San Francisco, CA 94103',
+  phone: '+1 (415) 555-TECH',
+  email: 'hello@nextgentechsummit.io',
+  primaryColor: '#3D52FF',
+  secondaryColor: '#181B2C',
+  heroBadge: 'GLOBAL TECH SUMMIT',
+  aboutTitle: 'Shaping Tomorrow’s Digital Frontier',
+  aboutSubtitle: 'ABOUT THE SUMMIT',
   aboutDescription:
-    'Soundwave Festival is the ultimate celebration of live sound, lighting arts, and community celebration. Over three unforgettable days and nights, world-renowned headliners and trailblazing indie artists share 3 state-of-the-art stages with pristine audio engineering and breathtaking visual productions.',
-  check1: 'Over 50 international and breakthrough performers across electronic, indie, and hip-hop',
-  check2: '3 immersive stages with 360-degree spatial audio and laser visual displays',
-  check3: 'Curated craft culinary village, local food trucks, and interactive art installations',
-  sponsorsTagline: 'Proudly supported by our world-class music and creative partners',
-  contactEmail: 'hello@soundwavefest.com',
-  contactPhone: '+1 (512) 555-MUSIC',
+    'NextGen Tech & Innovation brings together AI researchers, principal software engineers, cybersecurity leaders, robotics pioneers, and startup founders for three days of deep technical keynotes, live engineering labs, and high-impact networking.',
+  check1: 'Keynotes & technical deep-dives across AI, Cloud Computing, and Cybersecurity',
+  check2: '5 dedicated engineering tracks featuring live robotics and DevOps demonstrations',
+  check3: 'Startup pitch arena, enterprise transformation roundtables, and founder mixers',
+  sponsorsTagline: 'Backed by leading cloud, AI, cybersecurity, and venture organizations',
+  contactEmail: 'hello@nextgentechsummit.io',
+  contactPhone: '+1 (415) 555-TECH',
 
   // Ticket Tiers
-  tier1Name: 'Standard Pass',
-  tier1Price: '$49',
-  tier1Perks: 'General admission all 3 days, Access to Main & Grove stages, Festival mobile guide, Free water refill stations',
-  tier2Name: 'Premium Pass',
-  tier2Price: '$99',
-  tier2Perks: 'All Standard features, Expedited festival entry lanes, Dedicated front-stage viewing zone, Exclusive festival shirt & poster, Air-conditioned lounge access',
-  tier3Name: 'VIP Backstage',
-  tier3Price: '$199',
-  tier3Perks: 'All Premium perks, Backstage hospitality lounge access, Complimentary artisan food & drinks, Dedicated VIP bar & restrooms, Artist meet & greet raffle entry',
+  tier1Name: 'Builder Pass',
+  tier1Price: '$149',
+  tier1Perks:
+    'Full 3-day conference access, All main-stage AI & Cloud keynotes, Expo hall & robotics demos, Digital credential & session recordings',
+  tier2Name: 'Pro Engineer Pass',
+  tier2Price: '$299',
+  tier2Perks:
+    'All Builder Pass benefits, Hands-on AI & Kubernetes labs, Priority front-row seating, Cybersecurity & CTO roundtables, Catered networking lunches',
+  tier3Name: 'Executive & Founder',
+  tier3Price: '$549',
+  tier3Perks:
+    'All Pro Engineer benefits, Private investor & founder lounge, 1-on-1 speaker office hours, VIP gala dinner invitation, Dedicated concierge check-in',
 
   // Stats
-  stat1Val: '50+', stat1Label: 'Live Artists',
-  stat2Val: '3', stat2Label: 'Festival Days',
-  stat3Val: '25K+', stat3Label: 'Music Lovers',
-  stat4Val: '3', stat4Label: 'Audio Stages',
+  stat1Val: '40+',
+  stat1Label: 'Tech Speakers',
+  stat2Val: '5',
+  stat2Label: 'Summit Tracks',
+  stat3Val: '3',
+  stat3Label: 'Summit Days',
+  stat4Val: '5K+',
+  stat4Label: 'Builders',
 
-  // Feature Cards (Why Attend)
+  // Feature Cards (Highlights)
   features: [
-    { num: '01', title: 'World-Class Artists', desc: 'Global chart-toppers and breakthrough underground selectors across rock, synth, EDM and hip-hop.', icon: 'Radio' },
-    { num: '02', title: 'Live Music Experiences', desc: 'Concert-grade spatial sound rigs and synchronized LED light shows delivering goosebumps.', icon: 'Volume2' },
-    { num: '03', title: 'Multiple Music Stages', desc: 'Three simultaneous stages featuring distinct sonic atmospheres from day into night.', icon: 'Flame' },
-    { num: '04', title: 'Food and Entertainment', desc: 'Award-winning local food trucks, craft beverage bars, arcade tents, and chillout gardens.', icon: 'Utensils' },
-    { num: '05', title: 'Meet Music Lovers', desc: 'Join a vibrant, welcoming family of music obsessives united by rhythm, dance, and discovery.', icon: 'Users' },
-    { num: '06', title: 'Unforgettable Memories', desc: 'Sunset anthems, unforgettable encore singalongs, and festival memories to last a lifetime.', icon: 'Heart' },
+    {
+      num: '01',
+      title: 'AI & Machine Learning',
+      desc: 'Production LLM architectures, agentic workflows, multimodal inference, and responsible AI deployment.',
+      icon: 'Cpu',
+    },
+    {
+      num: '02',
+      title: 'Cloud & Distributed Systems',
+      desc: 'Resilient multi-region infrastructure, serverless compute, Kubernetes scaling, and edge telemetry.',
+      icon: 'Cloud',
+    },
+    {
+      num: '03',
+      title: 'Cybersecurity & Zero Trust',
+      desc: 'AI-driven threat detection, cloud-native defense, post-quantum cryptography, and SecOps automation.',
+      icon: 'ShieldCheck',
+    },
+    {
+      num: '04',
+      title: 'Robotics & Autonomous Tech',
+      desc: 'Live hardware showcases covering humanoid robotics, embodied AI, and industrial automation.',
+      icon: 'Bot',
+    },
+    {
+      num: '05',
+      title: 'Software Craft & DevTools',
+      desc: 'Next-generation developer platforms, high-velocity CI/CD, TypeScript/Rust ecosystems, and platform engineering.',
+      icon: 'Code2',
+    },
+    {
+      num: '06',
+      title: 'Startups & Digital Transformation',
+      desc: 'Founder playbooks, enterprise modernization case studies, and live venture pitch showcases.',
+      icon: 'Rocket',
+    },
   ],
 
-  // Artists Lineup
+  // Speakers / Lineup
   artists: [
     {
-      id: 'aurora-blaze',
-      name: 'Aurora Blaze',
-      genre: 'Electronic / Synthwave',
-      stage: 'Main Arena',
-      bio: 'Pioneering synthwave producer and live vocalist renowned for cinematic analog soundscapes and high-energy stage presence.',
-      image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80',
-      socials: { twitter: '#', instagram: '#', spotify: '#' }
+      id: 'elena-rostova',
+      name: 'Dr. Elena Rostova',
+      genre: 'AI & Machine Learning',
+      stage: 'Keynote Hall A',
+      bio: 'VP of AI Research pioneering reliable reasoning models, distributed training, and enterprise alignment.',
+      image: '/templates/tech-and-innovation/backgrounds/photo-1580894908361-967195033215.avif',
+      socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
-      id: 'the-neon-wolves',
-      name: 'The Neon Wolves',
-      genre: 'Indie Rock / Post-Punk',
-      stage: 'Electric Grove',
-      bio: 'Four-piece garage rock sensation known for thunderous drum lines, gritty guitars, and crowd-surfing encores.',
-      image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80',
-      socials: { twitter: '#', instagram: '#', spotify: '#' }
+      id: 'marcus-chen',
+      name: 'Marcus Chen',
+      genre: 'Cloud Architecture',
+      stage: 'Infrastructure Stage',
+      bio: 'Principal Cloud Architect leading global high-availability platforms and low-latency edge networks.',
+      image: '/templates/tech-and-innovation/backgrounds/photo-1581091226033-d5c48150dbaa.avif',
+      socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
-      id: 'dj-cipher',
-      name: 'DJ Cipher',
-      genre: 'Progressive House & Techno',
-      stage: 'Subway Bass Lab',
-      bio: 'Underground club hero bringing deep sub-bass grooves, hypnotic arpeggios, and relentless 4/4 beats to the night.',
-      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80',
-      socials: { twitter: '#', instagram: '#', spotify: '#' }
+      id: 'priya-nair',
+      name: 'Priya Nair',
+      genre: 'Cybersecurity',
+      stage: 'Security Summit',
+      bio: 'Chief Security Officer specializing in zero-trust architectures, AI threat defense, and resilient cloud ops.',
+      image: '/templates/tech-and-innovation/backgrounds/photo-1581092334651-ddf26d9a09d0.avif',
+      socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
-      id: 'luna-sol',
-      name: 'Luna Sol',
-      genre: 'Neo-Soul / Afrobeats',
-      stage: 'Main Arena',
-      bio: 'Critically acclaimed singer-songwriter blending soulful acoustic melodies with infectious West African percussion.',
-      image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80',
-      socials: { twitter: '#', instagram: '#', spotify: '#' }
+      id: 'liam-oconnor',
+      name: 'Liam O’Connor',
+      genre: 'Robotics & Embodied AI',
+      stage: 'Robotics Arena',
+      bio: 'Head of Robotics building autonomous spatial perception and real-time sensor fusion systems.',
+      image: '/templates/tech-and-innovation/backgrounds/photo-1531482615713-2afd69097998.avif',
+      socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
-      id: 'echo-pulse',
-      name: 'Echo Pulse',
-      genre: 'Ambient Dub & Chill',
-      stage: 'Electric Grove',
-      bio: 'Duo crafting lush reverbs, modular synthesizer explorations, and downtempo rhythms for twilight listening.',
-      image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80',
-      socials: { twitter: '#', instagram: '#', spotify: '#' }
+      id: 'sofia-alvarez',
+      name: 'Sofia Alvarez',
+      genre: 'Software Engineering',
+      stage: 'DevTools Track',
+      bio: 'Staff Systems Engineer focused on developer productivity, Rust tooling, and distributed observability.',
+      image: '/templates/tech-and-innovation/backgrounds/photo-1534972195531-d756b9bfa9f2.avif',
+      socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
-      id: 'solstice-sound',
-      name: 'Solstice Sound',
-      genre: 'Psychedelic Funk',
-      stage: 'Subway Bass Lab',
-      bio: 'High-octane brass and rhythm collective fusing 70s funk breaks with futuristic electronic synthesizers.',
-      image: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=600&q=80',
-      socials: { twitter: '#', instagram: '#', spotify: '#' }
-    }
+      id: 'devon-brooks',
+      name: 'Devon Brooks',
+      genre: 'Startups & Venture',
+      stage: 'Founder Stage',
+      bio: 'Managing Partner backing technical founders in applied AI, developer infrastructure, and deep tech.',
+      image: '/templates/tech-and-innovation/backgrounds/photo-1607705703571-c5a8695f18f6.avif',
+      socials: { twitter: '#', instagram: '#', spotify: '#' },
+    },
   ],
 
   // Schedules (3 Days)
   schedule: {
     day1: [
-      { id: 'd1-1', time: '14:00 - 15:15', artist: 'Opening DJ Showcase', genre: 'Warmup Beats', stage: 'Electric Grove', isBreak: false },
-      { id: 'd1-2', time: '15:30 - 16:45', artist: 'Solstice Sound', genre: 'Psychedelic Funk', stage: 'Subway Bass Lab', isBreak: false },
-      { id: 'd1-3', time: '16:45 - 17:30', artist: 'Sunset Food & Drink Mixer', genre: 'Festival Break', stage: 'Dining Pavilion', isBreak: true },
-      { id: 'd1-4', time: '17:30 - 19:00', artist: 'The Neon Wolves', genre: 'Indie Rock', stage: 'Main Arena', isBreak: false },
-      { id: 'd1-5', time: '19:15 - 21:00', artist: 'DJ Cipher', genre: 'Progressive House', stage: 'Subway Bass Lab', isBreak: false },
-      { id: 'd1-6', time: '21:30 - 23:30', artist: 'Aurora Blaze (Headliner)', genre: 'Live Synth Spectacle', stage: 'Main Arena', isBreak: false }
+      { id: 'd1-1', time: '09:00 AM', artist: 'Registration & Badge Check-In', genre: 'Welcome & Networking', stage: 'Main Atrium', isBreak: true },
+      { id: 'd1-2', time: '10:00 AM', artist: 'Opening Keynote: The Next Decade of Applied AI', genre: 'Dr. Elena Rostova • AI & ML', stage: 'Keynote Hall A', isBreak: false },
+      { id: 'd1-3', time: '11:30 AM', artist: 'Scaling Multi-Region Cloud Platforms', genre: 'Marcus Chen • Cloud Computing', stage: 'Infrastructure Stage', isBreak: false },
+      { id: 'd1-4', time: '01:00 PM', artist: 'Executive Networking Lunch & Expo Walk', genre: 'Expo & Robotics Demo', stage: 'Innovation Hall', isBreak: true },
+      { id: 'd1-5', time: '02:30 PM', artist: 'Zero-Trust Defense in the Era of Autonomous Agents', genre: 'Priya Nair • Cybersecurity', stage: 'Security Summit', isBreak: false },
+      { id: 'd1-6', time: '04:15 PM', artist: 'Embodied AI & Next-Gen Robotics Showcase', genre: 'Liam O’Connor • Robotics', stage: 'Robotics Arena', isBreak: false },
     ],
     day2: [
-      { id: 'd2-1', time: '13:00 - 14:15', artist: 'Acoustic Morning Sessions', genre: 'Folk / Indie', stage: 'Electric Grove', isBreak: false },
-      { id: 'd2-2', time: '14:30 - 16:00', artist: 'Echo Pulse', genre: 'Ambient Dub', stage: 'Subway Bass Lab', isBreak: false },
-      { id: 'd2-3', time: '16:00 - 17:00', artist: 'Community DJ Cypher & Breakdance', genre: 'Culture Break', stage: 'Courtyard', isBreak: true },
-      { id: 'd2-4', time: '17:00 - 18:45', artist: 'Solstice Sound (Encore Set)', genre: 'Funk & Soul', stage: 'Main Arena', isBreak: false },
-      { id: 'd2-5', time: '19:00 - 20:45', artist: 'Luna Sol', genre: 'Neo-Soul & Afrobeat', stage: 'Main Arena', isBreak: false },
-      { id: 'd2-6', time: '21:00 - 23:30', artist: 'Midnight Laser Rave with DJ Cipher', genre: 'Peak-Time Techno', stage: 'Subway Bass Lab', isBreak: false }
+      { id: 'd2-1', time: '09:30 AM', artist: 'High-Velocity Developer Platforms & AI Copilots', genre: 'Sofia Alvarez • Software Dev', stage: 'DevTools Track', isBreak: false },
+      { id: 'd2-2', time: '11:00 AM', artist: 'Hands-On Workshop: Production RAG & Agent Workflows', genre: 'Applied AI Lab', stage: 'Workshop Room B', isBreak: false },
+      { id: 'd2-3', time: '12:45 PM', artist: 'Founders & Investors Luncheon', genre: 'Venture Networking', stage: 'Founder Lounge', isBreak: true },
+      { id: 'd2-4', time: '02:00 PM', artist: 'Enterprise Digital Transformation Playbook', genre: 'CIO Panel • Strategy', stage: 'Keynote Hall A', isBreak: false },
+      { id: 'd2-5', time: '03:45 PM', artist: 'Startup Pitch Arena: Seed & Series A Finalists', genre: 'Devon Brooks • Entrepreneurship', stage: 'Founder Stage', isBreak: false },
+      { id: 'd2-6', time: '05:30 PM', artist: 'Evening Tech Mixer & Live Hardware Demos', genre: 'Community Reception', stage: 'Innovation Hall', isBreak: true },
     ],
     day3: [
-      { id: 'd3-1', time: '14:00 - 15:30', artist: 'Rising Indie Showcase', genre: 'Alt-Pop', stage: 'Electric Grove', isBreak: false },
-      { id: 'd3-2', time: '15:45 - 17:00', artist: 'Luna Sol (Acoustic Sunset)', genre: 'Soul Roots', stage: 'Main Arena', isBreak: false },
-      { id: 'd3-3', time: '17:00 - 18:00', artist: 'Festival Award Announcements', genre: 'Ceremony', stage: 'Main Arena', isBreak: true },
-      { id: 'd3-4', time: '18:00 - 19:45', artist: 'The Neon Wolves', genre: 'Rock Finale', stage: 'Main Arena', isBreak: false },
-      { id: 'd3-5', time: '20:00 - 22:30', artist: 'Aurora Blaze & Guest All-Stars', genre: 'Grand Finale Showcase', stage: 'Main Arena', isBreak: false },
-      { id: 'd3-6', time: '22:30 - 00:00', artist: 'Closing Fireworks & DJ Afterglow', genre: 'Celebration Party', stage: 'All Stages', isBreak: true }
-    ]
+      { id: 'd3-1', time: '09:30 AM', artist: 'Post-Quantum Cryptography & Cloud Compliance', genre: 'Priya Nair • Security', stage: 'Security Summit', isBreak: false },
+      { id: 'd3-2', time: '11:15 AM', artist: 'Edge AI, IoT & Real-Time Telemetry at Scale', genre: 'Marcus Chen • Emerging Tech', stage: 'Infrastructure Stage', isBreak: false },
+      { id: 'd3-3', time: '01:00 PM', artist: 'Innovation Awards & Community Lunch', genre: 'Awards Ceremony', stage: 'Main Atrium', isBreak: true },
+      { id: 'd3-4', time: '02:30 PM', artist: 'Building Resilient Engineering Teams in 2026', genre: 'Sofia Alvarez • Leadership', stage: 'DevTools Track', isBreak: false },
+      { id: 'd3-5', time: '04:00 PM', artist: 'Closing Fireside: What Comes After Foundation Models?', genre: 'Dr. Elena Rostova & Devon Brooks', stage: 'Keynote Hall A', isBreak: false },
+    ],
   },
 
   // Gallery
   gallery: [
-    { id: 'g1', url: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80', caption: 'Main Arena Crowd Surge during Midnight Set' },
-    { id: 'g2', url: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80', caption: 'Electrifying Guitar Solo on Electric Grove' },
-    { id: 'g3', url: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80', caption: 'Sunset Panorama over Austin Amphitheater' },
-    { id: 'g4', url: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80', caption: 'Laser and Pyrotechnic Stage Display' },
-    { id: 'g5', url: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=800&q=80', caption: 'DJ Cipher commanding the Bass Lab crowd' },
-    { id: 'g6', url: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80', caption: 'Aurora Blaze live vocal performance' }
+    { id: 'g1', url: '/templates/tech-and-innovation/gallery/photo-1565876427310-0695a4ff03b7.avif', caption: 'Main-Stage AI & Machine Learning Keynote' },
+    { id: 'g2', url: '/templates/tech-and-innovation/gallery/photo-1581091215367-9b6c00b3035a.avif', caption: 'Autonomous Robotics Live Demonstration' },
+    { id: 'g3', url: '/templates/tech-and-innovation/gallery/photo-1605810230434-7631ac76ec81.avif', caption: 'Hands-On Cloud Architecture Lab' },
+    { id: 'g4', url: '/templates/tech-and-innovation/gallery/photo-1760655487414-458e27965e89.avif', caption: 'Cybersecurity & Zero-Trust Roundtable' },
+    { id: 'g5', url: '/templates/tech-and-innovation/gallery/photo-1769839272014-089cd3bbc274.avif', caption: 'Venture Startup Pitch Finals' },
+    { id: 'g6', url: '/templates/tech-and-innovation/gallery/photo-1771765856781-3adbac14d75b.avif', caption: 'Engineering Leaders Networking Lounge' },
   ],
 
   // Testimonials
@@ -228,60 +257,87 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
     {
       id: 't1',
       name: 'Maya Lin',
-      role: 'Festival Attendee & Indie Musician',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-      text: 'Soundwave Festival was hands down the best live music weekend of my life. The audio engineering on the main arena was crystal-clear and the crowd atmosphere was pure euphoria!'
+      role: 'VP of Engineering, CloudScale',
+      avatar: '/templates/tech-and-innovation/backgrounds/photo-1580894908361-967195033215.avif',
+      text: 'The technical depth across the AI and distributed systems tracks was unmatched. Our architecture team walked away with patterns we deployed the following week.',
     },
     {
       id: 't2',
       name: 'Marcus Vance',
-      role: 'Electronic Music Producer',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-      text: 'From fast wristband QR check-in to pristine stage production and incredible food stalls, every single detail was executed with absolute perfection. Can not wait for 2026!'
+      role: 'Principal Security Architect',
+      avatar: '/templates/tech-and-innovation/backgrounds/photo-1581091226033-d5c48150dbaa.avif',
+      text: 'From seamless QR badge check-in to deeply practical cybersecurity workshops, every session was signal without fluff.',
     },
     {
       id: 't3',
       name: 'Chloe Zhang',
-      role: 'Creative Arts Journalist',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
-      text: 'The lineup curation was unmatched—discovering new indie gems alongside monumental headline sets under the stars. The VIP pass was worth every single penny.'
-    }
-  ],
-
-  // Latest News
-  news: [
-    {
-      id: 'n1',
-      title: 'Full 2026 Stage Lineup & Set Times Announced',
-      date: 'July 15, 2026',
-      image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80',
-      summary: 'Explore the hour-by-hour schedules across all 3 festival stages and discover the official midnight surprise headliner.'
+      role: 'Founder & CTO, RoboGrid',
+      avatar: '/templates/tech-and-innovation/backgrounds/photo-1581092334651-ddf26d9a09d0.avif',
+      text: 'We met two strategic enterprise partners and our lead seed investor right in the Innovation Hall. Worth every minute.',
     },
-    {
-      id: 'n2',
-      title: 'Soundwave Expands Artisan Food Village with 20 Local Chefs',
-      date: 'July 28, 2026',
-      image: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=600&q=80',
-      summary: 'From slow-smoked Texas BBQ to vegan street tacos and craft cold brews, check out the complete gourmet food lineup.'
-    },
-    {
-      id: 'n3',
-      title: 'Eco-Friendly Festival: 100% Zero Single-Use Plastics',
-      date: 'August 02, 2026',
-      image: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=600&q=80',
-      summary: 'Learn about our comprehensive green initiatives, solar-powered stages, and free reusable stainless steel cups for all ticket holders.'
-    }
   ],
 
   // Sponsors
   sponsors: [
-    { name: 'Red Bull Music', tier: 'Title Partner', logoText: 'RED BULL SOUND' },
-    { name: 'Spotify Live', tier: 'Platinum', logoText: 'SPOTIFY' },
-    { name: 'Pioneer DJ', tier: 'Platinum', logoText: 'PIONEER DJ' },
-    { name: 'Roland Sound', tier: 'Gold', logoText: 'ROLAND' },
-    { name: 'Marshall Audio', tier: 'Gold', logoText: 'MARSHALL' },
-    { name: 'Austin Chronicle', tier: 'Media Partner', logoText: 'AUSTIN CHRONICLE' }
-  ]
+    { name: 'CloudCore', tier: 'Platinum', logoText: 'CLOUDCORE' },
+    { name: 'NeuralStack', tier: 'Platinum', logoText: 'NEURALSTACK' },
+    { name: 'CyberGrid', tier: 'Gold', logoText: 'CYBERGRID' },
+    { name: 'QuantumLake', tier: 'Gold', logoText: 'QUANTUMLAKE' },
+    { name: 'DevPulse', tier: 'Silver', logoText: 'DEVPULSE' },
+    { name: 'RoboForge', tier: 'Silver', logoText: 'ROBOFORGE' },
+  ],
+};
+
+// =============================================================================
+// SCROLL-TRIGGERED REVEAL ANIMATION
+// =============================================================================
+const TechReveal: React.FC<{
+  children: React.ReactNode;
+  variant?: 'up' | 'left' | 'right';
+  delayMs?: number;
+  className?: string;
+}> = ({ children, variant = 'up', delayMs = 0, className = '' }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const hiddenTransform =
+    variant === 'left'
+      ? '-translate-x-6'
+      : variant === 'right'
+        ? 'translate-x-6'
+        : 'translate-y-6';
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`transition-all duration-700 ease-out will-change-transform ${
+        visible ? 'opacity-100 translate-x-0 translate-y-0' : `opacity-0 ${hiddenTransform}`
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
 };
 
 // =============================================================================
@@ -293,7 +349,11 @@ export interface MusicFestivalProps {
   initialView?: string;
 }
 
-export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLivePreview = false, initialView = 'home' }) => {
+export const MusicFestival: React.FC<MusicFestivalProps> = ({
+  site = {},
+  isLivePreview = false,
+  initialView = 'home',
+}) => {
   const theme = site.themeConfig || {};
   const event = site.event || {};
 
@@ -301,46 +361,83 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
   let customConfig: any = {};
   try {
     if (theme.sectionsConfig) {
-      customConfig = typeof theme.sectionsConfig === 'string'
-        ? JSON.parse(theme.sectionsConfig)
-        : theme.sectionsConfig;
+      customConfig =
+        typeof theme.sectionsConfig === 'string'
+          ? JSON.parse(theme.sectionsConfig)
+          : theme.sectionsConfig;
     }
   } catch (e) {}
 
   // Merge values with defaults (skipping empty strings so defaults stay intact)
   const merged = mergeTemplateConfig(DEFAULT_MUSIC_FESTIVAL_CONFIG, theme, customConfig);
+  const rawPrimary = theme.primaryColor || customConfig.primaryColor;
+  const primaryColor =
+    rawPrimary && rawPrimary !== '#c026d3' ? rawPrimary : DEFAULT_MUSIC_FESTIVAL_CONFIG.primaryColor;
+
   const conf = {
     ...merged,
-    festivalName: site.name || customConfig.eventName || customConfig.festivalName || event.title || DEFAULT_MUSIC_FESTIVAL_CONFIG.festivalName,
-    heroHeading: theme.heroTitle || customConfig.heroTitle || site.name || customConfig.eventName || DEFAULT_MUSIC_FESTIVAL_CONFIG.festivalName,
-    festivalSubtitle: theme.heroSubtitle || customConfig.festivalSubtitle || event.tagline || DEFAULT_MUSIC_FESTIVAL_CONFIG.festivalSubtitle,
-    heroCtaText: theme.heroCtaText || customConfig.heroCtaText || 'Buy Tickets',
+    festivalName:
+      site.name ||
+      customConfig.eventName ||
+      customConfig.festivalName ||
+      event.title ||
+      DEFAULT_MUSIC_FESTIVAL_CONFIG.festivalName,
+    heroHeading:
+      theme.heroTitle ||
+      customConfig.heroTitle ||
+      site.name ||
+      customConfig.eventName ||
+      DEFAULT_MUSIC_FESTIVAL_CONFIG.festivalName,
+    festivalSubtitle:
+      theme.heroSubtitle ||
+      customConfig.festivalSubtitle ||
+      event.tagline ||
+      DEFAULT_MUSIC_FESTIVAL_CONFIG.festivalSubtitle,
+    heroCtaText: theme.heroCtaText || customConfig.heroCtaText || 'Get Tickets',
     secondaryCtaText: customConfig.secondaryCtaText || theme.secondaryCtaText || 'Explore Lineup',
-    aboutSubtitle: customConfig.aboutHeading || theme.aboutHeading || customConfig.aboutSubtitle || DEFAULT_MUSIC_FESTIVAL_CONFIG.aboutSubtitle,
-    aboutTitle: customConfig.aboutTitle || theme.aboutTitle || DEFAULT_MUSIC_FESTIVAL_CONFIG.aboutTitle,
-    aboutDescription: customConfig.aboutDescription || theme.aboutDescription || DEFAULT_MUSIC_FESTIVAL_CONFIG.aboutDescription,
+    aboutSubtitle:
+      customConfig.aboutHeading ||
+      theme.aboutHeading ||
+      customConfig.aboutSubtitle ||
+      DEFAULT_MUSIC_FESTIVAL_CONFIG.aboutSubtitle,
+    aboutTitle:
+      customConfig.aboutTitle || theme.aboutTitle || DEFAULT_MUSIC_FESTIVAL_CONFIG.aboutTitle,
+    aboutDescription:
+      customConfig.aboutDescription ||
+      theme.aboutDescription ||
+      DEFAULT_MUSIC_FESTIVAL_CONFIG.aboutDescription,
     aboutQuote: customConfig.aboutQuote || theme.aboutQuote || '',
     aboutQuoteAuthor: customConfig.aboutQuoteAuthor || theme.aboutQuoteAuthor || '',
     displayDates: customConfig.displayDates || DEFAULT_MUSIC_FESTIVAL_CONFIG.displayDates,
     venue: event.venueName || customConfig.venue || DEFAULT_MUSIC_FESTIVAL_CONFIG.venue,
-    venueAddress: event.venueAddress || customConfig.venueAddress || DEFAULT_MUSIC_FESTIVAL_CONFIG.venueAddress,
-    primaryColor: theme.primaryColor || customConfig.primaryColor || DEFAULT_MUSIC_FESTIVAL_CONFIG.primaryColor,
-    secondaryColor: theme.secondaryColor || customConfig.secondaryColor || DEFAULT_MUSIC_FESTIVAL_CONFIG.secondaryColor,
-    contactEmail: customConfig.contactEmail || theme.contactEmail || DEFAULT_MUSIC_FESTIVAL_CONFIG.contactEmail,
-    contactPhone: customConfig.contactPhone || theme.contactPhone || DEFAULT_MUSIC_FESTIVAL_CONFIG.contactPhone,
-    contactHeading: customConfig.contactHeading || theme.contactHeading || 'Contact Management',
-    contactSubheading: customConfig.contactSubheading || theme.contactSubheading || 'Have questions about accessibility, vendor spaces, or VIP packages? Drop us a line.',
+    venueAddress:
+      event.venueAddress || customConfig.venueAddress || DEFAULT_MUSIC_FESTIVAL_CONFIG.venueAddress,
+    primaryColor,
+    secondaryColor:
+      theme.secondaryColor ||
+      customConfig.secondaryColor ||
+      DEFAULT_MUSIC_FESTIVAL_CONFIG.secondaryColor,
+    contactEmail:
+      customConfig.contactEmail || theme.contactEmail || DEFAULT_MUSIC_FESTIVAL_CONFIG.contactEmail,
+    contactPhone:
+      customConfig.contactPhone || theme.contactPhone || DEFAULT_MUSIC_FESTIVAL_CONFIG.contactPhone,
+    contactHeading:
+      customConfig.contactHeading || theme.contactHeading || 'Connect With Summit Team',
+    contactSubheading:
+      customConfig.contactSubheading ||
+      theme.contactSubheading ||
+      'Questions on group engineering passes, sponsorships, or CFP submissions? Reach out below.',
     contactLocation: customConfig.contactLocation || theme.contactLocation || '',
   };
 
-  // State Management
-  const [currentView, setCurrentView] = useState<string>(initialView);
+  // State Management (One-Page Website)
+  void initialView;
   const [selectedArtist, setSelectedArtist] = useState<any>(null);
   const [activeDay, setActiveDay] = useState<string>('day1');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [speakerOffset, setSpeakerOffset] = useState(0);
   const ticketCardRef = useRef<HTMLDivElement>(null);
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
 
   // Registration Modal State
   const [regModalOpen, setRegModalOpen] = useState(false);
@@ -368,28 +465,19 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
   // Live Countdown State (targets saved event.startAt, falls back to conf.eventDate)
   const timeLeft = useEventCountdown(event.startAt || conf.eventDate, event.endAt);
 
-  // Navigate to View or Smooth Scroll
+  // Smooth Scroll Navigation (One-Page Website)
   const navigateTo = (view: string, targetId?: string) => {
     setMobileMenuOpen(false);
-    if (view === 'home' && targetId) {
-      if (currentView !== 'home') {
-        setCurrentView('home');
-        setTimeout(() => {
-          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      } else {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      setCurrentView(view);
+    const id = targetId || view;
+    if (!id || id === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const openArtistDetails = (artist: any) => {
     setSelectedArtist(artist);
-    setCurrentView('artist-detail');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const registrationLocked = isSiteRegistrationLocked(isLivePreview, site);
@@ -405,7 +493,8 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
     try {
       const slug = site.slug || 'music-festival';
       const matchedTier = (site.ticketTiers || []).find(
-        (t: any) => t.name?.toUpperCase() === selectedTier.toUpperCase() || t.id === selectedTier
+        (t: any) =>
+          t.name?.toUpperCase() === selectedTier.toUpperCase() || t.id === selectedTier
       );
       if (matchedTier) {
         const payRes = await api.post(`/sites/${slug}/pay/initiate`, {
@@ -429,7 +518,7 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
         attendeeName: regName,
         attendeeEmail: regEmail,
         attendeeOrg: `Phone: ${regPhone} | Qty: ${ticketQuantity}`,
-        ticketType: selectedTier
+        ticketType: selectedTier,
       });
       setTicketSuccess(res.data.data);
     } catch (err: any) {
@@ -466,9 +555,11 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
         phone: contactPhoneInput.trim(),
         email: contactEmail.trim(),
         subject: contactSubject.trim(),
-        message: contactMessage.trim()
+        message: contactMessage.trim(),
       });
-      setContactStatus(res.data?.message || 'Thank you! Your message has been received by festival management.');
+      setContactStatus(
+        res.data?.message || 'Thank you! Your inquiry has been received by the summit team.'
+      );
       setContactFirstName('');
       setContactLastName('');
       setContactPhoneInput('');
@@ -496,24 +587,31 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
     try {
       const targetSlug = site?.slug || 'music-festival';
       const res = await api.post(`/sites/${targetSlug}/newsletter`, {
-        email: newsletterEmail
+        email: newsletterEmail,
       });
-      setNewsletterStatus(res.data?.message || 'You are on the VIP festival updates list! Check your inbox soon.');
+      setNewsletterStatus(
+        res.data?.message || 'Subscribed! You will receive summit speaker & schedule updates.'
+      );
       setNewsletterEmail('');
     } catch (err: any) {
-      setNewsletterStatus(err.response?.data?.message || 'Subscription failed. Please check your email.');
+      setNewsletterStatus(
+        err.response?.data?.message || 'Subscription failed. Please check your email.'
+      );
     } finally {
       setNewsletterLoading(false);
       setTimeout(() => setNewsletterStatus(null), 6000);
     }
   };
 
-  // Organizer custom images
+  // Organizer custom images (with safe fallbacks to tech-and-innovation assets)
   const images = {
     heroBg: customConfig.images?.heroBg || theme.heroBannerUrl || DEFAULT_MUSIC_FESTIVAL_IMAGES.heroBg,
     heroSecondary: customConfig.images?.heroSecondary || DEFAULT_MUSIC_FESTIVAL_IMAGES.heroSecondary,
     introImg: customConfig.images?.introImg || DEFAULT_MUSIC_FESTIVAL_IMAGES.introImg,
-    ctaBanner: customConfig.images?.ctaBanner || customConfig.images?.heroSecondary || DEFAULT_MUSIC_FESTIVAL_IMAGES.ctaBanner,
+    ctaBanner:
+      customConfig.images?.ctaBanner ||
+      customConfig.images?.heroSecondary ||
+      DEFAULT_MUSIC_FESTIVAL_IMAGES.ctaBanner,
     features: [
       customConfig.images?.feature1 || DEFAULT_MUSIC_FESTIVAL_IMAGES.feature1,
       customConfig.images?.feature2 || DEFAULT_MUSIC_FESTIVAL_IMAGES.feature2,
@@ -532,144 +630,205 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
 
   // Connect organizer speakers from BuilderPage
   const organizerArtists = (site.speakers || []).map((s: any, idx: number) => ({
-    id: s.id || `artist-${idx}`,
+    id: s.id || `speaker-${idx}`,
     name: s.name,
-    genre: s.roleTitle || 'Live Performance',
-    stage: s.company || 'Main Arena',
-    bio: s.bio || `${s.name} performing live at ${conf.festivalName}.`,
-    image: s.avatarUrl || DEFAULT_MUSIC_FESTIVAL_CONFIG.artists[idx % DEFAULT_MUSIC_FESTIVAL_CONFIG.artists.length]?.image || DEFAULT_MUSIC_FESTIVAL_IMAGES.feature1,
-    socials: { twitter: '#', instagram: '#', spotify: '#' }
+    genre: s.roleTitle || 'Keynote Speaker',
+    stage: s.company || 'Main Stage',
+    bio: s.bio || `${s.name} speaking at ${conf.festivalName}.`,
+    image:
+      s.avatarUrl ||
+      DEFAULT_MUSIC_FESTIVAL_CONFIG.artists[idx % DEFAULT_MUSIC_FESTIVAL_CONFIG.artists.length]?.image ||
+      DEFAULT_MUSIC_FESTIVAL_IMAGES.feature1,
+    socials: { twitter: '#', instagram: '#', spotify: '#' },
   }));
-  const artistsList = organizerArtists.length > 0 ? organizerArtists : (conf.artists || DEFAULT_MUSIC_FESTIVAL_CONFIG.artists);
+  const artistsList =
+    organizerArtists.length > 0 ? organizerArtists : conf.artists || DEFAULT_MUSIC_FESTIVAL_CONFIG.artists;
 
   // Connect organizer sponsors from BuilderPage
   const organizerSponsors = (site.sponsors || []).map((sp: any) => ({
     name: sp.name,
     tier: sp.tier || 'Official Partner',
     logoText: sp.name.toUpperCase(),
-    logoUrl: sp.logoUrl
+    logoUrl: sp.logoUrl,
   }));
   const sponsorsList = organizerSponsors.length > 0 ? organizerSponsors : conf.sponsors;
 
   // Features list with dynamic text
+  const featureIcons = [Cpu, Cloud, ShieldCheck, Bot, Code2, Rocket];
   const featuresList = [
-    { num: '01', title: customConfig.feat1Title || theme.feat1Title || conf.features[0]?.title || 'World-Class Artists', desc: customConfig.feat1Desc || theme.feat1Desc || conf.features[0]?.desc || 'Global chart-toppers and breakthrough underground selectors.' },
-    { num: '02', title: customConfig.feat2Title || theme.feat2Title || conf.features[1]?.title || 'Live Music Experiences', desc: customConfig.feat2Desc || theme.feat2Desc || conf.features[1]?.desc || 'Concert-grade spatial sound rigs and synchronized LED light shows.' },
-    { num: '03', title: customConfig.feat3Title || theme.feat3Title || conf.features[2]?.title || 'Multiple Music Stages', desc: customConfig.feat3Desc || theme.feat3Desc || conf.features[2]?.desc || 'Three simultaneous stages featuring distinct sonic atmospheres.' },
-    { num: '04', title: customConfig.feat4Title || theme.feat4Title || conf.features[3]?.title || 'Food and Entertainment', desc: customConfig.feat4Desc || theme.feat4Desc || conf.features[3]?.desc || 'Award-winning local food trucks, craft beverage bars, and arcade tents.' },
-    { num: '05', title: customConfig.feat5Title || theme.feat5Title || conf.features[4]?.title || 'Meet Music Lovers', desc: customConfig.feat5Desc || theme.feat5Desc || conf.features[4]?.desc || 'Join a vibrant, welcoming family of music obsessives.' },
-    { num: '06', title: customConfig.feat6Title || theme.feat6Title || conf.features[5]?.title || 'Unforgettable Memories', desc: customConfig.feat6Desc || theme.feat6Desc || conf.features[5]?.desc || 'Sunset anthems, unforgettable encore singalongs, and festival memories.' },
+    {
+      num: '01',
+      title: customConfig.feat1Title || theme.feat1Title || conf.features[0]?.title || 'AI & Machine Learning',
+      desc: customConfig.feat1Desc || theme.feat1Desc || conf.features[0]?.desc || 'Production LLM architectures, agentic workflows, and applied intelligence.',
+      Icon: featureIcons[0],
+    },
+    {
+      num: '02',
+      title: customConfig.feat2Title || theme.feat2Title || conf.features[1]?.title || 'Cloud & Distributed Systems',
+      desc: customConfig.feat2Desc || theme.feat2Desc || conf.features[1]?.desc || 'Resilient multi-region infrastructure, Kubernetes, and edge compute.',
+      Icon: featureIcons[1],
+    },
+    {
+      num: '03',
+      title: customConfig.feat3Title || theme.feat3Title || conf.features[2]?.title || 'Cybersecurity & Zero Trust',
+      desc: customConfig.feat3Desc || theme.feat3Desc || conf.features[2]?.desc || 'AI-driven threat defense, cloud-native security, and SecOps automation.',
+      Icon: featureIcons[2],
+    },
+    {
+      num: '04',
+      title: customConfig.feat4Title || theme.feat4Title || conf.features[3]?.title || 'Robotics & Autonomous Tech',
+      desc: customConfig.feat4Desc || theme.feat4Desc || conf.features[3]?.desc || 'Live hardware showcases covering embodied AI and industrial automation.',
+      Icon: featureIcons[3],
+    },
+    {
+      num: '05',
+      title: customConfig.feat5Title || theme.feat5Title || conf.features[4]?.title || 'Software Craft & DevTools',
+      desc: customConfig.feat5Desc || theme.feat5Desc || conf.features[4]?.desc || 'Next-gen developer platforms, CI/CD velocity, and platform engineering.',
+      Icon: featureIcons[4],
+    },
+    {
+      num: '06',
+      title: customConfig.feat6Title || theme.feat6Title || conf.features[5]?.title || 'Startups & Digital Transformation',
+      desc: customConfig.feat6Desc || theme.feat6Desc || conf.features[5]?.desc || 'Founder playbooks, enterprise modernization, and venture pitch showcases.',
+      Icon: featureIcons[5],
+    },
   ];
 
-  const defaultFestivalDays = [
-    { key: 'day1', id: 'day1', label: 'Day 1 (Friday)', date: 'Aug 14', desc: 'Opening' },
-    { key: 'day2', id: 'day2', label: 'Day 2 (Saturday)', date: 'Aug 15', desc: 'Main Stage' },
-    { key: 'day3', id: 'day3', label: 'Day 3 (Sunday)', date: 'Aug 16', desc: 'Finale' },
+  const defaultTechDays = [
+    { key: 'day1', id: 'day1', label: 'Day 1', date: 'Sep 18, 2026', desc: 'AI & Cloud' },
+    { key: 'day2', id: 'day2', label: 'Day 2', date: 'Sep 19, 2026', desc: 'Engineering & Startups' },
+    { key: 'day3', id: 'day3', label: 'Day 3', date: 'Sep 20, 2026', desc: 'Security & Future' },
   ];
   const { dayTabs: scheduleDayTabs, scheduleMap: dynamicScheduleMap } = buildDynamicSchedule(
     site,
     conf.schedule || DEFAULT_MUSIC_FESTIVAL_CONFIG.schedule,
-    defaultFestivalDays
+    defaultTechDays
   );
-  const resolvedDay = dynamicScheduleMap[activeDay] ? activeDay : (scheduleDayTabs[0]?.key || 'day1');
+  const resolvedDay = dynamicScheduleMap[activeDay] ? activeDay : scheduleDayTabs[0]?.key || 'day1';
   const currentSchedule = dynamicScheduleMap[resolvedDay] || [];
+
   const galleryList = images.gallery.map((url: string, idx: number) => ({
     id: `g${idx + 1}`,
-    url: url,
-    caption: conf.gallery[idx]?.caption || `Festival Highlight Moment ${idx + 1}`
+    url,
+    caption: conf.gallery[idx]?.caption || `Tech & Innovation Highlight ${idx + 1}`,
   }));
-  const testimonials = conf.testimonials || DEFAULT_MUSIC_FESTIVAL_CONFIG.testimonials;
+
+  const visibleSpeakersCount = Math.min(3, artistsList.length);
+  const visibleSpeakers = Array.from({ length: visibleSpeakersCount }, (_, i) => {
+    return artistsList[(speakerOffset + i) % artistsList.length];
+  });
+
+  const platinumSponsors = sponsorsList.filter((s: any) => /title|platinum/i.test(s.tier || ''));
+  const goldSponsors = sponsorsList.filter((s: any) => /gold/i.test(s.tier || ''));
+  const silverSponsors = sponsorsList.filter(
+    (s: any) => !/title|platinum|gold/i.test(s.tier || '')
+  );
 
   return (
     <div
-      className="min-h-screen overflow-x-clip bg-[#070710] text-slate-100 font-sans selection:bg-fuchsia-600 selection:text-white"
+      className="min-h-screen overflow-x-clip bg-white text-[#181B2C] antialiased selection:bg-[#3D52FF] selection:text-white"
       style={{
-        fontFamily: "'Mulish', -apple-system, BlinkMacSystemFont, sans-serif"
+        fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif",
       }}
     >
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+      `}</style>
+
       {/* =================================================================== */}
-      {/* 2. NAVBAR (Sticky & Responsive)                                     */}
+      {/* 1. STICKY NAVBAR (Clean Light Bar + Blue Pill CTA)                  */}
       {/* =================================================================== */}
-      <header className="sticky top-0 z-40 bg-[#070710]/95 backdrop-blur-md border-b border-white/10 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          {/* Left: Music Festival Logo & Event Name */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+          {/* Left: Brand */}
           <button
             onClick={() => navigateTo('home')}
-            className="flex items-center space-x-3 group text-left"
+            className="flex items-center space-x-3 group text-left shrink-0"
           >
             {theme.logoUrl ? (
-              <img src={theme.logoUrl} alt={conf.festivalName} className="h-11 max-w-[170px] object-contain rounded-xl" />
+              <img
+                src={theme.logoUrl}
+                alt={conf.festivalName}
+                className="h-10 max-w-[160px] object-contain rounded-lg"
+              />
             ) : (
               <div
-                className="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-fuchsia-600/30 group-hover:scale-105 transition-transform"
-                style={{
-                  background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #7928ca 100%)`
-                }}
+                className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform"
+                style={{ backgroundColor: conf.primaryColor }}
               >
-                <Music className="w-6 h-6" />
+                <Cpu className="w-5 h-5" />
               </div>
             )}
             <div className="flex flex-col">
-              <span
-                className="font-black text-base sm:text-lg tracking-tight text-white leading-tight uppercase"
-                style={{ fontFamily: "'Poppins', sans-serif" }}
-              >
+              <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#181B2C] leading-tight">
                 {conf.festivalName}
               </span>
-              <span className="text-[10px] font-extrabold tracking-widest text-fuchsia-400 uppercase">
-                Music Festival 2026
+              <span
+                className="text-[10px] font-bold tracking-widest uppercase"
+                style={{ color: conf.primaryColor }}
+              >
+                Tech &amp; Innovation
               </span>
             </div>
           </button>
 
-          {/* Center Navigation Links (Only the 5 required links) */}
-          <nav className="hidden md:flex items-center space-x-8 text-sm font-bold uppercase tracking-wider text-slate-300">
+          {/* Center Navigation Links */}
+          <nav className="hidden lg:flex items-center space-x-7 text-sm font-medium text-[#5A6075]">
             <button
               onClick={() => navigateTo('home')}
-              className={`hover:text-fuchsia-400 transition ${currentView === 'home' ? 'text-fuchsia-400' : ''}`}
+              className="hover:text-[#181B2C] transition-colors"
+              style={{ color: conf.primaryColor, fontWeight: 600 }}
             >
               Home
             </button>
             <button
               onClick={() => navigateTo('home', 'about')}
-              className="hover:text-fuchsia-400 transition"
+              className="hover:text-[#181B2C] transition-colors"
             >
               About
             </button>
             <button
-              onClick={() => navigateTo('home', 'schedules')}
-              className="hover:text-fuchsia-400 transition"
-            >
-              Schedules
-            </button>
-            <button
               onClick={() => navigateTo('home', 'speakers')}
-              className="hover:text-fuchsia-400 transition"
+              className="hover:text-[#181B2C] transition-colors"
             >
               Speakers
             </button>
             <button
+              onClick={() => navigateTo('home', 'schedules')}
+              className="hover:text-[#181B2C] transition-colors"
+            >
+              Schedule
+            </button>
+            <button
+              onClick={() => navigateTo('home', 'tickets')}
+              className="hover:text-[#181B2C] transition-colors"
+            >
+              Tickets
+            </button>
+            <button
               onClick={() => navigateTo('home', 'sponsors')}
-              className="hover:text-fuchsia-400 transition"
+              className="hover:text-[#181B2C] transition-colors"
             >
               Sponsors
             </button>
-            <Link to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'} className="text-orange-400 hover:text-orange-300 transition">
+            <Link
+              to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
+              className="font-semibold hover:opacity-80 transition-opacity"
+              style={{ color: conf.primaryColor }}
+            >
               Find My Ticket
             </Link>
           </nav>
 
-          {/* Top-Right: Prominent REGISTER NOW Button */}
-          <div className="hidden md:flex items-center space-x-4">
+          {/* Top-Right CTA */}
+          <div className="hidden lg:flex items-center space-x-3 shrink-0">
             <button
               onClick={() => {
                 setSelectedTier('PREMIUM');
                 setRegModalOpen(true);
               }}
-              style={{
-                background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #ea580c 100%)`
-              }}
-              className="px-6 py-3 rounded-full text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-fuchsia-600/30 hover:scale-105 active:scale-95 transition-all"
+              style={{ backgroundColor: conf.primaryColor }}
+              className="px-6 py-2.5 rounded-full text-white text-xs font-semibold tracking-wide shadow-sm hover:opacity-90 active:scale-95 transition-all"
             >
               Register Now
             </button>
@@ -678,682 +837,726 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
           {/* Mobile Hamburger Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-slate-300 hover:bg-white/10 transition"
+            className="lg:hidden p-2 rounded-xl text-[#181B2C] hover:bg-slate-100 transition"
             aria-label="Toggle Navigation"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6 text-fuchsia-400" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#0d0d18] border-b border-white/10 px-6 py-6 space-y-4 animate-fadeIn">
-            <nav className="flex flex-col space-y-3 text-sm font-bold uppercase tracking-wider text-slate-200">
-              <button
-                onClick={() => navigateTo('home')}
-                className="text-left py-2 hover:text-fuchsia-400 border-b border-white/5"
-              >
-                Home
-              </button>
-              <button
-                onClick={() => navigateTo('home', 'about')}
-                className="text-left py-2 hover:text-fuchsia-400 border-b border-white/5"
-              >
-                About
-              </button>
-              <button
-                onClick={() => navigateTo('home', 'schedules')}
-                className="text-left py-2 hover:text-fuchsia-400 border-b border-white/5"
-              >
-                Schedules
-              </button>
-              <button
-                onClick={() => navigateTo('home', 'speakers')}
-                className="text-left py-2 hover:text-fuchsia-400 border-b border-white/5"
-              >
-                Speakers / Artists
-              </button>
-              <button
-                onClick={() => navigateTo('home', 'sponsors')}
-                className="text-left py-2 hover:text-fuchsia-400 border-b border-white/5"
-              >
-                Sponsors
-              </button>
+          <div className="lg:hidden bg-white border-b border-slate-200 px-6 py-5 space-y-4">
+            <nav className="flex flex-col space-y-3 text-sm font-semibold text-[#181B2C]">
+              <button onClick={() => navigateTo('home')} className="text-left py-1.5 border-b border-slate-100">Home</button>
+              <button onClick={() => navigateTo('home', 'about')} className="text-left py-1.5 border-b border-slate-100">About</button>
+              <button onClick={() => navigateTo('home', 'speakers')} className="text-left py-1.5 border-b border-slate-100">Speakers</button>
+              <button onClick={() => navigateTo('home', 'schedules')} className="text-left py-1.5 border-b border-slate-100">Schedule</button>
+              <button onClick={() => navigateTo('home', 'tickets')} className="text-left py-1.5 border-b border-slate-100">Tickets</button>
+              <button onClick={() => navigateTo('home', 'sponsors')} className="text-left py-1.5 border-b border-slate-100">Sponsors</button>
               <Link
                 to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-left py-2 text-orange-400 hover:text-orange-300 border-b border-white/5"
+                className="text-left py-1.5 border-b border-slate-100"
+                style={{ color: conf.primaryColor }}
               >
                 Find My Ticket
               </Link>
             </nav>
-            <div className="pt-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setSelectedTier('PREMIUM');
-                  setRegModalOpen(true);
-                }}
-                style={{
-                  background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #ea580c 100%)`
-                }}
-                className="w-full py-3.5 rounded-full text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-fuchsia-600/30"
-              >
-                Register Now
-              </button>
-            </div>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setSelectedTier('PREMIUM');
+                setRegModalOpen(true);
+              }}
+              style={{ backgroundColor: conf.primaryColor }}
+              className="w-full py-3 rounded-full text-white text-xs font-semibold uppercase tracking-wider"
+            >
+              Register Now
+            </button>
           </div>
         )}
       </header>
 
       {/* =================================================================== */}
-      {/* CONDITIONAL VIEW RENDERING: HOME VIEW (ALL 14 SECTIONS)             */}
+      {/* ONE-PAGE TECH & INNOVATION SUMMIT                                   */}
       {/* =================================================================== */}
-      {currentView === 'home' && (
-        <main>
+      <main>
           {/* ================================================================= */}
-          {/* 3. HERO SECTION (High Energy Concert Background)                  */}
+          {/* 2. HERO SECTION (Creative Pill Image Collage + Bold Blue Title)   */}
           {/* ================================================================= */}
-          <section id="home" className="relative min-h-[700px] lg:min-h-[780px] flex items-center justify-center overflow-hidden">
-            {/* Background Image with Dark Contrast Overlay */}
-            <div className="absolute inset-0 z-0">
-              <img
-                src={images.heroBg}
-                alt="Music Festival Crowd Concert"
-                className="w-full h-full object-cover object-center scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070710] via-[#070710]/80 to-[#070710]/60" />
-              <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#070710]/40 to-[#070710]/95" />
-            </div>
+          <section id="home" className="bg-white py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+              {/* Left Column: Rounded Pill / Capsule Image Collage */}
+              <TechReveal variant="left" className="lg:col-span-5">
+                <div className="relative flex items-center justify-center gap-4 sm:gap-5 max-w-md mx-auto">
+                  {/* Primary Tall Pill Image */}
+                  <div className="w-[58%] aspect-[3/4.6] rounded-full overflow-hidden border border-slate-200 shadow-lg bg-slate-900">
+                    <img
+                      src={images.heroBg}
+                      alt={conf.heroHeading}
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
 
-            {/* Content Container */}
-            <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center flex flex-col items-center">
-              {/* Main Headline */}
-              <h1
-                className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.05] text-white uppercase drop-shadow-lg break-words"
-                style={{ fontFamily: "'Poppins', sans-serif" }}
-              >
-                {conf.heroHeading}
-              </h1>
-
-              {/* Subtitle */}
-              <p className="mt-5 text-base sm:text-xl text-slate-300 max-w-2xl font-medium leading-relaxed">
-                {conf.festivalSubtitle}
-              </p>
-
-              {/* Dates & Location */}
-              <div className="mt-8 flex flex-wrap justify-center items-center gap-4 text-xs sm:text-sm font-bold">
-                <div className="flex items-center space-x-2 px-5 py-2.5 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-slate-200">
-                  <Calendar className="w-4 h-4 text-fuchsia-400" />
-                  <span>{conf.displayDates}</span>
-                </div>
-                <div className="flex items-center space-x-2 px-5 py-2.5 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-slate-200">
-                  <MapPin className="w-4 h-4 text-orange-400" />
-                  <span>{conf.venue}</span>
-                </div>
-              </div>
-
-              {/* Live Countdown Timer */}
-              <div className="mt-10 p-4 sm:p-6 rounded-3xl bg-black/70 border border-fuchsia-500/30 backdrop-blur-md max-w-xl w-full shadow-2xl shadow-fuchsia-950/50">
-                {timeLeft.status === 'LIVE' ? (
-                  <div className="py-2 text-center">
-                    <span className="inline-flex items-center space-x-2 text-base sm:text-xl font-black uppercase tracking-widest text-emerald-400">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>Event Is Live</span>
-                    </span>
-                  </div>
-                ) : timeLeft.status === 'ENDED' ? (
-                  <div className="py-2 text-center">
-                    <span className="text-base sm:text-xl font-black uppercase tracking-widest text-slate-300">
-                      Event Has Ended
-                    </span>
-                  </div>
-                ) : (
-                <div className="grid grid-cols-4 gap-2 sm:gap-4 text-center">
-                  <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                    <span className="block text-2xl sm:text-4xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      {String(timeLeft.days).padStart(2, '0')}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-fuchsia-400">Days</span>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                    <span className="block text-2xl sm:text-4xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      {String(timeLeft.hours).padStart(2, '0')}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-fuchsia-400">Hours</span>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                    <span className="block text-2xl sm:text-4xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      {String(timeLeft.minutes).padStart(2, '0')}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-fuchsia-400">Mins</span>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                    <span className="block text-2xl sm:text-4xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      {String(timeLeft.seconds).padStart(2, '0')}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-orange-400">Secs</span>
+                  {/* Secondary Smaller Capsule + Sparkle Accent */}
+                  <div className="w-[38%] flex flex-col items-center gap-4 pt-8">
+                    <div
+                      className="w-10 h-10 flex items-center justify-center"
+                      style={{ color: conf.primaryColor }}
+                      aria-hidden="true"
+                    >
+                      <Sparkles className="w-8 h-8" />
+                    </div>
+                    <div className="w-full aspect-[3/4.4] rounded-full overflow-hidden border border-slate-200 shadow-md bg-slate-900">
+                      <img
+                        src={images.heroSecondary}
+                        alt="Tech Innovation Showcase"
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
                   </div>
                 </div>
-                )}
-              </div>
+              </TechReveal>
 
-              {/* Action Buttons */}
-              <div className="mt-10 flex flex-wrap justify-center items-center gap-4">
-                <button
-                  onClick={() => {
-                    setSelectedTier('PREMIUM');
-                    setRegModalOpen(true);
-                  }}
-                  style={{
-                    background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #ea580c 100%)`
-                  }}
-                  className="inline-flex items-center space-x-2 px-8 py-4 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider text-white shadow-xl shadow-fuchsia-600/40 hover:scale-105 active:scale-95 transition-all"
+              {/* Right Column: Hero Title, Subtitle, Metrics & Speaker Avatars */}
+              <TechReveal variant="right" className="lg:col-span-7 space-y-6">
+                <h1
+                  className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold tracking-tight leading-[1.06] break-words"
+                  style={{ color: conf.primaryColor }}
                 >
-                  <Ticket className="w-4 h-4" />
-                  <span>{conf.heroCtaText}</span>
-                </button>
-                <button
-                  onClick={() => navigateTo('home', 'speakers')}
-                  className="px-8 py-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md transition hover:scale-105"
-                >
-                  {conf.secondaryCtaText}
-                </button>
-              </div>
+                  {conf.heroHeading}
+                </h1>
+
+                <p className="text-base sm:text-lg text-[#5A6075] max-w-xl leading-relaxed">
+                  {conf.festivalSubtitle}
+                </p>
+
+                {/* 3 Bold Metric Columns */}
+                <div className="grid grid-cols-3 gap-6 max-w-lg pt-2">
+                  {[
+                    { val: conf.stat1Val, label: conf.stat1Label },
+                    { val: conf.stat2Val, label: conf.stat2Label },
+                    { val: conf.stat3Val, label: conf.stat3Label },
+                  ].map((st, idx) => (
+                    <div key={idx} className="flex items-baseline gap-2.5">
+                      <span className="text-3xl sm:text-4xl font-bold text-[#181B2C] leading-none">
+                        {st.val}
+                      </span>
+                      <span className="text-xs text-[#5A6075] font-medium leading-tight">
+                        {st.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Overlapping Speaker Avatar Stack + CTA Link */}
+                <div className="flex flex-wrap items-center gap-5 pt-2">
+                  <div className="flex items-center">
+                    <div className="flex -space-x-2.5">
+                      {artistsList.slice(0, 3).map((sp: any, i: number) => (
+                        <img
+                          key={sp.id || i}
+                          src={sp.image}
+                          alt={sp.name}
+                          className="w-10 h-10 rounded-full object-cover ring-2 ring-white bg-slate-200"
+                        />
+                      ))}
+                    </div>
+                    <button
+                      onClick={() => navigateTo('home', 'speakers')}
+                      className="ml-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#181B2C] hover:opacity-75 transition"
+                    >
+                      <span>Meet Speakers</span>
+                      <ArrowUpRight className="w-4 h-4" style={{ color: conf.primaryColor }} />
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => {
+                        setSelectedTier('PREMIUM');
+                        setRegModalOpen(true);
+                      }}
+                      style={{ backgroundColor: conf.primaryColor }}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white text-xs font-semibold shadow-sm hover:opacity-90 transition"
+                    >
+                      <Ticket className="w-3.5 h-3.5" />
+                      <span>{conf.heroCtaText}</span>
+                    </button>
+                    <button
+                      onClick={() => navigateTo('home', 'schedules')}
+                      className="px-6 py-3 rounded-full border border-slate-300 text-[#181B2C] text-xs font-semibold hover:bg-slate-50 transition"
+                    >
+                      {conf.secondaryCtaText}
+                    </button>
+                  </div>
+                </div>
+              </TechReveal>
             </div>
           </section>
 
           {/* ================================================================= */}
-          {/* 4. ABOUT THE FESTIVAL (Two-Column Layout)                          */}
+          {/* 3. ABOUT THE SUMMIT (Left Rounded Image + Right Details)          */}
           {/* ================================================================= */}
-          <section id="about" className="py-24 px-6 bg-[#0c0c16] border-y border-white/5">
+          <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F8F9FC] border-y border-slate-100">
             <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              {/* Left Column: Photograph */}
-              <div className="lg:col-span-6 relative group">
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/10 aspect-[4/3]">
+              {/* Left Column: Rounded-2xl Photograph */}
+              <TechReveal variant="left" className="lg:col-span-5">
+                <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-900 aspect-[4/4.3]">
                   <img
                     src={images.introImg}
-                    alt="Live Stage Concert Guitarist"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    alt={conf.aboutTitle}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 flex justify-between items-center text-xs text-white">
-                    <span className="font-bold uppercase tracking-wider text-fuchsia-400">Austin, Texas</span>
-                    <span className="font-mono text-slate-300">3 Stages &bull; 50+ Acts</span>
-                  </div>
                 </div>
-              </div>
+              </TechReveal>
 
-              {/* Right Column: Narrative */}
-              <div className="lg:col-span-6 space-y-6">
-                <span className="text-xs font-black uppercase tracking-widest text-fuchsia-400 bg-fuchsia-950/70 border border-fuchsia-500/30 px-3.5 py-1.5 rounded-full inline-block">
-                  {conf.aboutSubtitle}
-                </span>
+              {/* Right Column: Narrative, Date & Venue, Buttons */}
+              <TechReveal variant="right" className="lg:col-span-7 space-y-6">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075]">
+                  <span className="w-5 h-px bg-slate-400" />
+                  <span>{conf.aboutSubtitle}</span>
+                </div>
 
-                <h2
-                  className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight uppercase"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  {conf.aboutTitle}
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12] text-[#181B2C]">
+                  <span className="block">{conf.aboutTitle.split(' ').slice(0, 2).join(' ')}</span>
+                  <span style={{ color: conf.primaryColor }}>
+                    {conf.aboutTitle.split(' ').slice(2).join(' ') || 'Digital Frontier'}
+                  </span>
                 </h2>
 
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-[#5A6075] leading-relaxed">
                   {conf.aboutDescription}
                 </p>
 
                 {conf.aboutQuote && (
-                  <div className="p-4 rounded-2xl bg-white/5 border-l-4 border-fuchsia-500 space-y-1.5">
-                    <p className="italic text-sm text-slate-100 leading-relaxed">{conf.aboutQuote}</p>
+                  <div
+                    className="p-4 rounded-xl bg-white border-l-4 shadow-sm space-y-1"
+                    style={{ borderColor: conf.primaryColor }}
+                  >
+                    <p className="italic text-sm text-[#181B2C]">{conf.aboutQuote}</p>
                     {conf.aboutQuoteAuthor && (
-                      <div className="text-xs font-bold text-fuchsia-400 uppercase tracking-wider">
+                      <div className="text-xs font-semibold" style={{ color: conf.primaryColor }}>
                         {conf.aboutQuoteAuthor}
                       </div>
                     )}
                   </div>
                 )}
 
-                {/* 4 Key Metric Counters */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                  {[
-                    { val: conf.stat1Val, label: conf.stat1Label },
-                    { val: conf.stat2Val, label: conf.stat2Label },
-                    { val: conf.stat3Val, label: conf.stat3Label },
-                    { val: conf.stat4Val, label: conf.stat4Label },
-                  ].map((st, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-white/5 border border-white/10">
-                      <div className="text-xl font-black text-white">{st.val}</div>
-                      <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mt-0.5">{st.label}</div>
+                {/* 3-Point Checklist */}
+                <div className="space-y-2.5">
+                  {[conf.check1, conf.check2, conf.check3].map((chk, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 text-sm text-[#181B2C]">
+                      <CheckCircle className="w-4 h-4 shrink-0 mt-0.5" style={{ color: conf.primaryColor }} />
+                      <span>{chk}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* 3-Point Checklist */}
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-start space-x-3">
-                    <div className="w-5 h-5 rounded-full bg-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5" />
-                    </div>
-                    <span className="text-sm text-slate-200">{conf.check1}</span>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-5 h-5 rounded-full bg-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5" />
-                    </div>
-                    <span className="text-sm text-slate-200">{conf.check2}</span>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-5 h-5 rounded-full bg-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5" />
-                    </div>
-                    <span className="text-sm text-slate-200">{conf.check3}</span>
-                  </div>
-                </div>
-
-                <div className="pt-4">
-                  <button
-                    onClick={() => navigateTo('event-details')}
-                    className="inline-flex items-center space-x-2 px-7 py-3 rounded-full bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-fuchsia-600/30 transition hover:scale-105"
-                  >
-                    <span>Discover More</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* 5. WHY ATTEND (6 Numbered Feature Cards 01-06)                    */}
-          {/* ================================================================= */}
-          <section className="py-24 px-6 bg-[#070710]">
-            <div className="max-w-6xl mx-auto space-y-16">
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-fuchsia-400 bg-fuchsia-950/70 border border-fuchsia-500/30 px-3.5 py-1 rounded-full">
-                  Festival Highlights
-                </span>
-                <h2
-                  className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  Why You Can't Miss This
-                </h2>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  Carefully engineered stages, electrifying performances, and immersive festival energy designed for lifelong memories.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {featuresList.map((f: any, idx: number) => (
-                  <div
-                    key={idx}
-                    className="p-8 rounded-3xl bg-[#0f0f1c] border border-white/5 hover:border-fuchsia-500/50 hover:bg-[#141426] transition-all duration-300 relative group flex flex-col justify-between"
-                  >
-                    <div>
-                      {/* Number Badge */}
-                      <div className="flex items-center justify-between mb-6">
-                        <span
-                          className="text-3xl font-black text-fuchsia-500"
-                          style={{ fontFamily: "'Poppins', sans-serif" }}
-                        >
-                          {f.num}
-                        </span>
-                        <div className="w-10 h-10 rounded-2xl bg-white/5 text-fuchsia-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <Music className="w-5 h-5" />
-                        </div>
-                      </div>
-
-                      <h3
-                        className="text-xl font-bold text-white mb-2"
-                        style={{ fontFamily: "'Poppins', sans-serif" }}
-                      >
-                        {f.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
-                        {f.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* 6. ARTIST LINEUP (Meet the Artists Grid)                          */}
-          {/* ================================================================= */}
-          <section id="speakers" className="py-24 px-6 bg-[#0c0c16] border-y border-white/5">
-            <div className="max-w-6xl mx-auto space-y-16">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <span className="text-xs font-black uppercase tracking-widest text-fuchsia-400 bg-fuchsia-950/70 border border-fuchsia-500/30 px-3.5 py-1 rounded-full">
-                    World-Class Talent
-                  </span>
-                  <h2
-                    className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase mt-2"
-                    style={{ fontFamily: "'Poppins', sans-serif" }}
-                  >
-                    Meet the Artists
-                  </h2>
-                </div>
-                <button
-                  onClick={() => navigateTo('artists')}
-                  className="inline-flex items-center space-x-1.5 px-6 py-2.5 rounded-full border border-fuchsia-500/40 text-xs font-bold text-fuchsia-300 hover:bg-fuchsia-500/10 transition self-start sm:self-auto uppercase tracking-wider"
-                >
-                  <span>View All Artists</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              {/* 4 Featured Artist Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {artistsList.slice(0, 4).map((artist: any) => (
-                  <div
-                    key={artist.id}
-                    onClick={() => openArtistDetails(artist)}
-                    className="group relative rounded-3xl overflow-hidden bg-[#111122] border border-white/5 hover:border-fuchsia-500 transition-all duration-300 cursor-pointer flex flex-col justify-between"
-                  >
-                    {/* Artist Image */}
-                    <div className="relative aspect-square overflow-hidden">
-                      <img
-                        src={artist.image}
-                        alt={artist.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#111122] via-transparent to-transparent opacity-80" />
-
-                      {/* Social Icons (Hover Reveal) */}
-                      <div className="absolute top-3 right-3 flex flex-col space-y-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <span className="w-7 h-7 rounded-full bg-black/70 backdrop-blur-md flex items-center justify-center text-white hover:text-fuchsia-400">
-                          <Instagram className="w-3.5 h-3.5" />
-                        </span>
-                        <span className="w-7 h-7 rounded-full bg-black/70 backdrop-blur-md flex items-center justify-center text-white hover:text-fuchsia-400">
-                          <Twitter className="w-3.5 h-3.5" />
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Artist Meta */}
-                    <div className="p-5 text-center">
-                      <h3
-                        className="font-bold text-lg text-white group-hover:text-fuchsia-400 transition"
-                        style={{ fontFamily: "'Poppins', sans-serif" }}
-                      >
-                        {artist.name}
-                      </h3>
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-orange-400 mt-1">
-                        {artist.genre}
-                      </p>
-                      <span className="text-[11px] text-slate-400 mt-1 block">
-                        {artist.stage}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* 7. EVENT SCHEDULE (Interactive Multi-Day Timeline)                */}
-          {/* ================================================================= */}
-          <section id="schedules" className="py-24 px-6 bg-[#070710]">
-            <div className="max-w-5xl mx-auto space-y-12">
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-fuchsia-400 bg-fuchsia-950/70 border border-fuchsia-500/30 px-3.5 py-1 rounded-full">
-                  Timeline & Stages
-                </span>
-                <h2
-                  className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  Performance Schedule
-                </h2>
-                <p className="text-sm text-slate-400">
-                  Select a festival day to view artist performance slots, stage assignments, and special encore showcases.
-                </p>
-              </div>
-
-              {/* Day Tabs */}
-              <div className="flex flex-wrap justify-center gap-3">
-                {scheduleDayTabs.map((tab) => (
-                  <button
-                    key={tab.key}
-                    onClick={() => setActiveDay(tab.key)}
-                    className={`px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex flex-col items-center min-w-[120px] ${
-                      resolvedDay === tab.key
-                        ? 'bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-lg shadow-fuchsia-900/40'
-                        : 'bg-white/5 text-slate-400 hover:bg-white/10'
-                    }`}
-                  >
-                    <span>{tab.label}</span>
-                    <span className="text-[10px] opacity-75">{tab.date}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Performance Rows */}
-              <div className="space-y-4">
-                {currentSchedule.map((item: any) => (
-                  <div
-                    key={item.id}
-                    className={`p-5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                      item.isBreak
-                        ? 'bg-amber-950/20 border-amber-600/30'
-                        : 'bg-[#0f0f1c] border-white/5 hover:border-fuchsia-500/40'
-                    }`}
-                  >
-                    <div className="flex items-center space-x-4">
-                      {/* Time Slot Badge */}
-                      <div className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white/5 text-fuchsia-400 font-mono text-xs font-bold shrink-0">
-                        <Clock className="w-3.5 h-3.5" />
-                        <span>{item.time}</span>
-                      </div>
-
-                      {/* Performance Details */}
-                      <div>
-                        <h4
-                          className="text-base font-bold text-white"
-                          style={{ fontFamily: "'Poppins', sans-serif" }}
-                        >
-                          {item.artist}
-                        </h4>
-                        <span className="text-xs text-slate-400">{item.genre}</span>
-                      </div>
-                    </div>
-
-                    {/* Stage Badge */}
-                    <div className="flex items-center space-x-3 self-end sm:self-auto">
-                      <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-fuchsia-950/60 text-fuchsia-300 border border-fuchsia-500/30">
-                        {item.stage}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="text-center pt-4">
-                <button
-                  onClick={() => navigateTo('schedule')}
-                  className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-fuchsia-400 hover:text-fuchsia-300"
-                >
-                  <span>Explore Full Multi-Stage Timetable</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* 8. TICKET PACKAGES (Standard, Premium, VIP)                       */}
-          {/* ================================================================= */}
-          <section id="tickets" className="py-24 px-6 bg-[#0c0c16] border-y border-white/5">
-            <div className="max-w-6xl mx-auto space-y-16">
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-fuchsia-400 bg-fuchsia-950/70 border border-fuchsia-500/30 px-3.5 py-1 rounded-full">
-                  Delegate Passes
-                </span>
-                <h2
-                  className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  Ticket Packages
-                </h2>
-                <p className="text-sm text-slate-400">
-                  Select your festival access level. All tickets include digital mobile barcode passes and re-entry privileges.
-                </p>
-              </div>
-
-              {/* 3 Ticket Pricing Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {/* Standard Pass */}
-                <div className="p-8 rounded-3xl bg-[#0f0f1c] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-all">
+                {/* Date & Venue Metadata Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-3 border-t border-slate-200">
                   <div>
-                    <h3 className="font-bold text-lg text-white uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      {conf.tier1Name}
-                    </h3>
-                    <div className="mt-4 flex items-baseline">
-                      <span className="text-5xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                        {conf.tier1Price}
-                      </span>
-                      <span className="text-xs text-slate-400 ml-2">/ 3-day pass</span>
-                    </div>
-
-                    <ul className="mt-8 space-y-3 text-xs text-slate-300">
-                      {conf.tier1Perks.split(',').map((perk: string, idx: number) => (
-                        <li key={idx} className="flex items-center space-x-2.5">
-                          <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                          <span>{perk.trim()}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="text-sm font-bold text-[#181B2C]">{conf.displayDates}</div>
+                    <div className="text-xs text-[#5A6075] mt-0.5">09:00 AM – 06:00 PM</div>
                   </div>
-
-                  <button
-                    onClick={() => {
-                      setSelectedTier('STANDARD');
-                      setRegModalOpen(true);
-                    }}
-                    className="w-full mt-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider transition"
-                  >
-                    Buy Standard Pass
-                  </button>
+                  <div>
+                    <div className="text-sm font-bold text-[#181B2C]">Location</div>
+                    <div className="text-xs text-[#5A6075] mt-0.5">{conf.venue}</div>
+                  </div>
                 </div>
 
-                {/* Premium Pass (Highlighted / Recommended) */}
-                <div className="p-8 rounded-3xl bg-gradient-to-b from-[#190d2e] to-[#120824] border-2 border-fuchsia-500 shadow-2xl shadow-fuchsia-950/60 flex flex-col justify-between relative transform md:-translate-y-2">
-                  <span className="absolute -top-3.5 right-6 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600 to-orange-500 text-white shadow-md">
-                    Recommended
-                  </span>
-
-                  <div>
-                    <h3 className="font-bold text-lg text-white uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      {conf.tier2Name}
-                    </h3>
-                    <div className="mt-4 flex items-baseline">
-                      <span className="text-5xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                        {conf.tier2Price}
-                      </span>
-                      <span className="text-xs text-fuchsia-300 ml-2">/ 3-day pass</span>
-                    </div>
-
-                    <ul className="mt-8 space-y-3 text-xs text-slate-200">
-                      {conf.tier2Perks.split(',').map((perk: string, idx: number) => (
-                        <li key={idx} className="flex items-center space-x-2.5">
-                          <CheckCircle className="w-4 h-4 text-fuchsia-400 shrink-0" />
-                          <span>{perk.trim()}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     onClick={() => {
                       setSelectedTier('PREMIUM');
                       setRegModalOpen(true);
                     }}
-                    style={{
-                      background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #ea580c 100%)`
-                    }}
-                    className="w-full mt-8 py-3.5 rounded-full text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-fuchsia-600/40 hover:scale-105 active:scale-95 transition-all"
+                    style={{ backgroundColor: conf.primaryColor }}
+                    className="px-7 py-3 rounded-full text-white text-xs font-semibold shadow-sm hover:opacity-90 transition"
                   >
-                    Buy Premium Pass
+                    Get Tickets
                   </button>
-                </div>
-
-                {/* VIP Backstage */}
-                <div className="p-8 rounded-3xl bg-[#0f0f1c] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-all">
-                  <div>
-                    <h3 className="font-bold text-lg text-white uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      {conf.tier3Name}
-                    </h3>
-                    <div className="mt-4 flex items-baseline">
-                      <span className="text-5xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                        {conf.tier3Price}
-                      </span>
-                      <span className="text-xs text-slate-400 ml-2">/ VIP all-access</span>
-                    </div>
-
-                    <ul className="mt-8 space-y-3 text-xs text-slate-300">
-                      {conf.tier3Perks.split(',').map((perk: string, idx: number) => (
-                        <li key={idx} className="flex items-center space-x-2.5">
-                          <CheckCircle className="w-4 h-4 text-orange-400 shrink-0" />
-                          <span>{perk.trim()}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
                   <button
-                    onClick={() => {
-                      setSelectedTier('VIP');
-                      setRegModalOpen(true);
-                    }}
-                    className="w-full mt-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider transition"
+                    onClick={() => navigateTo('home', 'schedules')}
+                    className="px-7 py-3 rounded-full border border-slate-300 bg-white text-[#181B2C] text-xs font-semibold hover:bg-slate-50 transition"
                   >
-                    Buy VIP Pass
+                    Learn More
                   </button>
                 </div>
+              </TechReveal>
+            </div>
+          </section>
+
+          {/* ================================================================= */}
+          {/* 4. HIGHLIGHTS / TRACKS (6 Crisp White Cards)                      */}
+          {/* ================================================================= */}
+          <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+            <div className="max-w-6xl mx-auto space-y-12">
+              <TechReveal variant="up">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075] mb-2">
+                      <span className="w-5 h-px bg-slate-400" />
+                      <span>Highlights</span>
+                    </div>
+                    <h2 className="text-3xl sm:text-4xl font-bold text-[#181B2C] tracking-tight leading-tight">
+                      <span className="block">Innovation</span>
+                      <span style={{ color: conf.primaryColor }}>Tracks &amp; Topics</span>
+                    </h2>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#5A6075] max-w-sm pb-3 border-b border-slate-200">
+                    Deep-dive engineering sessions covering AI, Cloud, Cybersecurity, Robotics, and Startup Architecture.
+                  </p>
+                </div>
+              </TechReveal>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {featuresList.map((f: any, idx: number) => {
+                  const IconComp = f.Icon || Cpu;
+                  return (
+                    <TechReveal key={idx} variant="up" delayMs={idx * 70}>
+                      <div className="p-7 rounded-2xl bg-white border border-slate-100 shadow-[0_4px_20px_rgba(24,27,44,0.04)] hover:shadow-lg hover:border-[#3D52FF]/30 transition-all duration-300 h-full flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between mb-5">
+                            <div
+                              className="w-11 h-11 rounded-xl flex items-center justify-center"
+                              style={{ backgroundColor: `${conf.primaryColor}14`, color: conf.primaryColor }}
+                            >
+                              <IconComp className="w-5 h-5" />
+                            </div>
+                            <span className="text-xs font-bold text-slate-300">{f.num}</span>
+                          </div>
+                          <h3 className="text-lg font-bold text-[#181B2C] mb-2">{f.title}</h3>
+                          <p className="text-xs sm:text-sm text-[#5A6075] leading-relaxed">{f.desc}</p>
+                        </div>
+                      </div>
+                    </TechReveal>
+                  );
+                })}
               </div>
             </div>
           </section>
 
           {/* ================================================================= */}
-          {/* 9. FESTIVAL GALLERY (With Lightbox)                               */}
+          {/* 5. SPEAKERS LINEUP (Left Intro + Carousel Portrait Cards)         */}
           {/* ================================================================= */}
-          <section id="gallery" className="py-24 px-6 bg-[#070710]">
-            <div className="max-w-6xl mx-auto space-y-12">
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-fuchsia-400 bg-fuchsia-950/70 border border-fuchsia-500/30 px-3.5 py-1 rounded-full">
-                  Visual Memories
-                </span>
-                <h2
-                  className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  Festival Gallery
+          <section id="speakers" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F8F9FC] border-y border-slate-100">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              {/* Left Intro & Navigation Controls */}
+              <TechReveal variant="left" className="lg:col-span-4 space-y-5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075]">
+                  <span className="w-5 h-px bg-slate-400" />
+                  <span>Line Up</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-bold text-[#181B2C] tracking-tight leading-tight">
+                  <span className="block">Keynote</span>
+                  <span style={{ color: conf.primaryColor }}>Speakers</span>
                 </h2>
-                <p className="text-sm text-slate-400">
-                  Click any photo to explore our high-resolution concert gallery and stage moments.
+                <p className="text-xs sm:text-sm text-[#5A6075] leading-relaxed">
+                  Meet the AI researchers, cloud architects, security leaders, and technical founders shaping the industry.
+                </p>
+
+                <div className="flex items-center gap-3 pt-2">
+                  <button
+                    onClick={() =>
+                      setSpeakerOffset((prev) => (prev - 1 + artistsList.length) % artistsList.length)
+                    }
+                    aria-label="Previous speakers"
+                    className="w-10 h-10 rounded-full border border-slate-300 bg-white text-[#181B2C] flex items-center justify-center hover:border-[#3D52FF] hover:text-[#3D52FF] transition"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => setSpeakerOffset((prev) => (prev + 1) % artistsList.length)}
+                    aria-label="Next speakers"
+                    className="w-10 h-10 rounded-full border border-slate-300 bg-white text-[#181B2C] flex items-center justify-center hover:border-[#3D52FF] hover:text-[#3D52FF] transition"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => setSpeakerOffset((prev) => (prev + 1) % artistsList.length)}
+                    className="ml-2 text-xs font-semibold hover:underline inline-flex items-center gap-1"
+                    style={{ color: conf.primaryColor }}
+                  >
+                    <span>Explore More</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </TechReveal>
+
+              {/* Right Portrait Cards */}
+              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                {visibleSpeakers.map((artist: any, idx: number) => (
+                  <TechReveal key={`${artist.id}-${idx}`} variant="up" delayMs={idx * 80}>
+                    <div
+                      onClick={() => openArtistDetails(artist)}
+                      className="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-slate-900 cursor-pointer shadow-md hover:shadow-xl transition-all duration-300"
+                    >
+                      <img
+                        src={artist.image}
+                        alt={artist.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#181B2C]/95 via-[#181B2C]/25 to-transparent" />
+                      <div className="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 className="font-bold text-base leading-snug">{artist.name}</h3>
+                        <p className="text-[11px] font-medium text-white/80 mt-0.5">{artist.genre}</p>
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-300 mt-1 block">
+                          {artist.stage}
+                        </span>
+                      </div>
+                    </div>
+                  </TechReveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ================================================================= */}
+          {/* 6. DARK NAVY COUNTDOWN BANNER (#1E2235)                           */}
+          {/* ================================================================= */}
+          <section className="py-14 px-4 sm:px-6 lg:px-8 bg-white">
+            <TechReveal variant="up">
+              <div className="max-w-5xl mx-auto rounded-2xl bg-[#1E2235] text-white px-6 sm:px-12 py-10 shadow-xl">
+                {timeLeft.status === 'LIVE' ? (
+                  <div className="text-center py-3">
+                    <span className="inline-flex items-center gap-2 text-lg font-bold uppercase tracking-widest text-emerald-400">
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>Summit Is Live Now</span>
+                    </span>
+                  </div>
+                ) : timeLeft.status === 'ENDED' ? (
+                  <div className="text-center py-3">
+                    <span className="text-lg font-bold uppercase tracking-widest text-slate-300">
+                      Summit Has Concluded
+                    </span>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center items-center">
+                    {[
+                      { val: timeLeft.days, label: 'Days' },
+                      { val: timeLeft.hours, label: 'Hours' },
+                      { val: timeLeft.minutes, label: 'Minutes' },
+                      { val: timeLeft.seconds, label: 'Seconds' },
+                    ].map((unit) => (
+                      <div key={unit.label} className="flex items-baseline justify-center gap-2">
+                        <span
+                          className="text-4xl sm:text-5xl font-extrabold tracking-tight"
+                          style={{ color: conf.primaryColor }}
+                        >
+                          {String(unit.val).padStart(2, '0')}
+                        </span>
+                        <span className="text-xs sm:text-sm font-medium text-white/85">
+                          {unit.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </TechReveal>
+          </section>
+
+          {/* ================================================================= */}
+          {/* 7. EVENT SCHEDULE (Left Intro + Right Tabs & Timeline)            */}
+          {/* ================================================================= */}
+          <section id="schedules" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              {/* Left Intro */}
+              <TechReveal variant="left" className="lg:col-span-4 space-y-5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075]">
+                  <span className="w-5 h-px bg-slate-400" />
+                  <span>Schedule</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-bold text-[#181B2C] tracking-tight leading-tight">
+                  <span className="block">Summit</span>
+                  <span style={{ color: conf.primaryColor }}>Agenda</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-[#5A6075] leading-relaxed">
+                  Explore keynotes, hands-on engineering workshops, and security roundtables across all three days.
+                </p>
+                <button
+                  onClick={() => navigateTo('home', 'tickets')}
+                  className="inline-flex items-center gap-2 text-xs font-semibold hover:underline pt-1"
+                  style={{ color: conf.primaryColor }}
+                >
+                  <span>Reserve Your Seat</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </TechReveal>
+
+              {/* Right Tabs & Timeline */}
+              <TechReveal variant="right" className="lg:col-span-8 space-y-8">
+                <div className="grid grid-cols-3 gap-2 bg-[#F4F5FA] p-1.5 rounded-2xl border border-slate-100">
+                  {scheduleDayTabs.map((tab) => {
+                    const active = resolvedDay === tab.key;
+                    return (
+                      <button
+                        key={tab.key}
+                        onClick={() => setActiveDay(tab.key)}
+                        className={`py-3 px-3 rounded-xl text-center transition-all ${
+                          active
+                            ? 'bg-white shadow-sm text-[#181B2C]'
+                            : 'text-[#5A6075] hover:text-[#181B2C]'
+                        }`}
+                      >
+                        <div className="text-xs sm:text-sm font-bold">{tab.label}</div>
+                        <div className="text-[10px] opacity-75">{tab.date}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
+                  {currentSchedule.map((item: any) => (
+                    <div
+                      key={item.id}
+                      className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start hover:bg-[#F8F9FC] px-3 transition-colors"
+                    >
+                      <div
+                        className="sm:col-span-3 text-sm font-bold"
+                        style={{ color: conf.primaryColor }}
+                      >
+                        {item.time}
+                      </div>
+                      <div className="sm:col-span-9 space-y-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h4 className="text-base font-bold text-[#181B2C]">{item.artist}</h4>
+                          <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-[#5A6075]">
+                            {item.stage}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#5A6075]">{item.genre}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </TechReveal>
+            </div>
+          </section>
+
+          {/* ================================================================= */}
+          {/* TYPOGRAPHIC DIVIDER (Reference Motif)                             */}
+          {/* ================================================================= */}
+          <div className="py-6 overflow-hidden border-y border-slate-100 bg-[#F8F9FC] select-none">
+            <div className="max-w-7xl mx-auto px-4 text-center whitespace-nowrap">
+              <span className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#181B2C]">
+                EXPERIENCE
+              </span>
+              <span
+                className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mx-3"
+                style={{ color: conf.primaryColor }}
+              >
+                /
+              </span>
+              <span className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-300">
+                INNOVATION
+              </span>
+            </div>
+          </div>
+
+          {/* ================================================================= */}
+          {/* 8. TICKETS / PRICING (3 Minimal White Cards)                      */}
+          {/* ================================================================= */}
+          <section id="tickets" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+            <div className="max-w-6xl mx-auto space-y-12">
+              <TechReveal variant="up">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075] mb-2">
+                      <span className="w-5 h-px bg-slate-400" />
+                      <span>Tickets</span>
+                    </div>
+                    <h2 className="text-3xl sm:text-4xl font-bold text-[#181B2C] tracking-tight leading-tight">
+                      <span className="block">Summit</span>
+                      <span style={{ color: conf.primaryColor }}>Admissions</span>
+                    </h2>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#5A6075] max-w-sm pb-3 border-b border-slate-200">
+                    Choose your pass level. All tickets include instant QR badge delivery and session access.
+                  </p>
+                </div>
+              </TechReveal>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+                {[
+                  {
+                    id: 'STANDARD',
+                    name: conf.tier1Name,
+                    price: conf.tier1Price,
+                    perks: conf.tier1Perks,
+                    featured: false,
+                  },
+                  {
+                    id: 'PREMIUM',
+                    name: conf.tier2Name,
+                    price: conf.tier2Price,
+                    perks: conf.tier2Perks,
+                    featured: true,
+                  },
+                  {
+                    id: 'VIP',
+                    name: conf.tier3Name,
+                    price: conf.tier3Price,
+                    perks: conf.tier3Perks,
+                    featured: false,
+                  },
+                ].map((tier, idx) => (
+                  <TechReveal key={tier.id} variant="up" delayMs={idx * 90}>
+                    <div
+                      className={`h-full p-8 rounded-2xl border bg-white flex flex-col justify-between transition-all duration-300 ${
+                        tier.featured
+                          ? 'border-[#3D52FF] shadow-lg ring-1 ring-[#3D52FF]/15'
+                          : 'border-slate-200 hover:border-slate-300 hover:shadow-md'
+                      }`}
+                    >
+                      <div>
+                        <div
+                          className="w-10 h-10 rounded-xl flex items-center justify-center mb-5"
+                          style={{ backgroundColor: `${conf.primaryColor}14`, color: conf.primaryColor }}
+                        >
+                          <Ticket className="w-5 h-5" />
+                        </div>
+                        <h3 className="font-bold text-base text-[#181B2C]">{tier.name}</h3>
+                        <div className="mt-3 flex items-baseline gap-1.5">
+                          <span
+                            className="text-4xl font-extrabold tracking-tight"
+                            style={{ color: conf.primaryColor }}
+                          >
+                            {tier.price}
+                          </span>
+                          <span className="text-xs text-[#5A6075]">/ Person</span>
+                        </div>
+                        <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-[#5A6075] border-t border-slate-100 pt-5">
+                          {tier.perks.split(',').map((perk: string, pIdx: number) => (
+                            <li key={pIdx} className="flex items-start gap-2">
+                              <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color: conf.primaryColor }} />
+                              <span>{perk.trim()}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <button
+                        onClick={() => {
+                          setSelectedTier(tier.id);
+                          setRegModalOpen(true);
+                        }}
+                        style={tier.featured ? { backgroundColor: conf.primaryColor } : undefined}
+                        className={`w-full mt-8 py-3 rounded-full text-xs font-semibold transition-all ${
+                          tier.featured
+                            ? 'text-white shadow-sm hover:opacity-90'
+                            : 'border border-slate-300 text-[#181B2C] hover:bg-slate-50'
+                        }`}
+                      >
+                        Buy Now
+                      </button>
+                    </div>
+                  </TechReveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ================================================================= */}
+          {/* 9. SPONSORS SECTION (Tiered White Logo Pills)                     */}
+          {/* ================================================================= */}
+          <section id="sponsors" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F8F9FC] border-y border-slate-100">
+            <div className="max-w-6xl mx-auto space-y-12">
+              <TechReveal variant="up">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075] mb-2">
+                      <span className="w-5 h-px bg-slate-400" />
+                      <span>Our Partners</span>
+                    </div>
+                    <h2 className="text-3xl sm:text-4xl font-bold text-[#181B2C] tracking-tight leading-tight">
+                      <span className="block">Innovation</span>
+                      <span style={{ color: conf.primaryColor }}>Contributors</span>
+                    </h2>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#5A6075] max-w-sm pb-3 border-b border-slate-200">
+                    {conf.sponsorsTagline}
+                  </p>
+                </div>
+              </TechReveal>
+
+              <div className="space-y-8">
+                {[
+                  { title: 'Platinum Sponsors', items: platinumSponsors },
+                  { title: 'Gold Sponsors', items: goldSponsors },
+                  { title: 'Silver & Community', items: silverSponsors },
+                ]
+                  .filter((grp) => grp.items.length > 0)
+                  .map((grp) => (
+                    <div key={grp.title} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                      <div className="md:col-span-3 text-xs font-bold uppercase tracking-wider text-[#5A6075]">
+                        {grp.title}
+                      </div>
+                      <div className="md:col-span-9 flex flex-wrap gap-4">
+                        {grp.items.map((sp: any, idx: number) => (
+                          <div
+                            key={idx}
+                            className="px-6 py-3.5 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center min-w-[150px] h-16 hover:border-[#3D52FF]/40 transition"
+                          >
+                            {sp.logoUrl ? (
+                              <img
+                                src={sp.logoUrl}
+                                alt={sp.name}
+                                className="max-h-9 max-w-[130px] object-contain"
+                              />
+                            ) : (
+                              <span className="text-xs font-bold tracking-wider text-[#181B2C]">
+                                {sp.logoText || sp.name}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ================================================================= */}
+          {/* 10. TECH GALLERY (Rounded Grid + Lightbox)                        */}
+          {/* ================================================================= */}
+          <section id="gallery" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+            <div className="max-w-6xl mx-auto space-y-10">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075] mb-2">
+                    <span className="w-5 h-px bg-slate-400" />
+                    <span>Moments</span>
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-[#181B2C] tracking-tight">
+                    Summit <span style={{ color: conf.primaryColor }}>Gallery</span>
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm text-[#5A6075] max-w-sm">
+                  Click any highlight to inspect past keynotes, robotics demos, and engineering labs.
                 </p>
               </div>
 
-              {/* 6-Photo Responsive Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {galleryList.map((item: any, idx: number) => (
-                  <div
-                    key={item.id}
-                    onClick={() => setLightboxIndex(idx)}
-                    className="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-black/60 border border-white/10 cursor-pointer shadow-lg hover:border-fuchsia-500/60 transition-all duration-300"
-                  >
-                    <img
-                      src={item.url}
-                      alt={item.caption}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
-                      <span className="text-xs font-bold text-white">{item.caption}</span>
+                  <TechReveal key={item.id} variant="up" delayMs={idx * 70}>
+                    <div
+                      onClick={() => setLightboxIndex(idx)}
+                      className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 border border-slate-200 cursor-pointer shadow-sm hover:shadow-lg transition-all"
+                    >
+                      <img
+                        src={item.url}
+                        alt={item.caption}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#181B2C]/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                        <span className="text-xs font-semibold text-white">{item.caption}</span>
+                      </div>
                     </div>
-                  </div>
+                  </TechReveal>
                 ))}
               </div>
 
@@ -1366,24 +1569,27 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
                   >
                     <X className="w-6 h-6" />
                   </button>
-
                   <div className="max-w-4xl w-full text-center space-y-4">
                     <img
                       src={galleryList[lightboxIndex]?.url}
                       alt={galleryList[lightboxIndex]?.caption}
                       className="max-h-[75vh] mx-auto rounded-2xl object-contain shadow-2xl"
                     />
-                    <p className="text-sm text-slate-200 font-semibold">{galleryList[lightboxIndex]?.caption}</p>
+                    <p className="text-sm text-slate-200 font-semibold">
+                      {galleryList[lightboxIndex]?.caption}
+                    </p>
                     <div className="flex justify-center space-x-4">
                       <button
-                        onClick={() => setLightboxIndex((lightboxIndex - 1 + galleryList.length) % galleryList.length)}
-                        className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold"
+                        onClick={() =>
+                          setLightboxIndex((lightboxIndex - 1 + galleryList.length) % galleryList.length)
+                        }
+                        className="px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold"
                       >
                         Previous
                       </button>
                       <button
                         onClick={() => setLightboxIndex((lightboxIndex + 1) % galleryList.length)}
-                        className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold"
+                        className="px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold"
                       >
                         Next
                       </button>
@@ -1395,620 +1601,252 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
           </section>
 
           {/* ================================================================= */}
-          {/* 10. SECOND TICKET CALL TO ACTION (Full-Width Promo Banner)         */}
+          {/* 11. PROMO CTA BANNER (Dark Navy #1E2235 + Blue Highlight)         */}
           {/* ================================================================= */}
-          <section className="relative py-28 px-6 overflow-hidden">
-            <div className="absolute inset-0 z-0">
-              <img
-                src={images.ctaBanner}
-                alt="Concert Sunset Stage"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#070710]/95 via-[#070710]/80 to-[#7928ca]/70" />
-            </div>
-
-            <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-              <span className="text-xs font-black uppercase tracking-widest text-fuchsia-300 bg-white/10 px-4 py-1.5 rounded-full inline-block backdrop-blur-md">
-                Limited Pass Allocation
-              </span>
-              <h2
-                className="text-4xl sm:text-6xl font-black text-white tracking-tight uppercase"
-                style={{ fontFamily: "'Poppins', sans-serif" }}
+          <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+            <TechReveal variant="up">
+              <div
+                onClick={() => {
+                  setSelectedTier('PREMIUM');
+                  setRegModalOpen(true);
+                }}
+                className="max-w-5xl mx-auto rounded-2xl bg-[#1E2235] text-white px-8 sm:px-14 py-10 flex flex-col sm:flex-row items-center justify-between gap-6 cursor-pointer group hover:bg-[#181B2C] transition-colors shadow-xl"
               >
-                Don't Miss the Music Experience
-              </h2>
-              <p className="text-sm sm:text-base text-slate-200 max-w-xl mx-auto leading-relaxed">
-                Early bird tiers sell out fast every year. Secure your digital pass today and prepare for three days of rhythm and wonder.
-              </p>
-              <div className="pt-4">
-                <button
-                  onClick={() => {
-                    setSelectedTier('PREMIUM');
-                    setRegModalOpen(true);
-                  }}
-                  style={{
-                    background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #ea580c 100%)`
-                  }}
-                  className="px-10 py-4 rounded-full text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-2xl shadow-fuchsia-600/50 hover:scale-105 active:scale-95 transition-all"
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 text-center sm:text-left">
+                  <div>
+                    <span
+                      className="text-4xl sm:text-5xl font-extrabold tracking-tight"
+                      style={{ color: conf.primaryColor }}
+                    >
+                      30% Off
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-white">
+                      Secure Your Summit Pass Today
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                      Early-bird engineering and startup delegation rates available for a limited time.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  style={{ backgroundColor: `${conf.primaryColor}22`, color: conf.primaryColor }}
                 >
-                  Get Your Ticket Now &rarr;
-                </button>
+                  <ArrowUpRight className="w-6 h-6" />
+                </div>
               </div>
-            </div>
+            </TechReveal>
           </section>
 
           {/* ================================================================= */}
-          {/* 11. CONTACT (Two-Column Section)                                  */}
+          {/* 12. CONTACT, NEWSLETTER & VENUE                                   */}
           {/* ================================================================= */}
-          <section id="contact" className="py-24 px-6 bg-[#0c0c16] border-t border-white/5">
-            <div className="max-w-6xl mx-auto space-y-16">
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-fuchsia-400 bg-fuchsia-950/70 border border-fuchsia-500/30 px-3.5 py-1 rounded-full">
-                  Get In Touch
-                </span>
-                <h2
-                  className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  {conf.contactHeading}
-                </h2>
-                <p className="text-sm text-slate-400">
-                  {conf.contactSubheading}
-                </p>
+          <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F8F9FC] border-t border-slate-100">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              {/* Left: Contact Form */}
+              <div className="lg:col-span-7 bg-white p-7 sm:p-9 rounded-2xl border border-slate-200 shadow-xs space-y-5">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075] mb-2">
+                    <span className="w-5 h-px bg-slate-400" />
+                    <span>Get In Touch</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[#181B2C]">{conf.contactHeading}</h3>
+                  <p className="text-xs sm:text-sm text-[#5A6075] mt-1">{conf.contactSubheading}</p>
+                </div>
+
+                <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
+                  {contactStatus && (
+                    <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-800 font-semibold">
+                      {contactStatus}
+                    </div>
+                  )}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      required
+                      value={contactFirstName}
+                      onChange={(e) => setContactFirstName(e.target.value)}
+                      placeholder="First Name *"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F9FC] border border-slate-200 text-xs text-[#181B2C] placeholder-slate-400 focus:outline-none focus:border-[#3D52FF]"
+                    />
+                    <input
+                      type="text"
+                      value={contactLastName}
+                      onChange={(e) => setContactLastName(e.target.value)}
+                      placeholder="Last Name"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F9FC] border border-slate-200 text-xs text-[#181B2C] placeholder-slate-400 focus:outline-none focus:border-[#3D52FF]"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="tel"
+                      required
+                      value={contactPhoneInput}
+                      onChange={(e) => setContactPhoneInput(e.target.value)}
+                      placeholder="Phone Number *"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F9FC] border border-slate-200 text-xs text-[#181B2C] placeholder-slate-400 focus:outline-none focus:border-[#3D52FF]"
+                    />
+                    <input
+                      type="email"
+                      required
+                      value={contactEmail}
+                      onChange={(e) => setContactEmail(e.target.value)}
+                      placeholder="Email Address *"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F9FC] border border-slate-200 text-xs text-[#181B2C] placeholder-slate-400 focus:outline-none focus:border-[#3D52FF]"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={contactSubject}
+                    onChange={(e) => setContactSubject(e.target.value)}
+                    placeholder="Subject (e.g. Sponsorship or Group Pass)"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F8F9FC] border border-slate-200 text-xs text-[#181B2C] placeholder-slate-400 focus:outline-none focus:border-[#3D52FF]"
+                  />
+                  <textarea
+                    rows={3}
+                    value={contactMessage}
+                    onChange={(e) => setContactMessage(e.target.value)}
+                    placeholder="Your message..."
+                    className="w-full px-4 py-3 rounded-xl bg-[#F8F9FC] border border-slate-200 text-xs text-[#181B2C] placeholder-slate-400 focus:outline-none focus:border-[#3D52FF]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={contactLoading}
+                    style={{ backgroundColor: conf.primaryColor }}
+                    className="px-8 py-3 rounded-full text-white font-semibold text-xs uppercase tracking-wider shadow-sm hover:opacity-90 transition disabled:opacity-50"
+                  >
+                    {contactLoading ? 'Sending...' : 'Send Message'}
+                  </button>
+                </form>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                {/* Left: Contact Form */}
-                <div className="lg:col-span-7 p-8 rounded-3xl bg-[#0f0f1c] border border-white/10">
-                  <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
-                    {contactStatus && (
-                      <div className="p-3.5 rounded-xl bg-fuchsia-950/60 border border-fuchsia-500/40 text-xs text-fuchsia-200 font-semibold">
-                        {contactStatus}
-                      </div>
-                    )}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-300 uppercase mb-1">First Name *</label>
-                        <input
-                          type="text"
-                          required
-                          value={contactFirstName}
-                          onChange={(e) => setContactFirstName(e.target.value)}
-                          placeholder="e.g. Alex"
-                          className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Last Name</label>
-                        <input
-                          type="text"
-                          value={contactLastName}
-                          onChange={(e) => setContactLastName(e.target.value)}
-                          placeholder="e.g. Morgan"
-                          className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Phone Number *</label>
-                        <input
-                          type="tel"
-                          required
-                          value={contactPhoneInput}
-                          onChange={(e) => setContactPhoneInput(e.target.value)}
-                          placeholder="+92 313 5399064"
-                          className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Email Address *</label>
-                        <input
-                          type="email"
-                          required
-                          value={contactEmail}
-                          onChange={(e) => setContactEmail(e.target.value)}
-                          placeholder="e.g. alex@music.com"
-                          className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Subject</label>
-                      <input
-                        type="text"
-                        value={contactSubject}
-                        onChange={(e) => setContactSubject(e.target.value)}
-                        placeholder="e.g. VIP Accommodations / Press Inquiry"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Message</label>
-                      <textarea
-                        rows={4}
-                        value={contactMessage}
-                        onChange={(e) => setContactMessage(e.target.value)}
-                        placeholder="How can festival coordinators help you?"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500"
-                      />
-                    </div>
-
+              {/* Right: Newsletter & Venue Info */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075]">
+                    <span className="w-5 h-px bg-slate-400" />
+                    <span>Tech Dispatch</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#181B2C]">Subscribe to Updates</h3>
+                  <p className="text-xs text-[#5A6075] leading-relaxed">
+                    Get keynote announcements, workshop seat alerts, and engineering track releases.
+                  </p>
+                  <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
+                    <input
+                      type="email"
+                      required
+                      value={newsletterEmail}
+                      onChange={(e) => setNewsletterEmail(e.target.value)}
+                      placeholder="Enter email address"
+                      className="flex-1 px-4 py-2.5 rounded-xl bg-[#F8F9FC] border border-slate-200 text-xs text-[#181B2C] focus:outline-none focus:border-[#3D52FF]"
+                    />
                     <button
                       type="submit"
-                      disabled={contactLoading}
-                      className="w-full px-8 py-3 rounded-full bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-fuchsia-600/30 transition disabled:opacity-50"
+                      disabled={newsletterLoading}
+                      style={{ backgroundColor: conf.primaryColor }}
+                      className="px-4 py-2.5 rounded-xl text-white text-xs font-semibold hover:opacity-90 transition"
                     >
-                      {contactLoading ? 'Sending...' : 'Send Message'}
+                      <ArrowRight className="w-4 h-4" />
                     </button>
                   </form>
+                  {newsletterStatus && (
+                    <p className="text-xs font-medium" style={{ color: conf.primaryColor }}>
+                      {newsletterStatus}
+                    </p>
+                  )}
                 </div>
 
-                {/* Right: Festival Venue & Location Placeholder */}
-                <div className="lg:col-span-5 space-y-6">
-                  <div className="p-8 rounded-3xl bg-[#0f0f1c] border border-white/10 space-y-4">
-                    <h3 className="font-bold text-lg text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      Venue & Headquarters
-                    </h3>
-
-                    <div className="space-y-3 text-xs text-slate-300">
-                      <div className="flex items-start space-x-3">
-                        <MapPin className="w-4 h-4 text-fuchsia-400 shrink-0 mt-0.5" />
-                        <div>
-                          <strong className="block text-white">{conf.venue}</strong>
-                          <span>{conf.contactLocation || conf.venueAddress}</span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center space-x-3">
-                        <Phone className="w-4 h-4 text-fuchsia-400 shrink-0" />
-                        <span>{conf.contactPhone}</span>
-                      </div>
-
-                      <div className="flex items-center space-x-3">
-                        <Mail className="w-4 h-4 text-fuchsia-400 shrink-0" />
-                        <span>{conf.contactEmail}</span>
+                <div className="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                  <h4 className="font-bold text-sm text-[#181B2C]">Venue &amp; Direct Desk</h4>
+                  <div className="space-y-3 text-xs text-[#5A6075]">
+                    <div className="flex items-start gap-2.5">
+                      <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: conf.primaryColor }} />
+                      <div>
+                        <strong className="block text-[#181B2C]">{conf.venue}</strong>
+                        <span>{conf.contactLocation || conf.venueAddress}</span>
                       </div>
                     </div>
-
-                    {/* Interactive Map Placeholder */}
-                    <div className="pt-2">
-                      <div className="w-full h-44 rounded-2xl bg-[#080812] border border-white/10 flex flex-col items-center justify-center text-center p-4 text-slate-400 space-y-2">
-                        <Compass className="w-8 h-8 text-fuchsia-500 animate-pulse" />
-                        <span className="text-xs font-bold text-slate-200">Austin Riverside Festival Grounds</span>
-                        <span className="text-[10px] text-slate-500">Free Shuttle service from downtown transit stations</span>
-                      </div>
+                    <div className="flex items-center gap-2.5">
+                      <Phone className="w-4 h-4 shrink-0" style={{ color: conf.primaryColor }} />
+                      <span>{conf.contactPhone}</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <Mail className="w-4 h-4 shrink-0" style={{ color: conf.primaryColor }} />
+                      <span>{conf.contactEmail}</span>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* SPONSORS SECTION                                                  */}
-          {/* ================================================================= */}
-          <section id="sponsors" className="py-16 px-6 bg-[#070710] border-t border-white/5">
-            <div className="max-w-6xl mx-auto space-y-8 text-center">
-              <p className="text-xs font-extrabold uppercase tracking-widest text-slate-400">
-                {conf.sponsorsTagline}
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-80 hover:opacity-100 transition-opacity">
-                {sponsorsList.map((sp: any, idx: number) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
-                    {sp.logoUrl ? (
-                      <img src={sp.logoUrl} alt={sp.name} className="h-8 max-w-[130px] object-contain" />
-                    ) : (
-                      <span className="text-xs font-mono font-bold tracking-wider text-slate-300">
-                        {sp.logoText || sp.name}
-                      </span>
-                    )}
-                  </div>
-                ))}
               </div>
             </div>
           </section>
         </main>
-      )}
 
       {/* =================================================================== */}
-      {/* INNER PAGES (Cleanly Integrated Subviews)                           */}
+      {/* SPEAKER DETAIL MODAL (One-Page Friendly)                            */}
       {/* =================================================================== */}
-
-      {/* A. INNER PAGE: FULL EVENT SCHEDULE */}
-      {currentView === 'schedule' && (
-        <div className="py-16 px-6 max-w-5xl mx-auto space-y-10 animate-fadeIn">
-          <div className="flex items-center space-x-2 text-xs text-fuchsia-400 font-bold uppercase tracking-wider">
-            <button onClick={() => navigateTo('home')} className="hover:underline">Home</button>
-            <span>/</span>
-            <span>Complete Festival Schedule</span>
-          </div>
-
-          <div>
-            <h1 className="text-4xl sm:text-5xl font-black text-white uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
-              Festival Schedule & Timetable
-            </h1>
-            <p className="text-sm text-slate-400 mt-2">
-              Full multi-day schedule with artist performance stages and audio visual specifications.
-            </p>
-          </div>
-
-          {/* Day selection */}
-          <div className="flex flex-wrap gap-3">
-            {scheduleDayTabs.map((tab) => (
-              <button
-                key={tab.key}
-                onClick={() => setActiveDay(tab.key)}
-                className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider ${
-                  resolvedDay === tab.key ? 'bg-fuchsia-600 text-white' : 'bg-white/5 text-slate-300'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="space-y-4">
-            {currentSchedule.map((slot: any) => (
-              <div key={slot.id} className="p-6 rounded-2xl bg-[#0f0f1c] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <div className="text-xs font-mono text-fuchsia-400 font-bold">{slot.time}</div>
-                  <h3 className="text-xl font-bold text-white mt-1" style={{ fontFamily: "'Poppins', sans-serif" }}>{slot.artist}</h3>
-                  <span className="text-xs text-slate-400">{slot.genre}</span>
-                </div>
-                <div className="px-4 py-1.5 rounded-full bg-white/5 text-xs font-bold text-orange-400 self-start sm:self-auto">
-                  {slot.stage}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="pt-6">
-            <button onClick={() => navigateTo('home')} className="text-xs font-bold text-fuchsia-400 hover:underline">
-              &larr; Return to Festival Homepage
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* B. INNER PAGE: EVENT DETAILS */}
-      {currentView === 'event-details' && (
-        <div className="py-16 px-6 max-w-4xl mx-auto space-y-8 animate-fadeIn">
-          <div className="flex items-center space-x-2 text-xs text-fuchsia-400 font-bold uppercase tracking-wider">
-            <button onClick={() => navigateTo('home')} className="hover:underline">Home</button>
-            <span>/</span>
-            <span>Event Details</span>
-          </div>
-
-          <h1 className="text-4xl font-black text-white uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
-            Event Details & Guidelines
-          </h1>
-
-          <div className="space-y-6 text-sm text-slate-300 leading-relaxed">
-            <div className="p-6 rounded-2xl bg-[#0f0f1c] border border-white/10 space-y-3">
-              <h3 className="text-lg font-bold text-white">Entry & Wristband Exchange</h3>
-              <p>Gates open daily at 1:00 PM. Exchange your digital QR ticket pass for an RFID festival wristband at the Main Gate Box Office. Re-entry is permitted until 9:00 PM daily.</p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#0f0f1c] border border-white/10 space-y-3">
-              <h3 className="text-lg font-bold text-white">Transportation & Parking</h3>
-              <p>Designated parking lots are located at South Congress Station. Dedicated festival shuttles run every 10 minutes between downtown Austin hotels and the Amphitheater entrance.</p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#0f0f1c] border border-white/10 space-y-3">
-              <h3 className="text-lg font-bold text-white">Safety & Sustainability</h3>
-              <p>Soundwave is a zero-waste event. Free hydration stations are available across all zones. Medical and welfare staff are stationed adjacent to the Grove Stage 24/7.</p>
-            </div>
-          </div>
-
-          <button onClick={() => navigateTo('home')} className="text-xs font-bold text-fuchsia-400 hover:underline">
-            &larr; Return to Festival Homepage
-          </button>
-        </div>
-      )}
-
-      {/* C. INNER PAGE: ALL ARTISTS */}
-      {currentView === 'artists' && (
-        <div className="py-16 px-6 max-w-6xl mx-auto space-y-10 animate-fadeIn">
-          <div className="flex items-center space-x-2 text-xs text-fuchsia-400 font-bold uppercase tracking-wider">
-            <button onClick={() => navigateTo('home')} className="hover:underline">Home</button>
-            <span>/</span>
-            <span>All Artists</span>
-          </div>
-
-          <div>
-            <h1 className="text-4xl sm:text-5xl font-black text-white uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
-              Artist Lineup Directory
-            </h1>
-            <p className="text-sm text-slate-400 mt-2">
-              Browse the complete roster of confirmed headliners, selectors, and guest collectives.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {artistsList.map((artist: any) => (
-              <div
-                key={artist.id}
-                onClick={() => openArtistDetails(artist)}
-                className="p-6 rounded-3xl bg-[#0f0f1c] border border-white/10 hover:border-fuchsia-500 cursor-pointer transition flex flex-col justify-between"
-              >
-                <div>
-                  <img src={artist.image} alt={artist.name} className="w-full h-56 object-cover rounded-2xl mb-4" />
-                  <h3 className="text-xl font-bold text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>{artist.name}</h3>
-                  <span className="text-xs text-fuchsia-400 font-bold uppercase">{artist.genre}</span>
-                  <p className="text-xs text-slate-400 mt-2 leading-relaxed">{artist.bio}</p>
-                </div>
-                <div className="pt-4 mt-4 border-t border-white/5 flex justify-between items-center text-xs">
-                  <span className="text-orange-400 font-semibold">{artist.stage}</span>
-                  <span className="text-fuchsia-400 font-bold">View Profile &rarr;</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <button onClick={() => navigateTo('home')} className="text-xs font-bold text-fuchsia-400 hover:underline">
-            &larr; Return to Festival Homepage
-          </button>
-        </div>
-      )}
-
-      {/* D. INNER PAGE: ARTIST DETAIL (/artists/[slug]) */}
-      {currentView === 'artist-detail' && selectedArtist && (
-        <div className="py-16 px-6 max-w-4xl mx-auto space-y-10 animate-fadeIn">
-          <div className="flex items-center space-x-2 text-xs text-fuchsia-400 font-bold uppercase tracking-wider">
-            <button onClick={() => navigateTo('home')} className="hover:underline">Home</button>
-            <span>/</span>
-            <button onClick={() => navigateTo('artists')} className="hover:underline">Artists</button>
-            <span>/</span>
-            <span>{selectedArtist.name}</span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-            <div className="md:col-span-5 rounded-3xl overflow-hidden aspect-square border border-white/10 shadow-2xl">
-              <img src={selectedArtist.image} alt={selectedArtist.name} className="w-full h-full object-cover" />
-            </div>
-
-            <div className="md:col-span-7 space-y-4">
-              <span className="text-xs font-black uppercase tracking-widest text-fuchsia-400 bg-fuchsia-950/70 border border-fuchsia-500/30 px-3.5 py-1 rounded-full">
-                {selectedArtist.genre}
-              </span>
-              <h1 className="text-3xl sm:text-4xl font-black text-white uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                {selectedArtist.name}
-              </h1>
-              <div className="text-xs text-orange-400 font-bold">
-                Performing Live on {selectedArtist.stage}
-              </div>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                {selectedArtist.bio}
-              </p>
-
-              <div className="pt-4 flex items-center space-x-3 text-slate-400">
-                <span className="text-xs uppercase font-bold text-slate-500">Connect:</span>
-                <a href="#instagram" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-fuchsia-600 hover:text-white transition">
-                  <Instagram className="w-4 h-4" />
-                </a>
-                <a href="#twitter" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-fuchsia-600 hover:text-white transition">
-                  <Twitter className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-white/10 flex justify-between">
-            <button onClick={() => navigateTo('artists')} className="text-xs font-bold text-fuchsia-400 hover:underline">
-              &larr; Back to Lineup Directory
-            </button>
+      {selectedArtist && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full p-6 sm:p-8 text-[#181B2C] shadow-2xl relative">
             <button
-              onClick={() => {
-                setSelectedTier('PREMIUM');
-                setRegModalOpen(true);
-              }}
-              className="px-6 py-2.5 rounded-full bg-fuchsia-600 text-white text-xs font-bold uppercase tracking-wider"
+              onClick={() => setSelectedArtist(null)}
+              aria-label="Close speaker details"
+              className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 text-slate-500"
             >
-              Get Tickets to See {selectedArtist.name}
+              <X className="w-5 h-5" />
             </button>
-          </div>
-        </div>
-      )}
-
-      {/* E. INNER PAGE: SPONSORS (Organized by Tier) */}
-      {currentView === 'sponsors' && (
-        <div className="py-16 px-6 max-w-5xl mx-auto space-y-12 animate-fadeIn">
-          <div className="flex items-center space-x-2 text-xs text-fuchsia-400 font-bold uppercase tracking-wider">
-            <button onClick={() => navigateTo('home')} className="hover:underline">Home</button>
-            <span>/</span>
-            <span>Festival Sponsors & Partners</span>
-          </div>
-
-          <div>
-            <h1 className="text-4xl font-black text-white uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
-              Our Official Partners
-            </h1>
-            <p className="text-sm text-slate-400 mt-2">
-              Soundwave Festival is made possible through visionary brand collaborations and media partnerships.
-            </p>
-          </div>
-
-          {/* Tier groups */}
-          <div className="space-y-10">
-            <div>
-              <h3 className="text-xs font-extrabold text-fuchsia-400 uppercase tracking-widest mb-4">Title & Platinum Partners</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {conf.sponsors.slice(0, 3).map((sp: any, i: number) => (
-                  <div key={i} className="p-6 rounded-2xl bg-[#0f0f1c] border border-white/10 text-center font-bold text-white">
-                    {sp.name}
-                    <span className="block text-[10px] text-fuchsia-400 mt-1 uppercase font-normal">{sp.tier}</span>
-                  </div>
-                ))}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div className="sm:col-span-5 rounded-2xl overflow-hidden aspect-square border border-slate-200">
+                <img src={selectedArtist.image} alt={selectedArtist.name} className="w-full h-full object-cover" />
               </div>
-            </div>
-
-            <div>
-              <h3 className="text-xs font-extrabold text-orange-400 uppercase tracking-widest mb-4">Gold & Media Supporters</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {conf.sponsors.slice(3).map((sp: any, i: number) => (
-                  <div key={i} className="p-6 rounded-2xl bg-[#0f0f1c] border border-white/10 text-center font-bold text-white">
-                    {sp.name}
-                    <span className="block text-[10px] text-orange-400 mt-1 uppercase font-normal">{sp.tier}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <button onClick={() => navigateTo('home')} className="text-xs font-bold text-fuchsia-400 hover:underline">
-            &larr; Return to Festival Homepage
-          </button>
-        </div>
-      )}
-
-      {/* F. INNER PAGE: COMING SOON / VIP WAITLIST */}
-      {currentView === 'coming-soon' && (
-        <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center space-y-6 animate-fadeIn">
-          <span className="text-xs font-black uppercase tracking-widest text-fuchsia-400 bg-fuchsia-950/70 border border-fuchsia-500/30 px-3.5 py-1 rounded-full">
-            Coming Soon
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-black text-white uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
-            Soundwave 2027 Pre-Registration
-          </h1>
-          <p className="text-sm text-slate-300 max-w-md">
-            Join the priority notification list to receive 48-hour early bird ticket access and surprise lineup releases.
-          </p>
-
-          <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md w-full">
-            <input
-              type="email"
-              required
-              value={newsletterEmail}
-              onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Enter your email"
-              className="px-4 py-3 rounded-full bg-white/5 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500 flex-1"
-            />
-            <button
-              type="submit"
-              className="px-6 py-3 rounded-full bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider"
-            >
-              Notify Me
-            </button>
-          </form>
-
-          {newsletterStatus && <div className="text-xs text-fuchsia-300">{newsletterStatus}</div>}
-
-          <button onClick={() => navigateTo('home')} className="text-xs font-bold text-fuchsia-400 hover:underline pt-4">
-            &larr; Return to Festival Homepage
-          </button>
-        </div>
-      )}
-
-      {/* G. INNER PAGE: SHARED 404 PAGE */}
-      {currentView === 'not-found' && (
-        <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center space-y-6 animate-fadeIn">
-          <span className="text-6xl font-black text-fuchsia-500" style={{ fontFamily: "'Poppins', sans-serif" }}>404</span>
-          <h1 className="text-2xl sm:text-3xl font-black text-white uppercase">Lost in the Festival Grounds</h1>
-          <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-            The page you requested could not be found. Head back to the main stage to check out the music schedule.
-          </p>
-          <button
-            onClick={() => navigateTo('home')}
-            className="px-6 py-3 rounded-full bg-fuchsia-600 text-white text-xs font-bold uppercase tracking-wider"
-          >
-            Return to Main Stage
-          </button>
-        </div>
-      )}
-
-      {/* =================================================================== */}
-      {/* 14. FOOTER (Clean, Comprehensive, Responsive)                       */}
-      {/* =================================================================== */}
-      <footer className="bg-[#040409] border-t border-white/5 py-16 px-6">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-            {/* Col 1: Brand & Description */}
-            <div className="space-y-4">
-              <div className="flex items-center space-x-3">
-                {theme.logoUrl ? (
-                  <img src={theme.logoUrl} alt={conf.festivalName} className="h-9 max-w-[140px] object-contain rounded-lg" />
-                ) : (
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center text-white"
-                    style={{
-                      background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #ea580c 100%)`
-                    }}
-                  >
-                    <Music className="w-5 h-5" />
-                  </div>
-                )}
-                <span className="font-black text-base text-white uppercase tracking-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                  {conf.festivalName}
-                </span>
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed font-normal">
-                Austin's premier annual live music festival featuring 3 immersive audio-visual stages, global headliners, and community celebration.
-              </p>
-            </div>
-
-            {/* Col 2: Quick Navigation */}
-            <div>
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-200 mb-4">Quick Navigation</h4>
-              <ul className="space-y-2 text-xs text-slate-400">
-                <li><button onClick={() => navigateTo('home')} className="hover:text-fuchsia-400">Home</button></li>
-                <li><button onClick={() => navigateTo('home', 'about')} className="hover:text-fuchsia-400">About the Festival</button></li>
-                <li><button onClick={() => navigateTo('home', 'schedules')} className="hover:text-fuchsia-400">Festival Schedules</button></li>
-                <li><button onClick={() => navigateTo('home', 'speakers')} className="hover:text-fuchsia-400">Artists Lineup</button></li>
-                <li><button onClick={() => navigateTo('home', 'tickets')} className="hover:text-fuchsia-400">Ticket Packages</button></li>
-              </ul>
-            </div>
-
-            {/* Col 3: Inner Pages Directory */}
-            <div>
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-200 mb-4">Inner Pages</h4>
-              <ul className="space-y-2 text-xs text-slate-400">
-                <li><button onClick={() => navigateTo('schedule')} className="hover:text-fuchsia-400">Event Schedule</button></li>
-                <li><button onClick={() => navigateTo('event-details')} className="hover:text-fuchsia-400">Event Details</button></li>
-                <li><button onClick={() => navigateTo('artists')} className="hover:text-fuchsia-400">Artist Directory</button></li>
-                <li><button onClick={() => navigateTo('sponsors')} className="hover:text-fuchsia-400">Sponsors by Tier</button></li>
-                <li><button onClick={() => navigateTo('home', 'contact')} className="hover:text-fuchsia-400">Contact Us</button></li>
-              </ul>
-            </div>
-
-            {/* Col 4: Newsletter Signup */}
-            <div className="space-y-3">
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-200">Festival Newsletter</h4>
-              <p className="text-xs text-slate-400">Subscribe for secret guest DJ sets, schedule updates, and gate announcements.</p>
-              <form onSubmit={handleNewsletterSubmit} className="space-y-2">
-                <input
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Enter email address"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500"
-                />
-                <button
-                  type="submit"
-                  className="w-full py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider transition"
+              <div className="sm:col-span-7 space-y-3">
+                <span
+                  className="text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full inline-block"
+                  style={{ backgroundColor: `${conf.primaryColor}14`, color: conf.primaryColor }}
                 >
-                  Subscribe
-                </button>
-              </form>
-              {newsletterStatus && <div className="text-[11px] text-fuchsia-300">{newsletterStatus}</div>}
+                  {selectedArtist.genre}
+                </span>
+                <h3 className="text-2xl font-extrabold text-[#181B2C]">{selectedArtist.name}</h3>
+                <p className="text-xs font-semibold text-[#5A6075]">Speaking on {selectedArtist.stage}</p>
+                <p className="text-xs sm:text-sm text-[#5A6075] leading-relaxed">{selectedArtist.bio}</p>
+                <div className="pt-2">
+                  <button
+                    onClick={() => {
+                      setSelectedArtist(null);
+                      setSelectedTier('PREMIUM');
+                      setRegModalOpen(true);
+                    }}
+                    style={{ backgroundColor: conf.primaryColor }}
+                    className="px-6 py-2.5 rounded-full text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition"
+                  >
+                    Get Tickets
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+      )}
 
-          <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-            <div>
-              &copy; {new Date().getFullYear()} {conf.festivalName}. All rights reserved &bull; Powered by Confera Platform.
-            </div>
-            <div className="flex items-center space-x-4">
-              <button onClick={() => navigateTo('event-details')} className="hover:text-slate-400">Privacy Policy</button>
-              <span>&bull;</span>
-              <button onClick={() => navigateTo('event-details')} className="hover:text-slate-400">Terms of Entry</button>
-              <span>&bull;</span>
-              <button onClick={() => navigateTo('event-details')} className="hover:text-slate-400">Festival Code</button>
-            </div>
+      {/* =================================================================== */}
+      {/* 13. MINIMAL LIGHT FOOTER                                            */}
+      {/* =================================================================== */}
+      <footer className="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5A6075]">
+          <div>&copy; {new Date().getFullYear()} {conf.festivalName}. Powered by Confera Platform.</div>
+          <div className="flex items-center space-x-3 font-semibold text-[#181B2C]">
+            <Cpu className="w-4 h-4" style={{ color: conf.primaryColor }} />
+            <span>{conf.festivalName}</span>
+          </div>
+          <div className="flex items-center space-x-4">
+            <button onClick={() => navigateTo('home', 'about')} className="hover:text-[#181B2C]">
+              About
+            </button>
+            <span>&bull;</span>
+            <button onClick={() => navigateTo('home', 'contact')} className="hover:text-[#181B2C]">
+              Contact
+            </button>
           </div>
         </div>
       </footer>
@@ -2017,14 +1855,14 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
       {/* REGISTRATION MODAL / DIGITAL TICKET WORKFLOW                        */}
       {/* =================================================================== */}
       {regModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f0f1c] border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-8 text-white shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 sm:p-8 text-[#181B2C] shadow-2xl relative max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => {
                 setRegModalOpen(false);
                 setTicketSuccess(null);
               }}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-white/10 text-slate-400"
+              className="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500"
             >
               <X className="w-5 h-5" />
             </button>
@@ -2041,22 +1879,26 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
                   conferenceName: conf.festivalName,
                   eventTitle: conf.festivalName,
                   logoUrl: theme.logoUrl,
-                  dateStr: conf.displayDates || 'Festival Dates',
-                  timeStr: 'Doors Open 04:00 PM',
-                  venueStr: conf.venue || 'Main Festival Grounds',
+                  dateStr: conf.displayDates || 'Summit Dates',
+                  timeStr: 'Doors Open 08:30 AM',
+                  venueStr: conf.venue || 'Main Convention Center',
                 };
                 return (
                   <div className="text-center space-y-4 py-2">
                     <PrintableTicketContainer ticket={passData} />
-                    <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                       <CheckCircle className="w-7 h-7" />
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#181B2C]">
                       Pass Issued!
                     </h3>
-                    <p className="text-xs text-slate-400">
-                      Download, save, or print your festival pass. Retrieve anytime via{' '}
-                      <Link to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'} className="text-orange-400 font-bold hover:underline">
+                    <p className="text-xs text-[#5A6075]">
+                      Download, save, or print your summit pass. Retrieve anytime via{' '}
+                      <Link
+                        to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
+                        className="font-bold hover:underline"
+                        style={{ color: conf.primaryColor }}
+                      >
                         Find My Ticket
                       </Link>.
                     </p>
@@ -2068,7 +1910,7 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
                           setRegModalOpen(false);
                           setTicketSuccess(null);
                         }}
-                        className="px-4 py-2 rounded-xl border border-white/20 text-slate-300 font-bold text-xs hover:bg-white/10"
+                        className="px-4 py-2 rounded-xl border border-slate-300 text-[#181B2C] font-bold text-xs hover:bg-slate-50"
                       >
                         Done
                       </button>
@@ -2077,78 +1919,78 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
                 );
               })()
             ) : registrationLocked ? (
-              <RegistrationLockedNotice dark onClose={() => setRegModalOpen(false)} />
+              <RegistrationLockedNotice onClose={() => setRegModalOpen(false)} />
             ) : (
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-fuchsia-400">
-                    Festival Pass Checkout
+                  <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: conf.primaryColor }}>
+                    Summit Pass Checkout
                   </span>
-                  <h3 className="text-2xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  <h3 className="text-2xl font-extrabold text-[#181B2C]">
                     Select Delegate Pass
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Fill in attendee credentials to receive encrypted entrance badge.
+                  <p className="text-xs text-[#5A6075] mt-1">
+                    Fill in attendee credentials to receive your encrypted entrance badge.
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1">Pass Tier</label>
+                  <label className="block text-xs font-bold text-[#181B2C] mb-1">Pass Tier</label>
                   <select
                     value={selectedTier}
                     onChange={(e) => setSelectedTier(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/10 text-xs text-white bg-black/40 focus:outline-none focus:border-fuchsia-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#181B2C] bg-white focus:outline-none focus:border-[#3D52FF]"
                   >
-                    <option value="STANDARD" className="bg-[#0f0f1c]">{conf.tier1Name} ({conf.tier1Price})</option>
-                    <option value="PREMIUM" className="bg-[#0f0f1c]">{conf.tier2Name} ({conf.tier2Price})</option>
-                    <option value="VIP" className="bg-[#0f0f1c]">{conf.tier3Name} ({conf.tier3Price})</option>
+                    <option value="STANDARD">{conf.tier1Name} ({conf.tier1Price})</option>
+                    <option value="PREMIUM">{conf.tier2Name} ({conf.tier2Price})</option>
+                    <option value="VIP">{conf.tier3Name} ({conf.tier3Price})</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1">Full Name</label>
+                  <label className="block text-xs font-bold text-[#181B2C] mb-1">Full Name</label>
                   <input
                     type="text"
                     required
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
                     placeholder="e.g. Taylor Smith"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/10 text-xs text-white bg-white/5 focus:outline-none focus:border-fuchsia-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#181B2C] bg-[#F8F9FC] focus:outline-none focus:border-[#3D52FF]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1">Email Address</label>
+                  <label className="block text-xs font-bold text-[#181B2C] mb-1">Email Address</label>
                   <input
                     type="email"
                     required
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
-                    placeholder="e.g. taylor@gmail.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/10 text-xs text-white bg-white/5 focus:outline-none focus:border-fuchsia-500"
+                    placeholder="e.g. taylor@company.io"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#181B2C] bg-[#F8F9FC] focus:outline-none focus:border-[#3D52FF]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">Phone Number</label>
+                    <label className="block text-xs font-bold text-[#181B2C] mb-1">Phone Number</label>
                     <input
                       type="tel"
                       value={regPhone}
                       onChange={(e) => setRegPhone(e.target.value)}
                       placeholder="+1 (555) 000-0000"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/10 text-xs text-white bg-white/5 focus:outline-none focus:border-fuchsia-500"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#181B2C] bg-[#F8F9FC] focus:outline-none focus:border-[#3D52FF]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">Quantity</label>
+                    <label className="block text-xs font-bold text-[#181B2C] mb-1">Quantity</label>
                     <input
                       type="number"
                       min={1}
                       max={10}
                       value={ticketQuantity}
                       onChange={(e) => setTicketQuantity(parseInt(e.target.value) || 1)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/10 text-xs text-white bg-white/5 focus:outline-none focus:border-fuchsia-500"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#181B2C] bg-[#F8F9FC] focus:outline-none focus:border-[#3D52FF]"
                     />
                   </div>
                 </div>
@@ -2156,10 +1998,8 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({ site = {}, isLiveP
                 <button
                   type="submit"
                   disabled={submitting}
-                  style={{
-                    background: `linear-gradient(135deg, ${conf.primaryColor} 0%, #ea580c 100%)`
-                  }}
-                  className="w-full mt-4 py-3.5 rounded-full text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-fuchsia-600/30 hover:opacity-95 transition disabled:opacity-50"
+                  style={{ backgroundColor: conf.primaryColor }}
+                  className="w-full mt-4 py-3.5 rounded-full text-white font-bold text-xs uppercase tracking-wider shadow-md hover:opacity-90 transition disabled:opacity-50"
                 >
                   {submitting ? 'Generating Digital Pass...' : 'Confirm Registration & Issue Pass'}
                 </button>
