@@ -157,7 +157,7 @@ export const HomePage: React.FC = () => {
     },
     {
       question: 'What starter designs and templates are included out of the box?',
-      answer: "Confera's website studio allows organizers to fully customize their conference layout, branding colors, typography, multi-track schedules, and keynote spotlights. Choose from our production-ready Business, Academic, Tech & Innovation, and Exhibition & Trade Show templates."
+      answer: "Confera's website studio allows organizers to fully customize their conference layout, branding colors, typography, multi-track schedules, and keynote spotlights. Choose from our production-ready Business, Academic, Tech And Innovation, and Exhibition & Trade Show templates."
     },
     {
       question: 'How do attendee tickets and QR check-ins work on site?',
@@ -658,8 +658,8 @@ export const HomePage: React.FC = () => {
               },
               {
                 key: 'music-festival',
-                category: 'Tech & Innovation',
-                title: 'Tech & Innovation',
+                category: 'Tech And Innovation',
+                title: 'Tech And Innovation',
                 description: 'A modern technology conference website for AI, cloud computing, cybersecurity, robotics, and startup innovation.',
                 image: '/templates/tech-and-innovation/hero/photo-1581091226825-a6a2a5aee158.avif',
                 delay: 160,

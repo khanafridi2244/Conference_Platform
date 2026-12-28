@@ -7,7 +7,7 @@ import {
   RegistrationLockedNotice,
 } from '../components/tickets/RegistrationLockedNotice';
 import { Conference } from '../templates/conference/Conference';
-import { MusicFestival } from '../templates/music-festival/MusicFestival';
+import { TechAndInnovation } from '../templates/tech-and-innovation/TechAndInnovation';
 import { EducationSummit } from '../templates/education-summit/EducationSummit';
 import { ExhibitionTradeShow } from '../templates/exhibition-trade-show/ExhibitionTradeShow';
 import {
@@ -347,8 +347,8 @@ export const PublicSitePage: React.FC = () => {
   // only fall back to slug when templateKey is unset or 'default'.
   const savedTemplateKey = site.themeConfig?.templateKey;
 
-  if (savedTemplateKey === 'music-festival') {
-    return <MusicFestival site={site} />;
+  if (savedTemplateKey === 'music-festival' || savedTemplateKey === 'tech-and-innovation') {
+    return <TechAndInnovation site={site} />;
   }
 
   if (savedTemplateKey === 'education-summit') {
@@ -364,8 +364,8 @@ export const PublicSitePage: React.FC = () => {
   }
 
   if (!savedTemplateKey || savedTemplateKey === 'default') {
-    if (slug === 'music-festival') {
-      return <MusicFestival site={site} />;
+    if (slug === 'music-festival' || slug === 'tech-and-innovation') {
+      return <TechAndInnovation site={site} />;
     }
     if (slug === 'education-summit') {
       return <EducationSummit site={site} />;

@@ -52,7 +52,7 @@ import {
   Store
 } from 'lucide-react';
 import { Conference, DEFAULT_CONFERENCE_IMAGES } from '../templates/conference/Conference';
-import { MusicFestival, DEFAULT_MUSIC_FESTIVAL_IMAGES, DEFAULT_MUSIC_FESTIVAL_CONFIG } from '../templates/music-festival/MusicFestival';
+import { TechAndInnovation, DEFAULT_MUSIC_FESTIVAL_IMAGES, DEFAULT_MUSIC_FESTIVAL_CONFIG } from '../templates/tech-and-innovation/TechAndInnovation';
 import { EducationSummit, DEFAULT_EDUCATION_SUMMIT_IMAGES, DEFAULT_EDUCATION_SUMMIT_CONFIG } from '../templates/education-summit/EducationSummit';
 import { ExhibitionTradeShow, DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES, DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG } from '../templates/exhibition-trade-show/ExhibitionTradeShow';
 
@@ -1723,7 +1723,7 @@ export const BuilderPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 2. Tech & Innovation Template */}
+                {/* 2. Tech And Innovation Template */}
                 <div
                   className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'music-festival'
                       ? 'border-[#3D52FF] bg-[#f4f6ff] ring-2 ring-[#3D52FF]/20 shadow-md'
@@ -1733,7 +1733,7 @@ export const BuilderPage: React.FC = () => {
                   <div className="relative h-36 rounded-xl overflow-hidden bg-slate-900 mb-3 border border-slate-200">
                     <img
                       src="/templates/tech-and-innovation/hero/photo-1581091226825-a6a2a5aee158.avif"
-                      alt="Tech & Innovation Preview"
+                      alt="Tech And Innovation Preview"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-2.5 left-2.5">
@@ -1745,7 +1745,7 @@ export const BuilderPage: React.FC = () => {
 
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-[#101114]">Tech &amp; Innovation</h4>
+                      <h4 className="text-sm font-bold text-[#101114]">Tech And Innovation</h4>
                       <p className="text-[11px] text-[#686b82] mt-0.5 leading-relaxed">
                         Modern light-theme technology summit layout with AI &amp; engineering tracks, keynote speakers, multi-day agenda, ticket tiers, and gallery lightbox.
                       </p>
@@ -2089,7 +2089,7 @@ export const BuilderPage: React.FC = () => {
                           </h4>
                           <p className="text-[11px] text-[#9497a9]">
                             {themeConfig.templateKey === 'music-festival'
-                              ? 'Secondary capsule photo in the Tech & Innovation hero collage'
+                              ? 'Secondary capsule photo in the Tech And Innovation hero collage'
                               : themeConfig.templateKey === 'education-summit'
                                 ? 'Students engaged in collaborative research lab or classroom workshop'
                                 : themeConfig.templateKey === 'exhibition-trade-show'
@@ -2399,7 +2399,7 @@ export const BuilderPage: React.FC = () => {
                     <div>
                       <h4 className="text-xs font-bold text-[#101114] mb-2">
                         {themeConfig.templateKey === 'music-festival'
-                          ? 'Tech & Innovation Moments Gallery (6 Photos)'
+                          ? 'Tech And Innovation Moments Gallery (6 Photos)'
                           : themeConfig.templateKey === 'education-summit'
                             ? 'Campus & Academic Sessions Gallery (6 Photos)'
                             : themeConfig.templateKey === 'exhibition-trade-show'
@@ -2886,7 +2886,7 @@ export const BuilderPage: React.FC = () => {
                 <div>
                   <h3 className="text-sm font-bold text-[#101114] mb-1">
                     {themeConfig.templateKey === 'music-festival'
-                      ? 'Tech & Innovation Highlights (6 Feature Cards)'
+                      ? 'Tech And Innovation Highlights (6 Feature Cards)'
                       : themeConfig.templateKey === 'education-summit'
                         ? 'Why Attend Educational Pillars (6 Feature Cards)'
                         : themeConfig.templateKey === 'exhibition-trade-show'
@@ -3868,8 +3868,8 @@ export const BuilderPage: React.FC = () => {
               const key = themeConfig.templateKey;
               if (key === 'music-festival') {
                 return (
-                  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#070710]">
-                    <MusicFestival site={buildPreviewSite('music-festival')} isLivePreview={true} />
+                  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white">
+                    <TechAndInnovation site={buildPreviewSite('music-festival')} isLivePreview={true} />
                   </div>
                 );
               }

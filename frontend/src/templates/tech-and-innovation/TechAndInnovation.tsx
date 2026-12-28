@@ -41,7 +41,6 @@ import {
 } from 'lucide-react';
 import api from '../../services/api';
 import { buildDynamicSchedule } from '../../utils/scheduleHelpers';
-import { useEventCountdown } from '../../hooks/useEventCountdown';
 import { validateContactFields } from '../../utils/contactValidation';
 import { mergeTemplateConfig } from '../../utils/templateConfig';
 
@@ -54,10 +53,10 @@ export const DEFAULT_MUSIC_FESTIVAL_IMAGES = {
   heroSecondary: '/templates/tech-and-innovation/hero/photo-1581092795360-fd1ca04f0952.avif',
   introImg: '/templates/tech-and-innovation/about/photo-1498050108023-c5249f4df085.avif',
   ctaBanner: '/templates/tech-and-innovation/backgrounds/photo-1504384764586-bb4cdc1707b0.avif',
-  feature1: '/templates/tech-and-innovation/backgrounds/photo-1580894908361-967195033215.avif',
-  feature2: '/templates/tech-and-innovation/backgrounds/photo-1581091226033-d5c48150dbaa.avif',
-  feature3: '/templates/tech-and-innovation/backgrounds/photo-1581092334651-ddf26d9a09d0.avif',
-  feature4: '/templates/tech-and-innovation/backgrounds/photo-1531482615713-2afd69097998.avif',
+  feature1: '/templates/tech-and-innovation/speakers/images.jfif',
+  feature2: '/templates/tech-and-innovation/speakers/images (1).jfif',
+  feature3: '/templates/tech-and-innovation/speakers/images (2).jfif',
+  feature4: '/templates/tech-and-innovation/speakers/images (3).jfif',
   gallery1: '/templates/tech-and-innovation/gallery/photo-1565876427310-0695a4ff03b7.avif',
   gallery2: '/templates/tech-and-innovation/gallery/photo-1581091215367-9b6c00b3035a.avif',
   gallery3: '/templates/tech-and-innovation/gallery/photo-1605810230434-7631ac76ec81.avif',
@@ -70,7 +69,7 @@ export const DEFAULT_MUSIC_FESTIVAL_IMAGES = {
 // CENTRALIZED DEFAULT CONFIGURATION FOR TECH & INNOVATION TEMPLATE
 // =============================================================================
 export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
-  festivalName: 'NEXTGEN TECH & INNOVATION 2026',
+  festivalName: 'NEXTGEN TECH AND INNOVATION 2026',
   festivalSubtitle:
     'Three Days of Applied AI, Cloud Architecture, Cybersecurity, Robotics, and Venture Innovation.',
   eventDate: '2026-09-18T09:00:00',
@@ -85,7 +84,7 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
   aboutTitle: 'Shaping Tomorrow’s Digital Frontier',
   aboutSubtitle: 'ABOUT THE SUMMIT',
   aboutDescription:
-    'NextGen Tech & Innovation brings together AI researchers, principal software engineers, cybersecurity leaders, robotics pioneers, and startup founders for three days of deep technical keynotes, live engineering labs, and high-impact networking.',
+    'NextGen Tech And Innovation brings together AI researchers, principal software engineers, cybersecurity leaders, robotics pioneers, and startup founders for three days of deep technical keynotes, live engineering labs, and high-impact networking.',
   check1: 'Keynotes & technical deep-dives across AI, Cloud Computing, and Cybersecurity',
   check2: '5 dedicated engineering tracks featuring live robotics and DevOps demonstrations',
   check3: 'Startup pitch arena, enterprise transformation roundtables, and founder mixers',
@@ -165,7 +164,7 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
       genre: 'AI & Machine Learning',
       stage: 'Keynote Hall A',
       bio: 'VP of AI Research pioneering reliable reasoning models, distributed training, and enterprise alignment.',
-      image: '/templates/tech-and-innovation/backgrounds/photo-1580894908361-967195033215.avif',
+      image: '/templates/tech-and-innovation/speakers/images (6).jfif',
       socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
@@ -174,7 +173,7 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
       genre: 'Cloud Architecture',
       stage: 'Infrastructure Stage',
       bio: 'Principal Cloud Architect leading global high-availability platforms and low-latency edge networks.',
-      image: '/templates/tech-and-innovation/backgrounds/photo-1581091226033-d5c48150dbaa.avif',
+      image: '/templates/tech-and-innovation/speakers/images (1).jfif',
       socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
@@ -183,7 +182,7 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
       genre: 'Cybersecurity',
       stage: 'Security Summit',
       bio: 'Chief Security Officer specializing in zero-trust architectures, AI threat defense, and resilient cloud ops.',
-      image: '/templates/tech-and-innovation/backgrounds/photo-1581092334651-ddf26d9a09d0.avif',
+      image: '/templates/tech-and-innovation/speakers/images (7).jfif',
       socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
@@ -192,16 +191,16 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
       genre: 'Robotics & Embodied AI',
       stage: 'Robotics Arena',
       bio: 'Head of Robotics building autonomous spatial perception and real-time sensor fusion systems.',
-      image: '/templates/tech-and-innovation/backgrounds/photo-1531482615713-2afd69097998.avif',
+      image: '/templates/tech-and-innovation/speakers/images (3).jfif',
       socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
-      id: 'sofia-alvarez',
-      name: 'Sofia Alvarez',
+      id: 'daniel-alvarez',
+      name: 'Daniel Alvarez',
       genre: 'Software Engineering',
       stage: 'DevTools Track',
       bio: 'Staff Systems Engineer focused on developer productivity, Rust tooling, and distributed observability.',
-      image: '/templates/tech-and-innovation/backgrounds/photo-1534972195531-d756b9bfa9f2.avif',
+      image: '/templates/tech-and-innovation/speakers/images (4).jfif',
       socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
     {
@@ -210,7 +209,7 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
       genre: 'Startups & Venture',
       stage: 'Founder Stage',
       bio: 'Managing Partner backing technical founders in applied AI, developer infrastructure, and deep tech.',
-      image: '/templates/tech-and-innovation/backgrounds/photo-1607705703571-c5a8695f18f6.avif',
+      image: '/templates/tech-and-innovation/speakers/images (5).jfif',
       socials: { twitter: '#', instagram: '#', spotify: '#' },
     },
   ],
@@ -226,7 +225,7 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
       { id: 'd1-6', time: '04:15 PM', artist: 'Embodied AI & Next-Gen Robotics Showcase', genre: 'Liam O’Connor • Robotics', stage: 'Robotics Arena', isBreak: false },
     ],
     day2: [
-      { id: 'd2-1', time: '09:30 AM', artist: 'High-Velocity Developer Platforms & AI Copilots', genre: 'Sofia Alvarez • Software Dev', stage: 'DevTools Track', isBreak: false },
+      { id: 'd2-1', time: '09:30 AM', artist: 'High-Velocity Developer Platforms & AI Copilots', genre: 'Daniel Alvarez • Software Dev', stage: 'DevTools Track', isBreak: false },
       { id: 'd2-2', time: '11:00 AM', artist: 'Hands-On Workshop: Production RAG & Agent Workflows', genre: 'Applied AI Lab', stage: 'Workshop Room B', isBreak: false },
       { id: 'd2-3', time: '12:45 PM', artist: 'Founders & Investors Luncheon', genre: 'Venture Networking', stage: 'Founder Lounge', isBreak: true },
       { id: 'd2-4', time: '02:00 PM', artist: 'Enterprise Digital Transformation Playbook', genre: 'CIO Panel • Strategy', stage: 'Keynote Hall A', isBreak: false },
@@ -237,7 +236,7 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
       { id: 'd3-1', time: '09:30 AM', artist: 'Post-Quantum Cryptography & Cloud Compliance', genre: 'Priya Nair • Security', stage: 'Security Summit', isBreak: false },
       { id: 'd3-2', time: '11:15 AM', artist: 'Edge AI, IoT & Real-Time Telemetry at Scale', genre: 'Marcus Chen • Emerging Tech', stage: 'Infrastructure Stage', isBreak: false },
       { id: 'd3-3', time: '01:00 PM', artist: 'Innovation Awards & Community Lunch', genre: 'Awards Ceremony', stage: 'Main Atrium', isBreak: true },
-      { id: 'd3-4', time: '02:30 PM', artist: 'Building Resilient Engineering Teams in 2026', genre: 'Sofia Alvarez • Leadership', stage: 'DevTools Track', isBreak: false },
+      { id: 'd3-4', time: '02:30 PM', artist: 'Building Resilient Engineering Teams in 2026', genre: 'Daniel Alvarez • Leadership', stage: 'DevTools Track', isBreak: false },
       { id: 'd3-5', time: '04:00 PM', artist: 'Closing Fireside: What Comes After Foundation Models?', genre: 'Dr. Elena Rostova & Devon Brooks', stage: 'Keynote Hall A', isBreak: false },
     ],
   },
@@ -258,21 +257,21 @@ export const DEFAULT_MUSIC_FESTIVAL_CONFIG = {
       id: 't1',
       name: 'Maya Lin',
       role: 'VP of Engineering, CloudScale',
-      avatar: '/templates/tech-and-innovation/backgrounds/photo-1580894908361-967195033215.avif',
+      avatar: '/templates/tech-and-innovation/speakers/images.jfif',
       text: 'The technical depth across the AI and distributed systems tracks was unmatched. Our architecture team walked away with patterns we deployed the following week.',
     },
     {
       id: 't2',
       name: 'Marcus Vance',
       role: 'Principal Security Architect',
-      avatar: '/templates/tech-and-innovation/backgrounds/photo-1581091226033-d5c48150dbaa.avif',
+      avatar: '/templates/tech-and-innovation/speakers/images (1).jfif',
       text: 'From seamless QR badge check-in to deeply practical cybersecurity workshops, every session was signal without fluff.',
     },
     {
       id: 't3',
       name: 'Chloe Zhang',
       role: 'Founder & CTO, RoboGrid',
-      avatar: '/templates/tech-and-innovation/backgrounds/photo-1581092334651-ddf26d9a09d0.avif',
+      avatar: '/templates/tech-and-innovation/speakers/images (2).jfif',
       text: 'We met two strategic enterprise partners and our lead seed investor right in the Innovation Hall. Worth every minute.',
     },
   ],
@@ -349,7 +348,7 @@ export interface MusicFestivalProps {
   initialView?: string;
 }
 
-export const MusicFestival: React.FC<MusicFestivalProps> = ({
+export const TechAndInnovation: React.FC<MusicFestivalProps> = ({
   site = {},
   isLivePreview = false,
   initialView = 'home',
@@ -461,9 +460,6 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({
   // Newsletter State
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState<string | null>(null);
-
-  // Live Countdown State (targets saved event.startAt, falls back to conf.eventDate)
-  const timeLeft = useEventCountdown(event.startAt || conf.eventDate, event.endAt);
 
   // Smooth Scroll Navigation (One-Page Website)
   const navigateTo = (view: string, targetId?: string) => {
@@ -767,7 +763,7 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({
                 className="text-[10px] font-bold tracking-widest uppercase"
                 style={{ color: conf.primaryColor }}
               >
-                Tech &amp; Innovation
+                Tech And Innovation
               </span>
             </div>
           </button>
@@ -1214,51 +1210,6 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({
           </section>
 
           {/* ================================================================= */}
-          {/* 6. DARK NAVY COUNTDOWN BANNER (#1E2235)                           */}
-          {/* ================================================================= */}
-          <section className="py-14 px-4 sm:px-6 lg:px-8 bg-white">
-            <TechReveal variant="up">
-              <div className="max-w-5xl mx-auto rounded-2xl bg-[#1E2235] text-white px-6 sm:px-12 py-10 shadow-xl">
-                {timeLeft.status === 'LIVE' ? (
-                  <div className="text-center py-3">
-                    <span className="inline-flex items-center gap-2 text-lg font-bold uppercase tracking-widest text-emerald-400">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>Summit Is Live Now</span>
-                    </span>
-                  </div>
-                ) : timeLeft.status === 'ENDED' ? (
-                  <div className="text-center py-3">
-                    <span className="text-lg font-bold uppercase tracking-widest text-slate-300">
-                      Summit Has Concluded
-                    </span>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center items-center">
-                    {[
-                      { val: timeLeft.days, label: 'Days' },
-                      { val: timeLeft.hours, label: 'Hours' },
-                      { val: timeLeft.minutes, label: 'Minutes' },
-                      { val: timeLeft.seconds, label: 'Seconds' },
-                    ].map((unit) => (
-                      <div key={unit.label} className="flex items-baseline justify-center gap-2">
-                        <span
-                          className="text-4xl sm:text-5xl font-extrabold tracking-tight"
-                          style={{ color: conf.primaryColor }}
-                        >
-                          {String(unit.val).padStart(2, '0')}
-                        </span>
-                        <span className="text-xs sm:text-sm font-medium text-white/85">
-                          {unit.label}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </TechReveal>
-          </section>
-
-          {/* ================================================================= */}
           {/* 7. EVENT SCHEDULE (Left Intro + Right Tabs & Timeline)            */}
           {/* ================================================================= */}
           <section id="schedules" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
@@ -1601,52 +1552,12 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({
           </section>
 
           {/* ================================================================= */}
-          {/* 11. PROMO CTA BANNER (Dark Navy #1E2235 + Blue Highlight)         */}
-          {/* ================================================================= */}
-          <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
-            <TechReveal variant="up">
-              <div
-                onClick={() => {
-                  setSelectedTier('PREMIUM');
-                  setRegModalOpen(true);
-                }}
-                className="max-w-5xl mx-auto rounded-2xl bg-[#1E2235] text-white px-8 sm:px-14 py-10 flex flex-col sm:flex-row items-center justify-between gap-6 cursor-pointer group hover:bg-[#181B2C] transition-colors shadow-xl"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 text-center sm:text-left">
-                  <div>
-                    <span
-                      className="text-4xl sm:text-5xl font-extrabold tracking-tight"
-                      style={{ color: conf.primaryColor }}
-                    >
-                      30% Off
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white">
-                      Secure Your Summit Pass Today
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                      Early-bird engineering and startup delegation rates available for a limited time.
-                    </p>
-                  </div>
-                </div>
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                  style={{ backgroundColor: `${conf.primaryColor}22`, color: conf.primaryColor }}
-                >
-                  <ArrowUpRight className="w-6 h-6" />
-                </div>
-              </div>
-            </TechReveal>
-          </section>
-
-          {/* ================================================================= */}
           {/* 12. CONTACT, NEWSLETTER & VENUE                                   */}
           {/* ================================================================= */}
           <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F8F9FC] border-t border-slate-100">
-            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               {/* Left: Contact Form */}
-              <div className="lg:col-span-7 bg-white p-7 sm:p-9 rounded-2xl border border-slate-200 shadow-xs space-y-5">
+              <div className="lg:col-span-7 bg-white p-7 sm:p-9 rounded-2xl border border-slate-200 shadow-xs space-y-5 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075] mb-2">
                     <span className="w-5 h-px bg-slate-400" />
@@ -1723,7 +1634,7 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({
               </div>
 
               {/* Right: Newsletter & Venue Info */}
-              <div className="lg:col-span-5 space-y-6">
+              <div className="lg:col-span-5 flex flex-col gap-6 h-full">
                 <div className="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#5A6075]">
                     <span className="w-5 h-px bg-slate-400" />
@@ -1758,7 +1669,7 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({
                   )}
                 </div>
 
-                <div className="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                <div className="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4 flex-1 flex flex-col justify-center">
                   <h4 className="font-bold text-sm text-[#181B2C]">Venue &amp; Direct Desk</h4>
                   <div className="space-y-3 text-xs text-[#5A6075]">
                     <div className="flex items-start gap-2.5">
@@ -1830,23 +1741,49 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({
       )}
 
       {/* =================================================================== */}
-      {/* 13. MINIMAL LIGHT FOOTER                                            */}
+      {/* 13. LIGHT FOOTER WITH ALL NAVIGATION LINKS                          */}
       {/* =================================================================== */}
-      <footer className="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5A6075]">
-          <div>&copy; {new Date().getFullYear()} {conf.festivalName}. Powered by Confera Platform.</div>
-          <div className="flex items-center space-x-3 font-semibold text-[#181B2C]">
-            <Cpu className="w-4 h-4" style={{ color: conf.primaryColor }} />
-            <span>{conf.festivalName}</span>
+      <footer className="bg-white border-t border-slate-200 py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto space-y-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <button
+              onClick={() => navigateTo('home')}
+              className="flex items-center space-x-2.5 font-bold text-sm text-[#181B2C]"
+            >
+              <Cpu className="w-4 h-4" style={{ color: conf.primaryColor }} />
+              <span>{conf.festivalName}</span>
+            </button>
+
+            <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#5A6075]">
+              <button onClick={() => navigateTo('home')} className="hover:text-[#181B2C] transition-colors">Home</button>
+              <button onClick={() => navigateTo('home', 'about')} className="hover:text-[#181B2C] transition-colors">About</button>
+              <button onClick={() => navigateTo('home', 'speakers')} className="hover:text-[#181B2C] transition-colors">Speakers</button>
+              <button onClick={() => navigateTo('home', 'schedules')} className="hover:text-[#181B2C] transition-colors">Schedule</button>
+              <button onClick={() => navigateTo('home', 'tickets')} className="hover:text-[#181B2C] transition-colors">Tickets</button>
+              <button onClick={() => navigateTo('home', 'sponsors')} className="hover:text-[#181B2C] transition-colors">Sponsors</button>
+              <button onClick={() => navigateTo('home', 'gallery')} className="hover:text-[#181B2C] transition-colors">Gallery</button>
+              <button onClick={() => navigateTo('home', 'contact')} className="hover:text-[#181B2C] transition-colors">Contact</button>
+              <Link
+                to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
+                className="font-semibold hover:opacity-80 transition-opacity"
+                style={{ color: conf.primaryColor }}
+              >
+                Find My Ticket
+              </Link>
+            </nav>
           </div>
-          <div className="flex items-center space-x-4">
-            <button onClick={() => navigateTo('home', 'about')} className="hover:text-[#181B2C]">
-              About
-            </button>
-            <span>&bull;</span>
-            <button onClick={() => navigateTo('home', 'contact')} className="hover:text-[#181B2C]">
-              Contact
-            </button>
+
+          <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5A6075]">
+            <div>&copy; {new Date().getFullYear()} {conf.festivalName}. Powered by Confera Platform.</div>
+            <div className="flex items-center space-x-4">
+              <button onClick={() => navigateTo('home', 'tickets')} className="hover:text-[#181B2C]">
+                Passes
+              </button>
+              <span>&bull;</span>
+              <button onClick={() => navigateTo('home', 'contact')} className="hover:text-[#181B2C]">
+                Venue &amp; Support
+              </button>
+            </div>
           </div>
         </div>
       </footer>
@@ -2012,4 +1949,7 @@ export const MusicFestival: React.FC<MusicFestivalProps> = ({
   );
 };
 
-export default MusicFestival;
+export const MusicFestival = TechAndInnovation;
+export const DEFAULT_TECH_AND_INNOVATION_IMAGES = DEFAULT_MUSIC_FESTIVAL_IMAGES;
+export const DEFAULT_TECH_AND_INNOVATION_CONFIG = DEFAULT_MUSIC_FESTIVAL_CONFIG;
+export default TechAndInnovation;

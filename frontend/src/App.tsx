@@ -13,7 +13,7 @@ import { PublicSitePage } from './pages/PublicSitePage';
 import { PaymentVerifyPage } from './pages/PaymentVerifyPage';
 import { FindMyTicketPage } from './pages/FindMyTicketPage';
 import { Conference } from './templates/conference/Conference';
-import { MusicFestival } from './templates/music-festival/MusicFestival';
+import { TechAndInnovation } from './templates/tech-and-innovation/TechAndInnovation';
 import { EducationSummit } from './templates/education-summit/EducationSummit';
 import { ExhibitionTradeShow } from './templates/exhibition-trade-show/ExhibitionTradeShow';
 import { TemplatePreviewShell } from './components/layout/TemplatePreviewShell';
@@ -141,8 +141,16 @@ export const App: React.FC = () => {
           <Route
             path="/templates/music-festival"
             element={
-              <TemplatePreviewShell templateKey="music-festival" templateName="Music Festival">
-                <MusicFestival isLivePreview={true} />
+              <TemplatePreviewShell templateKey="music-festival" templateName="Tech And Innovation">
+                <TechAndInnovation isLivePreview={true} />
+              </TemplatePreviewShell>
+            }
+          />
+          <Route
+            path="/templates/tech-and-innovation"
+            element={
+              <TemplatePreviewShell templateKey="music-festival" templateName="Tech And Innovation">
+                <TechAndInnovation isLivePreview={true} />
               </TemplatePreviewShell>
             }
           />
