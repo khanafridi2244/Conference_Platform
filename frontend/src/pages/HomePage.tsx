@@ -653,7 +653,7 @@ export const HomePage: React.FC = () => {
                 category: 'Education',
                 title: 'Academic',
                 description: 'A professional website for educational conferences, academic seminars, workshops, and learning events.',
-                image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
+                image: '/templates/education/images/hero/hero-bg.avif',
                 delay: 80,
               },
               {

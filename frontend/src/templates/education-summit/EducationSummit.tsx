@@ -97,22 +97,22 @@ const SummitReveal: React.FC<{
 // CENTRALIZED DEFAULT IMAGES FOR EDUCATION SUMMIT TEMPLATE
 // =============================================================================
 export const DEFAULT_EDUCATION_SUMMIT_IMAGES = {
-  heroBg: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80',
-  heroSecondary: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80',
-  introImg: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80',
-  ctaBanner: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80',
-  feature1: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80',
-  feature2: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80',
-  feature3: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80',
-  feature4: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80',
-  feature5: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80',
-  feature6: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80',
-  gallery1: 'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=800&q=80',
-  gallery2: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
-  gallery3: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80',
-  gallery4: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
-  gallery5: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80',
-  gallery6: 'https://images.unsplash.com/photo-1507842229451-79b1be8d62ee?auto=format&fit=crop&w=800&q=80',
+  heroBg: '/templates/education/images/hero/hero-bg.avif',
+  heroSecondary: '/templates/education/images/hero/hero-secondary.avif',
+  introImg: '/templates/education/images/introduction/intro-stage.avif',
+  ctaBanner: '/templates/education/images/gallery/gallery-1.avif',
+  feature1: '/templates/education/images/features/feature-1.avif',
+  feature2: '/templates/education/images/features/feature-2.avif',
+  feature3: '/templates/education/images/features/feature-3.avif',
+  feature4: '/templates/education/images/features/feature-4.avif',
+  feature5: '/templates/education/images/features/feature-5.avif',
+  feature6: '/templates/education/images/features/feature-6.avif',
+  gallery1: '/templates/education/images/gallery/gallery-1.avif',
+  gallery2: '/templates/education/images/gallery/gallery-2.avif',
+  gallery3: '/templates/education/images/gallery/gallery-3.avif',
+  gallery4: '/templates/education/images/gallery/gallery-4.avif',
+  gallery5: '/templates/education/images/gallery/gallery-5.avif',
+  gallery6: '/templates/education/images/gallery/gallery-6.avif',
 };
 
 // =============================================================================
@@ -163,7 +163,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       roleTitle: 'Dean of Computer Science & Learning Systems',
       company: 'MIT',
       bio: 'Pioneering researcher in intelligent tutoring systems and equitable STEM pedagogy with over 20 years of curriculum leadership.',
-      avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
+      avatarUrl: '/templates/education/images/speakers/speaker-1.avif',
       socials: { twitter: '#', linkedin: '#', web: '#' }
     },
     {
@@ -172,7 +172,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       roleTitle: 'Chair of Global Educational Policy',
       company: 'Oxford University',
       bio: 'Author of three foundational texts on institutional reform, cross-border university credentials, and access in developing economies.',
-      avatarUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
+      avatarUrl: '/templates/education/images/speakers/speaker-2.avif',
       socials: { twitter: '#', linkedin: '#', web: '#' }
     },
     {
@@ -181,7 +181,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       roleTitle: 'Director of Cognitive Science & AI Learning',
       company: 'Stanford University',
       bio: 'Leading researcher investigating neural mechanisms of student retention and adaptive learning interfaces.',
-      avatarUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80',
+      avatarUrl: '/templates/education/images/speakers/speaker-3.avif',
       socials: { twitter: '#', linkedin: '#', web: '#' }
     },
     {
@@ -190,7 +190,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       roleTitle: 'Lead Researcher in Pedagogical Technology',
       company: 'Cambridge University',
       bio: 'Advisor to international education ministries on high-impact hybrid instruction and lifelong learning architectures.',
-      avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+      avatarUrl: '/templates/education/images/speakers/speaker-4.avif',
       socials: { twitter: '#', linkedin: '#', web: '#' }
     }
   ],
@@ -236,7 +236,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       date: 'Sep 28, 2026',
       category: 'Research Grants',
       summary: 'The Summit Advisory Board in collaboration with leading educational foundations has opened 50 fully-funded research travel fellowships.',
-      image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80'
+      image: '/templates/education/images/gallery/gallery-1.avif'
     },
     {
       id: 'news-2',
@@ -244,7 +244,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       date: 'Oct 02, 2026',
       category: 'Program Updates',
       summary: 'Delegates can now pre-register for specialized pedagogy labs and hands-on curriculum engineering workshops through their attendee portal.',
-      image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80'
+      image: '/templates/education/images/gallery/gallery-3.avif'
     },
     {
       id: 'news-3',
@@ -252,7 +252,7 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       date: 'Oct 08, 2026',
       category: 'Partnership',
       summary: 'Distinguished university faculties across North America, Europe, and Asia have pledged official delegation delegations and research tracks.',
-      image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80'
+      image: '/templates/education/images/gallery/gallery-6.avif'
     }
   ],
 
@@ -263,21 +263,21 @@ export const DEFAULT_EDUCATION_SUMMIT_CONFIG = {
       role: 'Postdoctoral Fellow in Cognitive Science',
       institution: 'Columbia University',
       text: 'The Education Summit provided unparalleled opportunities to present our longitudinal learning findings to deans and researchers who directly implement policy.',
-      avatar: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&q=80'
+      avatar: '/templates/education/images/speakers/speaker-1.avif'
     },
     {
       name: 'James Thornton',
       role: 'Curriculum Director',
       institution: 'Northeast Academic Alliance',
       text: 'The workshop on AI-assisted formative assessment was the most actionable session I have attended in a decade. Truly exceptional professional development.',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80'
+      avatar: '/templates/education/images/speakers/speaker-2.avif'
     },
     {
       name: 'Prof. Elena Rostova',
       role: 'Chair of Modern Languages',
       institution: 'University of Toronto',
       text: 'A beautifully organized conference with rigorous academic dialogue and high-energy networking. I will bring my entire department next year.',
-      avatar: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=200&q=80'
+      avatar: '/templates/education/images/speakers/speaker-3.avif'
     }
   ],
 
