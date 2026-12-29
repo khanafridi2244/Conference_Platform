@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80">
+  <rect width="240" height="80" rx="16" fill="#ebf9e8" stroke="#d6e5d4" stroke-width="2"/>
+  <circle cx="44" cy="40" r="16" fill="#26332d"/>
+  <path d="M44 31v18M35 40h18" stroke="#85fa6d" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="74" y="46" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#26332d">MEDCORE LABS</text>
+</svg>

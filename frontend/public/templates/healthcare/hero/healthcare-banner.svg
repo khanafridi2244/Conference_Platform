@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F4C5C"/>
+      <stop offset="100%" stop-color="#146C78"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#0EA5A4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0EA5A4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1400" height="800" fill="url(#g)"/>
+  <rect width="1400" height="800" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="200" x2="1400" y2="200"/>
+    <line x1="0" y1="400" x2="1400" y2="400"/>
+    <line x1="0" y1="600" x2="1400" y2="600"/>
+    <line x1="350" y1="0" x2="350" y2="800"/>
+    <line x1="700" y1="0" x2="700" y2="800"/>
+    <line x1="1050" y1="0" x2="1050" y2="800"/>
+  </g>
+  <rect x="668" y="240" width="64" height="192" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <rect x="604" y="304" width="192" height="64" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <text x="50%" y="576" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="44">Clinical Innovation Auditorium</text>
+  <text x="50%" y="632" text-anchor="middle" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="26">Replace with conference hall photo</text>
+</svg>

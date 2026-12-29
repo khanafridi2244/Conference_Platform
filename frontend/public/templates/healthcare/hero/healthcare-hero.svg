@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B3B3C"/>
+      <stop offset="100%" stop-color="#0F5254"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#0EA5A4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0EA5A4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="225" x2="1600" y2="225"/>
+    <line x1="0" y1="450" x2="1600" y2="450"/>
+    <line x1="0" y1="675" x2="1600" y2="675"/>
+    <line x1="400" y1="0" x2="400" y2="900"/>
+    <line x1="800" y1="0" x2="800" y2="900"/>
+    <line x1="1200" y1="0" x2="1200" y2="900"/>
+  </g>
+  <rect x="764" y="270" width="72" height="216" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <rect x="692" y="342" width="216" height="72" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <text x="50%" y="648" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="50">Global Medical & Clinical Summit</text>
+  <text x="50%" y="711" text-anchor="middle" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="29">Replace with medical conference hero image</text>
+</svg>

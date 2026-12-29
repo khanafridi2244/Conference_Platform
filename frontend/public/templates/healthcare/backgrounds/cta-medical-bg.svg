@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#082F36"/>
+      <stop offset="100%" stop-color="#0E4E58"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#0EA5A4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0EA5A4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#g)"/>
+  <rect width="1600" height="700" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="175" x2="1600" y2="175"/>
+    <line x1="0" y1="350" x2="1600" y2="350"/>
+    <line x1="0" y1="525" x2="1600" y2="525"/>
+    <line x1="400" y1="0" x2="400" y2="700"/>
+    <line x1="800" y1="0" x2="800" y2="700"/>
+    <line x1="1200" y1="0" x2="1200" y2="700"/>
+  </g>
+  <rect x="772" y="210" width="56" height="168" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <rect x="716" y="266" width="168" height="56" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <text x="50%" y="504" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="39">Medical Research Symposium</text>
+  <text x="50%" y="553" text-anchor="middle" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="22">Replace with background banner</text>
+</svg>

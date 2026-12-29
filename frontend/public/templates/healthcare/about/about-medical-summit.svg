@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D3B46"/>
+      <stop offset="100%" stop-color="#165B6D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#0EA5A4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0EA5A4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="800" fill="url(#g)"/>
+  <rect width="1000" height="800" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="200" x2="1000" y2="200"/>
+    <line x1="0" y1="400" x2="1000" y2="400"/>
+    <line x1="0" y1="600" x2="1000" y2="600"/>
+    <line x1="250" y1="0" x2="250" y2="800"/>
+    <line x1="500" y1="0" x2="500" y2="800"/>
+    <line x1="750" y1="0" x2="750" y2="800"/>
+  </g>
+  <rect x="468" y="240" width="64" height="192" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <rect x="404" y="304" width="192" height="64" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <text x="50%" y="576" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="44">Advancing Healthcare Together</text>
+  <text x="50%" y="632" text-anchor="middle" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="26">Replace with medical symposium photo</text>
+</svg>

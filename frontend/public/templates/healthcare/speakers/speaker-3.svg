@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="700" viewBox="0 0 600 700">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F4C5C"/>
+      <stop offset="100%" stop-color="#1A6E82"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#0EA5A4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0EA5A4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="700" fill="url(#g)"/>
+  <rect width="600" height="700" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="175" x2="600" y2="175"/>
+    <line x1="0" y1="350" x2="600" y2="350"/>
+    <line x1="0" y1="525" x2="600" y2="525"/>
+    <line x1="150" y1="0" x2="150" y2="700"/>
+    <line x1="300" y1="0" x2="300" y2="700"/>
+    <line x1="450" y1="0" x2="450" y2="700"/>
+  </g>
+  <rect x="276" y="222" width="48" height="144" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <rect x="228" y="270" width="144" height="48" rx="6" fill="#0EA5A4" opacity="0.45"/>
+  <text x="50%" y="504" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="33">Dr. Priya Ramanathan</text>
+  <text x="50%" y="553" text-anchor="middle" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="19">VP of Clinical Biotech</text>
+</svg>
