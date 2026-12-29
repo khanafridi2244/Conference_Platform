@@ -1893,34 +1893,34 @@ export const BuilderPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 4. Exhibition & Trade Show (Production Starter Layout) */}
-                <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'exhibition-trade-show' ? 'border-[#FF6B00] ring-2 ring-[#FF6B00]/20 bg-orange-50/20' : 'border-[#dedee5] bg-white'}`}>
-                  <div className="relative h-32 rounded-xl overflow-hidden bg-slate-900 mb-3 border border-slate-200">
+                {/* 4. Healthcare & Medical Conference */}
+                <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'exhibition-trade-show' ? 'border-[#26332d] ring-2 ring-[#85fa6d]/50 bg-[#ebf9e8]/50' : 'border-[#dedee5] bg-white'}`}>
+                  <div className="relative h-32 rounded-xl overflow-hidden bg-[#26332d] mb-3 border border-[#d6e5d4]">
                     <img
-                      src="/templates/exhibition/images/hero-hall.jpg"
-                      alt="Exhibition & Trade Show Preview"
+                      src="/templates/healthcare/hero/photo-1616161561088-27b0e908db3d.avif"
+                      alt="Healthcare & Medical Conference Preview"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-2.5 left-2.5">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FF6B00] text-white shadow-sm">
-                        {themeConfig.templateKey === 'exhibition-trade-show' ? 'Active Template' : 'Trade Show & Expo'}
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#85fa6d] text-[#26332d] shadow-sm">
+                        {themeConfig.templateKey === 'exhibition-trade-show' ? 'Active Template' : 'Healthcare & MedTech'}
                       </span>
                     </div>
                   </div>
-                  <h4 className="text-xs font-bold text-[#101114]">Exhibition & Trade Show</h4>
+                  <h4 className="text-xs font-bold text-[#101114]">Healthcare &amp; Medical Conference</h4>
                   <p className="text-[11px] text-[#686b82] mt-0.5">
-                    Light modern expo layout inspired by Evevit: interactive booth map, exhibitor directory, session streams, and multi-tier badges.
+                    Modern healthcare &amp; clinical congress layout inspired by Curevo: interactive pavilion map, MedTech directory, CME schedule, and delegate passes.
                   </p>
 
                   <div className="mt-3 flex flex-wrap gap-1 mb-3">
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-orange-50 text-[#FF6B00]">
-                      Interactive Floor Plan
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ebf9e8] text-[#26332d]">
+                      Interactive Pavilion Map
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-orange-50 text-[#FF6B00]">
-                      Exhibitors Directory
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ebf9e8] text-[#26332d]">
+                      MedTech Directory
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-orange-50 text-[#FF6B00]">
-                      Booth Inspector
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ebf9e8] text-[#26332d]">
+                      CME Passes
                     </span>
                   </div>
 
@@ -1932,8 +1932,8 @@ export const BuilderPage: React.FC = () => {
                         setThemeConfig({
                           ...themeConfig,
                           templateKey: 'exhibition-trade-show',
-                          primaryColor: '#FF6B00',
-                          secondaryColor: '#0A1128'
+                          primaryColor: '#85fa6d',
+                          secondaryColor: '#26332d'
                         });
                         setTemplateImages({
                           heroBg: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.heroBg,
@@ -2184,10 +2184,10 @@ export const BuilderPage: React.FC = () => {
                       { key: 'feature3', title: 'Feature 3: Expert Guidance & Mentorship', defaultUrl: DEFAULT_EDUCATION_SUMMIT_IMAGES.feature3 },
                       { key: 'feature4', title: 'Feature 4: Emerging EdTech & AI Masterclasses', defaultUrl: DEFAULT_EDUCATION_SUMMIT_IMAGES.feature4 },
                     ] : themeConfig.templateKey === 'exhibition-trade-show' ? [
-                      { key: 'feature1', title: 'Pillar 1: Massive Networking Reach', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.feature1 },
-                      { key: 'feature2', title: 'Pillar 2: Global Sourcing & Discovery', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.feature2 },
-                      { key: 'feature3', title: 'Pillar 3: Live Tech Demonstrations', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.feature3 },
-                      { key: 'feature4', title: 'Pillar 4: B2B Matchmaking & Deals', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.feature4 },
+                      { key: 'feature1', title: 'Speaker / Rep 1: Clinical Keynote', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.feature1 },
+                      { key: 'feature2', title: 'Speaker / Rep 2: Surgical AI Lead', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.feature2 },
+                      { key: 'feature3', title: 'Speaker / Rep 3: Digital Health Director', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.feature3 },
+                      { key: 'feature4', title: 'Speaker / Rep 4: Genomics & Care Chair', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.feature4 },
                     ] : [
                       { key: 'feature1', title: 'Feature 1: Visionary Speakers', defaultUrl: DEFAULT_CONFERENCE_IMAGES.features[0] },
                       { key: 'feature2', title: 'Feature 2: Worldwide Events', defaultUrl: DEFAULT_CONFERENCE_IMAGES.features[1] },
@@ -2403,7 +2403,7 @@ export const BuilderPage: React.FC = () => {
                           : themeConfig.templateKey === 'education-summit'
                             ? 'Campus & Academic Sessions Gallery (6 Photos)'
                             : themeConfig.templateKey === 'exhibition-trade-show'
-                              ? 'Exhibition & Trade Show Highlights Gallery (6 Photos)'
+                              ? 'Healthcare & Medical Conference Gallery (6 Photos)'
                               : 'Event Highlights Gallery Photos (4 Photos)'}
                       </h4>
                       <div className="grid grid-cols-2 gap-3">
@@ -2422,12 +2422,12 @@ export const BuilderPage: React.FC = () => {
                           { key: 'gallery5', title: 'Highlight 5: Convocation Ceremony', defaultUrl: DEFAULT_EDUCATION_SUMMIT_IMAGES.gallery5 },
                           { key: 'gallery6', title: 'Highlight 6: University Archives', defaultUrl: DEFAULT_EDUCATION_SUMMIT_IMAGES.gallery6 },
                         ] : themeConfig.templateKey === 'exhibition-trade-show' ? [
-                          { key: 'gallery1', title: 'Highlight 1: Grand Exhibition Pavilion', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery1 },
-                          { key: 'gallery2', title: 'Highlight 2: Interactive Product Demonstrations', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery2 },
-                          { key: 'gallery3', title: 'Highlight 3: High-Value Executive Dealmaking', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery3 },
-                          { key: 'gallery4', title: 'Highlight 4: Mainstage Industry Keynotes', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery4 },
-                          { key: 'gallery5', title: 'Highlight 5: Robotics & Automation Hall', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery5 },
-                          { key: 'gallery6', title: 'Highlight 6: Global VIP Buyer Delegation', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery6 },
+                          { key: 'gallery1', title: 'Highlight 1: Grand Medical Plenary Hall', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery1 },
+                          { key: 'gallery2', title: 'Highlight 2: Surgical Robotics & MedTech Demo', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery2 },
+                          { key: 'gallery3', title: 'Highlight 3: Clinical Roundtable & CME Workshop', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery3 },
+                          { key: 'gallery4', title: 'Highlight 4: Diagnostic AI & Imaging Lab', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery4 },
+                          { key: 'gallery5', title: 'Highlight 5: International Health Leadership Forum', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery5 },
+                          { key: 'gallery6', title: 'Highlight 6: Physician & Researcher Networking', defaultUrl: DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.gallery6 },
                         ] : [
                           { key: 'gallery1', title: 'Highlight 1', defaultUrl: DEFAULT_CONFERENCE_IMAGES.gallery[0] },
                           { key: 'gallery2', title: 'Highlight 2', defaultUrl: DEFAULT_CONFERENCE_IMAGES.gallery[1] },
@@ -2899,7 +2899,7 @@ export const BuilderPage: React.FC = () => {
                       : themeConfig.templateKey === 'education-summit'
                         ? '6 educational value cards (01-06) displayed on the Academic homepage — all editable live.'
                         : themeConfig.templateKey === 'exhibition-trade-show'
-                          ? '6 exhibition value cards (01-06) displayed on the Exhibition & Trade Show homepage — all editable live.'
+                          ? '6 clinical & MedTech value cards (01-06) displayed on the Healthcare & Medical Conference homepage — all editable live.'
                           : '4 feature cards shown in the Business template — all fully editable.'}
                   </p>
                 </div>

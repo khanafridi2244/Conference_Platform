@@ -165,7 +165,7 @@ export const App: React.FC = () => {
           <Route
             path="/templates/exhibition-trade-show"
             element={
-              <TemplatePreviewShell templateKey="exhibition-trade-show" templateName="Exhibition & Trade Show">
+              <TemplatePreviewShell templateKey="exhibition-trade-show" templateName="Healthcare & Medical Conference">
                 <ExhibitionTradeShow isLivePreview={true} />
               </TemplatePreviewShell>
             }
