@@ -1,5 +1,6 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import React, { useEffect, useRef } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
+import { canRestoreHomeScrollInSpa } from './utils/homeScroll';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Navbar } from './components/layout/Navbar';
 import { HomePage } from './pages/HomePage';
@@ -109,13 +110,53 @@ const PlatformLayout: React.FC = () => {
 };
 
 const ScrollToTop: React.FC = () => {
-  const { pathname, search } = useLocation();
-  React.useEffect(() => {
-    // Only scroll to top if there is no hash
-    if (!window.location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  const { pathname, search, hash } = useLocation();
+  const navigationType = useNavigationType();
+  const isFirstMountRef = useRef(true);
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
     }
-  }, [pathname, search]);
+
+    const navEntry = performance.getEntriesByType?.('navigation')?.[0] as PerformanceNavigationTiming | undefined;
+    const isPageReload = isFirstMountRef.current && navEntry?.type === 'reload';
+    isFirstMountRef.current = false;
+
+    // On a browser page refresh, clear any stale #hash (e.g. /#templates) and always start at the top
+    if (isPageReload) {
+      if (window.location.hash) {
+        window.history.replaceState(null, '', pathname + search);
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      const raf = requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+
+    if (hash) {
+      const targetId = hash.slice(1);
+      const raf = requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+        // Remove the hash after scrolling so refreshing later stays at the top
+        if (pathname === '/') {
+          window.history.replaceState(null, '', pathname + search);
+        }
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+
+    // Preserve homepage scroll position only when returning via in-app Back/Forward (POP)
+    if (pathname === '/' && navigationType === 'POP' && canRestoreHomeScrollInSpa()) {
+      return;
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname, search, hash, navigationType]);
   return null;
 };
 

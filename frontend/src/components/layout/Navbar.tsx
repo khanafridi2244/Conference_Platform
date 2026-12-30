@@ -25,6 +25,9 @@ export const Navbar: React.FC = () => {
     setActiveNav('home');
     if (window.location.pathname === '/') {
       e.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, '', '/');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       navigate('/');

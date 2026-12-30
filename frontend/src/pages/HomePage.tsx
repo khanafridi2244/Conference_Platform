@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
+import { clearHomeScroll, markLeftHomeInSpa, peekHomeScrollInSpa } from '../utils/homeScroll';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import { validateContactFields } from '../utils/contactValidation';
@@ -132,6 +133,60 @@ const AnimatedCounter: React.FC<{
 
 export const HomePage: React.FC = () => {
   const { isAuthenticated } = useAuth();
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const latestScrollYRef = useRef(0);
+
+  // Restore saved scroll position ONLY when returning via in-app Back/Forward (never on page refresh)
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
+    if (navigationType === 'POP' && !location.hash) {
+      const savedY = peekHomeScrollInSpa();
+      if (savedY !== null) {
+        let settleTimer: number | undefined;
+        const rafId = requestAnimationFrame(() => {
+          window.scrollTo({ top: savedY, left: 0, behavior: 'instant' as ScrollBehavior });
+          latestScrollYRef.current = savedY;
+          settleTimer = window.setTimeout(() => {
+            if (Math.abs(window.scrollY - savedY) > 2) {
+              window.scrollTo({ top: savedY, left: 0, behavior: 'instant' as ScrollBehavior });
+            }
+            latestScrollYRef.current = window.scrollY;
+            clearHomeScroll();
+          }, 100);
+        });
+        return () => {
+          cancelAnimationFrame(rafId);
+          if (settleTimer !== undefined) window.clearTimeout(settleTimer);
+        };
+      }
+    } else if (navigationType !== 'POP') {
+      clearHomeScroll();
+    }
+  }, [navigationType, location.hash]);
+
+  // Track homepage scroll position and persist it when leaving HomePage within the SPA
+  useEffect(() => {
+    const updateScroll = () => {
+      latestScrollYRef.current = window.scrollY;
+    };
+
+    const handleBeforeUnload = () => {
+      clearHomeScroll();
+    };
+
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('scroll', updateScroll);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      markLeftHomeInSpa(latestScrollYRef.current);
+    };
+  }, []);
 
   // Scroll to section smoothly if URL hash is present
   useEffect(() => {
@@ -1222,7 +1277,7 @@ export const HomePage: React.FC = () => {
       <section id="contact" className="scroll-mt-20 py-16 sm:py-24 bg-white">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
             {/* Left Contact Details */}
             <Reveal variant="left" className="lg:col-span-5 space-y-5">
               <span className="text-xs font-semibold uppercase tracking-[1.2px] text-[#16423C] block">
@@ -1325,8 +1380,8 @@ export const HomePage: React.FC = () => {
             </Reveal>
 
             {/* Right Contact Form Card */}
-            <Reveal variant="right" className="lg:col-span-7">
-              <div className="bg-[#F2F6F7] border border-slate-200/70 rounded-[24px] p-7 sm:p-10 shadow-sm">
+            <Reveal variant="right" className="lg:col-span-7 h-full">
+              <div className="bg-[#F2F6F7] border border-slate-200/70 rounded-[24px] p-7 sm:p-10 shadow-sm h-full flex flex-col justify-between">
                 {contactSubmitted ? (
                   <div className="p-8 rounded-2xl bg-white border border-[#9DE2CC] text-center space-y-3">
                     <CheckCircle2 className="w-10 h-10 text-[#4CA986] mx-auto" />
@@ -1352,7 +1407,7 @@ export const HomePage: React.FC = () => {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
+                  <form onSubmit={handleContactSubmit} noValidate className="space-y-4 flex-1 flex flex-col justify-between">
                     {contactError && (
                       <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center space-x-2">
                         <AlertCircle className="w-4 h-4 shrink-0" />
@@ -1362,78 +1417,66 @@ export const HomePage: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#16423C] mb-1.5">
-                          First Name *
-                        </label>
                         <input
                           type="text"
                           required
                           value={contactFirstName}
                           onChange={(e) => setContactFirstName(e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
+                          placeholder="First Name *"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#16423C] mb-1.5">
-                          Last Name
-                        </label>
                         <input
                           type="text"
                           value={contactLastName}
                           onChange={(e) => setContactLastName(e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
+                          placeholder="Last Name"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#16423C] mb-1.5">
-                          Phone Number *
-                        </label>
                         <input
                           type="tel"
                           required
                           value={contactPhoneInput}
                           onChange={(e) => setContactPhoneInput(e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
+                          placeholder="Phone Number *"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#16423C] mb-1.5">
-                          Email Address *
-                        </label>
                         <input
                           type="email"
                           required
                           value={contactEmail}
                           onChange={(e) => setContactEmail(e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
+                          placeholder="Email Address *"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#16423C] mb-1.5">
-                        Subject
-                      </label>
                       <input
                         type="text"
                         value={contactSubject}
                         onChange={(e) => setContactSubject(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
+                        placeholder="Subject"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
                       />
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#16423C] mb-1.5">
-                        Message
-                      </label>
+                    <div className="flex-1 flex flex-col">
                       <textarea
                         rows={4}
                         value={contactMessage}
                         onChange={(e) => setContactMessage(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
+                        placeholder="Message"
+                        className="w-full flex-1 min-h-[120px] px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-slate-400 focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition resize-none"
                       />
                     </div>
 
