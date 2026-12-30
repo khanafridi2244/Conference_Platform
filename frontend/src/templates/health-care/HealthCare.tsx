@@ -127,10 +127,10 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES = {
   bannerHall: '/templates/healthcare/hero/photo-1691933880113-3c0d20a48451.avif',
   techBooth: '/templates/healthcare/gallery/photo-1622876969099-7b2cd8717b66.avif',
   presentation: '/templates/healthcare/gallery/photo-1560439450-1c27247249b1.avif',
-  feature1: '/templates/healthcare/speakers/speaker-1.svg',
-  feature2: '/templates/healthcare/speakers/speaker-2.svg',
-  feature3: '/templates/healthcare/speakers/speaker-3.svg',
-  feature4: '/templates/healthcare/speakers/speaker-4.svg',
+  feature1: '/templates/healthcare/speakers/images1.jfif',
+  feature2: '/templates/healthcare/speakers/images2.jfif',
+  feature3: '/templates/healthcare/speakers/images3.jfif',
+  feature4: '/templates/healthcare/speakers/images4.jfif',
   gallery1: '/templates/healthcare/gallery/photo-1560439450-1c27247249b1.avif',
   gallery2: '/templates/healthcare/gallery/photo-1615631905485-5c7dbec0f0ad.avif',
   gallery3: '/templates/healthcare/gallery/photo-1616992510024-f1293eb00e41.avif',
@@ -140,10 +140,10 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES = {
   news1: '/templates/healthcare/backgrounds/photo-1666214280577-5f90bc36be92.avif',
   news2: '/templates/healthcare/backgrounds/photo-1688565631550-ff8aa569f71a.avif',
   news3: '/templates/healthcare/backgrounds/photo-1758691462878-6edc3d3da1be.avif',
-  rep1: '/templates/healthcare/speakers/speaker-1.svg',
-  rep2: '/templates/healthcare/speakers/speaker-2.svg',
-  rep3: '/templates/healthcare/speakers/speaker-3.svg',
-  rep4: '/templates/healthcare/speakers/speaker-4.svg',
+  rep1: '/templates/healthcare/speakers/images1.jfif',
+  rep2: '/templates/healthcare/speakers/images2.jfif',
+  rep3: '/templates/healthcare/speakers/images3.jfif',
+  rep4: '/templates/healthcare/speakers/images4.jfif',
 };
 
 // =============================================================================
@@ -212,7 +212,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       website: 'https://biopulse.example.com',
       repName: 'Dr. Sarah Jenkins, MD',
       repRole: 'Chief of Clinical Partnerships',
-      repAvatar: '/templates/healthcare/speakers/speaker-1.svg',
+      repAvatar: '/templates/healthcare/speakers/images1.jfif',
       products: ['BioScan 300 Analyzer', 'PathAI Digital Slide Suite', 'RapidPCR Module']
     },
     {
@@ -228,7 +228,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       website: 'https://helixgen.example.com',
       repName: 'Prof. Michael Alvarez',
       repRole: 'Director of Precision Medicine',
-      repAvatar: '/templates/healthcare/speakers/speaker-2.svg',
+      repAvatar: '/templates/healthcare/speakers/images2.jfif',
       products: ['HelixSeq 500 Platform', 'OncoPanel Assay', 'BioCloud Variant Engine']
     },
     {
@@ -244,7 +244,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       website: 'https://careflow.example.com',
       repName: 'Dr. Priya Ramanathan',
       repRole: 'VP of Clinical Informatics',
-      repAvatar: '/templates/healthcare/speakers/speaker-3.svg',
+      repAvatar: '/templates/healthcare/speakers/images3.jfif',
       products: ['CareScribe AI', 'TeleICU Command Hub', 'PatientBridge Portal']
     },
     {
@@ -260,7 +260,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       website: 'https://medbotix.example.com',
       repName: 'Dr. Henrik Lindqvist',
       repRole: 'Director of Surgical Robotics',
-      repAvatar: '/templates/healthcare/speakers/speaker-4.svg',
+      repAvatar: '/templates/healthcare/speakers/images4.jfif',
       products: ['NeuroGuide Arm', 'OrthoVision 3D', 'HapticSurgeon Console']
     },
     {
@@ -276,7 +276,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       website: 'https://vitalwatch.example.com',
       repName: 'Dr. Sarah Jenkins, MD',
       repRole: 'Medical Advisory Chair',
-      repAvatar: '/templates/healthcare/speakers/speaker-1.svg',
+      repAvatar: '/templates/healthcare/speakers/images1.jfif',
       products: ['CardioPatch Pro', 'HomeWard Alert Cloud', 'PulseSync Gateway']
     },
     {
@@ -292,7 +292,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       website: 'https://globalmed.example.com',
       repName: 'Prof. Michael Alvarez',
       repRole: 'Managing Director',
-      repAvatar: '/templates/healthcare/speakers/speaker-2.svg',
+      repAvatar: '/templates/healthcare/speakers/images2.jfif',
       products: ['CareQuality Index', 'ColdChain Vaccine Ops', 'Clinician Academy']
     }
   ],
@@ -306,7 +306,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       institution: 'Zurich University Hospital',
       specialty: 'Clinical AI',
       topic: 'Real-Time Point-of-Care Molecular Diagnostics & Pathology AI',
-      avatar: '/templates/healthcare/speakers/speaker-1.svg',
+      avatar: '/templates/healthcare/speakers/images1.jfif',
     },
     {
       id: 'spk-2',
@@ -315,7 +315,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       institution: 'Mass General Cancer Center',
       specialty: 'Genomics',
       topic: 'Targeted Genomic Biomarkers in Oncology & Rare Disorders',
-      avatar: '/templates/healthcare/speakers/speaker-2.svg',
+      avatar: '/templates/healthcare/speakers/images2.jfif',
     },
     {
       id: 'spk-3',
@@ -324,7 +324,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       institution: 'NHS Digital Innovation Hub',
       specialty: 'Digital Health',
       topic: 'FHIR-Native TeleICU & Ambient Clinical Documentation',
-      avatar: '/templates/healthcare/speakers/speaker-3.svg',
+      avatar: '/templates/healthcare/speakers/images3.jfif',
     },
     {
       id: 'spk-4',
@@ -333,7 +333,7 @@ export const DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG = {
       institution: 'Charité Berlin MedTech',
       specialty: 'Surgical Robotics',
       topic: '3D Intraoperative Navigation for Micro-Surgical Robotics',
-      avatar: '/templates/healthcare/speakers/speaker-4.svg',
+      avatar: '/templates/healthcare/speakers/images4.jfif',
     },
   ],
 
@@ -535,7 +535,7 @@ export interface ExhibitionTradeShowProps {
   initialView?: string;
 }
 
-export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
+export const HealthCare: React.FC<ExhibitionTradeShowProps> = ({
   site = {},
   isLivePreview = false,
   initialView = 'home'
@@ -1294,11 +1294,6 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
                             <div className="text-[11px] text-[#5e7659]/80 font-medium">
                               {spk.institution}
                             </div>
-                            {spk.topic && (
-                              <p className="text-xs text-[#26332d]/80 pt-2 border-t border-[#d6e5d4]/70 leading-relaxed">
-                                {spk.topic}
-                              </p>
-                            )}
                           </div>
                         </div>
                         <div className="px-5 pb-5">
@@ -1518,62 +1513,25 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
             </div>
           </section>
 
-          {/* 13. FAQ SECTION */}
-          <section id="faq" className="py-20 lg:py-28 bg-[#f4fff5] border-b border-[#d6e5d4]">
-            <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-12">
-              <CurevoReveal className="text-center space-y-3">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#ebf9e8] border border-[#d6e5d4] text-[11px] font-bold text-[#5e7659] uppercase tracking-wider">
-                  <span>CLINICAL &amp; CME INQUIRIES</span>
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#26332d] tracking-tight">
-                  Frequently Asked Questions
-                </h2>
-                <p className="text-[#5e7659] text-sm">
-                  Essential congress guidelines for physicians, CME attendees, medical exhibitors, and international delegates.
-                </p>
-              </CurevoReveal>
-
-              <div className="space-y-3">
-                {(conf.faqs || []).map((faq: any, idx: number) => {
-                  const isOpen = activeFaqIndex === idx;
-                  return (
-                    <div key={idx} className="rounded-2xl bg-white border border-[#d6e5d4] shadow-sm overflow-hidden">
-                      <button
-                        onClick={() => setActiveFaqIndex(isOpen ? null : idx)}
-                        className="w-full p-5 text-left font-bold text-[#26332d] flex items-center justify-between text-sm sm:text-base hover:text-[#5e7659] transition-colors"
-                      >
-                        <span>{faq.q}</span>
-                        <ChevronDown className={`w-4 h-4 text-[#5e7659] transition-transform ${isOpen ? 'rotate-180 text-[#26332d]' : ''}`} />
-                      </button>
-                      {isOpen && (
-                        <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-[#5e7659] leading-relaxed border-t border-[#d6e5d4]/60 bg-[#f4fff5]/50">
-                          {faq.a}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
           {/* 14. CONTACT SECTION */}
           <section id="contact" className="py-20 lg:py-28 bg-[#ebf9e8] border-b border-[#d6e5d4]">
             <div className="max-w-7xl mx-auto px-4 sm:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 {/* Contact Info Column */}
                 <div className="lg:col-span-5 space-y-6">
-                  <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f4fff5] border border-[#d6e5d4] text-[11px] font-bold text-[#5e7659] uppercase tracking-wider">
-                    <span>SECRETARIAT DESK</span>
+                  <div className="space-y-4">
+                    <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f4fff5] border border-[#d6e5d4] text-[11px] font-bold text-[#5e7659] uppercase tracking-wider">
+                      <span>SECRETARIAT DESK</span>
+                    </div>
+                    <h2 className="text-3xl sm:text-4xl font-bold text-[#26332d] tracking-tight leading-tight">
+                      {conf.contactHeading}
+                    </h2>
+                    <p className="text-[#5e7659] text-sm leading-relaxed">
+                      {conf.contactSubheading}
+                    </p>
                   </div>
-                  <h2 className="text-3xl sm:text-4xl font-bold text-[#26332d] tracking-tight leading-tight">
-                    {conf.contactHeading}
-                  </h2>
-                  <p className="text-[#5e7659] text-sm leading-relaxed">
-                    {conf.contactSubheading}
-                  </p>
 
-                  <div className="space-y-4 pt-2">
+                  <div className="space-y-3 pt-1">
                     <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#f4fff5] border border-[#d6e5d4]">
                       <MapPin className="w-5 h-5 text-[#26332d] shrink-0 mt-0.5" />
                       <div>
@@ -1614,18 +1572,16 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
                   <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-[#26332d] uppercase mb-1.5">First Name *</label>
                         <input
                           type="text"
                           required
                           value={contactFirstName}
                           onChange={e => setContactFirstName(e.target.value)}
-                          placeholder="First Name"
+                          placeholder="First Name *"
                           className="w-full px-4 py-3 rounded-xl bg-white border border-[#d6e5d4] text-xs text-[#26332d] focus:ring-2 focus:ring-[#85fa6d] outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-[#26332d] uppercase mb-1.5">Last Name</label>
                         <input
                           type="text"
                           value={contactLastName}
@@ -1638,47 +1594,43 @@ export const ExhibitionTradeShow: React.FC<ExhibitionTradeShowProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-[#26332d] uppercase mb-1.5">Phone Number *</label>
                         <input
                           type="tel"
                           required
                           value={contactPhoneInput}
                           onChange={e => setContactPhoneInput(e.target.value)}
-                          placeholder="+1 (617) 555-0192"
+                          placeholder="Phone Number * (+1 617 555 0192)"
                           className="w-full px-4 py-3 rounded-xl bg-white border border-[#d6e5d4] text-xs text-[#26332d] focus:ring-2 focus:ring-[#85fa6d] outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-[#26332d] uppercase mb-1.5">Email Address *</label>
                         <input
                           type="email"
                           required
                           value={contactEmail}
                           onChange={e => setContactEmail(e.target.value)}
-                          placeholder="clinician@hospital.org"
+                          placeholder="Email Address *"
                           className="w-full px-4 py-3 rounded-xl bg-white border border-[#d6e5d4] text-xs text-[#26332d] focus:ring-2 focus:ring-[#85fa6d] outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#26332d] uppercase mb-1.5">Subject</label>
                       <input
                         type="text"
                         value={contactSubject}
                         onChange={e => setContactSubject(e.target.value)}
-                        placeholder="e.g. CME Accreditation, Abstract Submission, or MedTech Booth"
+                        placeholder="Subject (e.g. CME Accreditation, Abstract Submission, or MedTech Booth)"
                         className="w-full px-4 py-3 rounded-xl bg-white border border-[#d6e5d4] text-xs text-[#26332d] focus:ring-2 focus:ring-[#85fa6d] outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#26332d] uppercase mb-1.5">Message</label>
                       <textarea
                         rows={4}
                         value={contactMessage}
                         onChange={e => setContactMessage(e.target.value)}
-                        placeholder="Detail your inquiry regarding CME credits, clinical workshops, or delegation passes..."
+                        placeholder="Message — Detail your inquiry regarding CME credits, clinical workshops, or delegation passes..."
                         className="w-full px-4 py-3 rounded-xl bg-white border border-[#d6e5d4] text-xs text-[#26332d] focus:ring-2 focus:ring-[#85fa6d] outline-none resize-none"
                       />
                     </div>

@@ -15,7 +15,7 @@ import { FindMyTicketPage } from './pages/FindMyTicketPage';
 import { Conference } from './templates/conference/Conference';
 import { TechAndInnovation } from './templates/tech-and-innovation/TechAndInnovation';
 import { EducationSummit } from './templates/education-summit/EducationSummit';
-import { ExhibitionTradeShow } from './templates/exhibition-trade-show/ExhibitionTradeShow';
+import { HealthCare } from './templates/health-care/HealthCare';
 import { TemplatePreviewShell } from './components/layout/TemplatePreviewShell';
 
 // Super Admin Layout and Pages
@@ -163,10 +163,18 @@ export const App: React.FC = () => {
             }
           />
           <Route
+            path="/templates/health-care"
+            element={
+              <TemplatePreviewShell templateKey="exhibition-trade-show" templateName="Health Care">
+                <HealthCare isLivePreview={true} />
+              </TemplatePreviewShell>
+            }
+          />
+          <Route
             path="/templates/exhibition-trade-show"
             element={
-              <TemplatePreviewShell templateKey="exhibition-trade-show" templateName="Healthcare & Medical Conference">
-                <ExhibitionTradeShow isLivePreview={true} />
+              <TemplatePreviewShell templateKey="exhibition-trade-show" templateName="Health Care">
+                <HealthCare isLivePreview={true} />
               </TemplatePreviewShell>
             }
           />

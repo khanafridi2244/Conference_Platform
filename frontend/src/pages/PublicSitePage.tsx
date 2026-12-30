@@ -9,7 +9,7 @@ import {
 import { Conference } from '../templates/conference/Conference';
 import { TechAndInnovation } from '../templates/tech-and-innovation/TechAndInnovation';
 import { EducationSummit } from '../templates/education-summit/EducationSummit';
-import { ExhibitionTradeShow } from '../templates/exhibition-trade-show/ExhibitionTradeShow';
+import { HealthCare } from '../templates/health-care/HealthCare';
 import {
   Calendar,
   MapPin,
@@ -356,7 +356,7 @@ export const PublicSitePage: React.FC = () => {
   }
 
   if (savedTemplateKey === 'exhibition-trade-show') {
-    return <ExhibitionTradeShow site={site} />;
+    return <HealthCare site={site} />;
   }
 
   if (savedTemplateKey === 'design-conference' || savedTemplateKey === 'tech-summit') {
@@ -371,7 +371,7 @@ export const PublicSitePage: React.FC = () => {
       return <EducationSummit site={site} />;
     }
     if (slug === 'exhibition-trade-show') {
-      return <ExhibitionTradeShow site={site} />;
+      return <HealthCare site={site} />;
     }
     return <Conference site={site} />;
   }

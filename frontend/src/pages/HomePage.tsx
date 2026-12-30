@@ -157,7 +157,7 @@ export const HomePage: React.FC = () => {
     },
     {
       question: 'What starter designs and templates are included out of the box?',
-      answer: "Confera's website studio allows organizers to fully customize their conference layout, branding colors, typography, multi-track schedules, and keynote spotlights. Choose from our production-ready Business, Academic, Tech And Innovation, and Healthcare & Medical Conference templates."
+      answer: "Confera's website studio allows organizers to fully customize their conference layout, branding colors, typography, multi-track schedules, and keynote spotlights. Choose from our production-ready Business, Academic, Tech And Innovation, and Health Care templates."
     },
     {
       question: 'How do attendee tickets and QR check-ins work on site?',
@@ -667,8 +667,9 @@ export const HomePage: React.FC = () => {
               },
               {
                 key: 'exhibition-trade-show',
+                previewSlug: 'health-care',
                 category: 'Healthcare',
-                title: 'Healthcare & Medical Conference',
+                title: 'Health Care',
                 description: 'A modern medical conference website for clinical symposia, MedTech showcases, CME workshops, and healthcare leadership.',
                 image: '/templates/healthcare/hero/photo-1616161561088-27b0e908db3d.avif',
                 delay: 240,

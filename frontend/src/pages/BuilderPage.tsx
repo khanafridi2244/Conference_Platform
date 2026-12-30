@@ -54,7 +54,7 @@ import {
 import { Conference, DEFAULT_CONFERENCE_IMAGES } from '../templates/conference/Conference';
 import { TechAndInnovation, DEFAULT_MUSIC_FESTIVAL_IMAGES, DEFAULT_MUSIC_FESTIVAL_CONFIG } from '../templates/tech-and-innovation/TechAndInnovation';
 import { EducationSummit, DEFAULT_EDUCATION_SUMMIT_IMAGES, DEFAULT_EDUCATION_SUMMIT_CONFIG } from '../templates/education-summit/EducationSummit';
-import { ExhibitionTradeShow, DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES, DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG } from '../templates/exhibition-trade-show/ExhibitionTradeShow';
+import { HealthCare, DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES, DEFAULT_EXHIBITION_TRADE_SHOW_CONFIG } from '../templates/health-care/HealthCare';
 
 export const BuilderPage: React.FC = () => {
   const { tenantId } = useParams<{ tenantId: string }>();
@@ -1893,12 +1893,12 @@ export const BuilderPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 4. Healthcare & Medical Conference */}
+                {/* 4. Health Care */}
                 <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'exhibition-trade-show' ? 'border-[#26332d] ring-2 ring-[#85fa6d]/50 bg-[#ebf9e8]/50' : 'border-[#dedee5] bg-white'}`}>
                   <div className="relative h-32 rounded-xl overflow-hidden bg-[#26332d] mb-3 border border-[#d6e5d4]">
                     <img
                       src="/templates/healthcare/hero/photo-1616161561088-27b0e908db3d.avif"
-                      alt="Healthcare & Medical Conference Preview"
+                      alt="Health Care Preview"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-2.5 left-2.5">
@@ -1907,7 +1907,7 @@ export const BuilderPage: React.FC = () => {
                       </span>
                     </div>
                   </div>
-                  <h4 className="text-xs font-bold text-[#101114]">Healthcare &amp; Medical Conference</h4>
+                  <h4 className="text-xs font-bold text-[#101114]">Health Care</h4>
                   <p className="text-[11px] text-[#686b82] mt-0.5">
                     Modern healthcare &amp; clinical congress layout inspired by Curevo: interactive pavilion map, MedTech directory, CME schedule, and delegate passes.
                   </p>
@@ -2403,7 +2403,7 @@ export const BuilderPage: React.FC = () => {
                           : themeConfig.templateKey === 'education-summit'
                             ? 'Campus & Academic Sessions Gallery (6 Photos)'
                             : themeConfig.templateKey === 'exhibition-trade-show'
-                              ? 'Healthcare & Medical Conference Gallery (6 Photos)'
+                              ? 'Health Care Gallery (6 Photos)'
                               : 'Event Highlights Gallery Photos (4 Photos)'}
                       </h4>
                       <div className="grid grid-cols-2 gap-3">
@@ -2899,7 +2899,7 @@ export const BuilderPage: React.FC = () => {
                       : themeConfig.templateKey === 'education-summit'
                         ? '6 educational value cards (01-06) displayed on the Academic homepage — all editable live.'
                         : themeConfig.templateKey === 'exhibition-trade-show'
-                          ? '6 clinical & MedTech value cards (01-06) displayed on the Healthcare & Medical Conference homepage — all editable live.'
+                          ? '6 clinical & MedTech value cards (01-06) displayed on the Health Care homepage — all editable live.'
                           : '4 feature cards shown in the Business template — all fully editable.'}
                   </p>
                 </div>
@@ -3883,7 +3883,7 @@ export const BuilderPage: React.FC = () => {
               if (key === 'exhibition-trade-show') {
                 return (
                   <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white">
-                    <ExhibitionTradeShow site={buildPreviewSite('exhibition-trade-show')} isLivePreview={true} />
+                    <HealthCare site={buildPreviewSite('exhibition-trade-show')} isLivePreview={true} />
                   </div>
                 );
               }
