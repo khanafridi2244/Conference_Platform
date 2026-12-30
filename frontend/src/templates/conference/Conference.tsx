@@ -14,7 +14,6 @@ import {
   Calendar,
   MapPin,
   Clock,
-  Sparkles,
   Ticket,
   ChevronDown,
   ChevronUp,
@@ -47,14 +46,14 @@ import { validateContactFields } from '../../utils/contactValidation';
 // Kept strictly in public/templates/conference/images/ directory
 // =============================================================================
 export const DEFAULT_CONFERENCE_IMAGES = {
-  heroBg: '/templates/conference/images/hero/hero-bg.jpg',
-  heroSecondary: '/templates/conference/images/hero/hero-secondary.jpg',
-  introImg: '/templates/conference/images/introduction/intro-stage.jpg',
+  heroBg: '/templates/conference/images/hero/photo-1444653614773-995cb1ef9efa.avif',
+  heroSecondary: '/templates/conference/images/hero/photo-1517245386807-bb43f82c33c4.avif',
+  introImg: '/templates/conference/images/introduction/photo-1573167507387-6b4b98cb7c13.avif',
   features: [
-    '/templates/conference/images/features/feature-1.png',
-    '/templates/conference/images/features/feature-2.png',
-    '/templates/conference/images/features/feature-3.png',
-    '/templates/conference/images/features/feature-4.png',
+    '/templates/conference/images/introduction/photo-1603202662747-00e33e7d1468.avif',
+    '/templates/conference/images/introduction/photo-1758519289074-9de36003622b.avif',
+    '/templates/conference/images/introduction/photo-1776039324982-449086984ceb.avif',
+    '/templates/conference/images/hero/photo-1541746972996-4e0b0f43e02a.avif',
   ],
   sponsors: [
     '/templates/conference/images/sponsors/sponsor-1.png',
@@ -64,20 +63,20 @@ export const DEFAULT_CONFERENCE_IMAGES = {
     '/templates/conference/images/sponsors/sponsor-5.png',
   ],
   speakers: [
-    '/templates/conference/images/speakers/speaker-1.jpg',
-    '/templates/conference/images/speakers/speaker-2.jpg',
-    '/templates/conference/images/speakers/speaker-3.jpg',
-    '/templates/conference/images/speakers/speaker-4.jpg',
-    '/templates/conference/images/speakers/speaker-5.jpg',
-    '/templates/conference/images/speakers/speaker-6.jpg',
-    '/templates/conference/images/speakers/speaker-7.jpg',
-    '/templates/conference/images/speakers/speaker-8.jpg',
+    '/templates/conference/images/speakers/photo-1573496359142-b8d87734a5a2.avif',
+    '/templates/conference/images/speakers/photo-1585807515950-bc46d934c28b.avif',
+    '/templates/conference/images/speakers/photo-1623366302587-b38b1ddaefd9.avif',
+    '/templates/conference/images/speakers/photo-1757405988879-6b13ab7814db.avif',
   ],
   gallery: [
-    '/templates/conference/images/gallery/gallery-1.jpg',
-    '/templates/conference/images/gallery/gallery-2.jpg',
-    '/templates/conference/images/gallery/gallery-3.jpg',
-    '/templates/conference/images/gallery/gallery-4.jpg',
+    '/templates/conference/images/gallery/photo-1524758870432-af57e54afa26.avif',
+    '/templates/conference/images/gallery/photo-1551135049-8a33b5883817.avif',
+    '/templates/conference/images/gallery/photo-1563461660947-507ef49e9c47.avif',
+    '/templates/conference/images/gallery/photo-1573164574511-73c773193279.avif',
+    '/templates/conference/images/gallery/photo-1630487656049-6db93a53a7e9.avif',
+    '/templates/conference/images/gallery/photo-1681949101473-9aea8b928a55.avif',
+    '/templates/conference/images/gallery/photo-1681949215173-fe0d15c790c1.avif',
+    '/templates/conference/images/gallery/photo-1758691737543-09a1b2b715fa.avif',
   ]
 };
 
@@ -86,7 +85,7 @@ export const DEFAULT_CONFERENCE_IMAGES = {
 // =============================================================================
 const DEFAULT_4DAY_SCHEDULE = {
   day1: [
-    { id: 'd1-1', time: '08:30 - 09:30', title: 'Grand Opening & Welcome Keynote', speaker: 'John Doe', role: 'Founder Envato', category: 'Keynote', venue: 'Main Auditorium', description: 'Opening ceremony highlighting creative technologies and human-centered design for future generations.' },
+    { id: 'd1-1', time: '08:30 - 09:30', title: 'Grand Opening & Welcome Keynote', speaker: 'Alica Ren', role: 'Founder Envato', category: 'Keynote', venue: 'Main Auditorium', description: 'Opening ceremony highlighting creative technologies and human-centered design for future generations.' },
     { id: 'd1-2', time: '09:30 - 10:45', title: 'The Modern Engineering Methods in Design', speaker: 'Luis Gallop', role: 'Head Engineering Dell', category: 'Engineering', venue: 'Hall 1, Building A', description: 'Architecting scalable design systems and bridging the communication gap between designers and engineers.' },
     { id: 'd1-3', time: '10:45 - 11:15', title: 'Morning Coffee & Networking Mixer', isBreak: true, type: 'coffee', category: 'Break', venue: 'Garden Terrace', description: 'Fresh artisan coffee, matcha, and open networking with international delegates.' },
     { id: 'd1-4', time: '11:15 - 12:45', title: 'Evolution of User Experience & AI Interfaces', speaker: 'Joanna Smith', role: 'VP Design Apple', category: 'UX Design', venue: 'Grand Ballroom', description: 'Exploring multi-modal AI interactions, fluid spatial canvas interfaces, and contextual UX paradigms.' },
@@ -108,7 +107,7 @@ const DEFAULT_4DAY_SCHEDULE = {
     { id: 'd3-2', time: '10:45 - 11:15', title: 'Coffee & Refreshment Break', isBreak: true, type: 'coffee', category: 'Break', venue: 'Terrace Bar', description: 'Specialty cold brews, seasonal fruit, and morning discussions.' },
     { id: 'd3-3', time: '11:15 - 12:30', title: 'Disruption at the Network Edge & Offline-First Web', speaker: 'Luis Gallop', role: 'Head Engineering Dell', category: 'Edge Tech', venue: 'Hall B', description: 'Designing zero-latency experiences that feel instantaneously fast anywhere on earth.' },
     { id: 'd3-4', time: '12:30 - 14:00', title: 'Speaker Luncheon & Roundtable Discussions', isBreak: true, type: 'lunch', category: 'Lunch', venue: 'Grand Dining Hall', description: 'Small group masterclass lunch tables with keynote speakers.' },
-    { id: 'd3-5', time: '14:00 - 15:30', title: 'AR/VR Software: Beyond Headsets to Ambient Computing', speaker: 'John Doe', role: 'Founder Envato', category: 'Spatial Computing', venue: 'Studio A', description: 'How projections, smart glasses, and tactile surfaces are redefining spatial computing.' },
+    { id: 'd3-5', time: '14:00 - 15:30', title: 'AR/VR Software: Beyond Headsets to Ambient Computing', speaker: 'Alica Ren', role: 'Founder Envato', category: 'Spatial Computing', venue: 'Studio A', description: 'How projections, smart glasses, and tactile surfaces are redefining spatial computing.' },
     { id: 'd3-6', time: '15:30 - 17:00', title: 'The Startup Pitch Showcase & VC Jury', speaker: 'Katie Stricker', role: 'Co-founder Blackbox', category: 'Showcase', venue: 'Main Auditorium', description: 'Ten groundbreaking design-led startups pitch before an esteemed venture capital jury.' },
   ],
   day4: [
@@ -215,6 +214,10 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
       customConfig.images?.gallery2 || (Array.isArray(customConfig.images?.gallery) ? customConfig.images.gallery[1] : null) || DEFAULT_CONFERENCE_IMAGES.gallery[1],
       customConfig.images?.gallery3 || (Array.isArray(customConfig.images?.gallery) ? customConfig.images.gallery[2] : null) || DEFAULT_CONFERENCE_IMAGES.gallery[2],
       customConfig.images?.gallery4 || (Array.isArray(customConfig.images?.gallery) ? customConfig.images.gallery[3] : null) || DEFAULT_CONFERENCE_IMAGES.gallery[3],
+      customConfig.images?.gallery5 || (Array.isArray(customConfig.images?.gallery) ? customConfig.images.gallery[4] : null) || DEFAULT_CONFERENCE_IMAGES.gallery[4],
+      customConfig.images?.gallery6 || (Array.isArray(customConfig.images?.gallery) ? customConfig.images.gallery[5] : null) || DEFAULT_CONFERENCE_IMAGES.gallery[5],
+      customConfig.images?.gallery7 || (Array.isArray(customConfig.images?.gallery) ? customConfig.images.gallery[6] : null) || DEFAULT_CONFERENCE_IMAGES.gallery[6],
+      customConfig.images?.gallery8 || (Array.isArray(customConfig.images?.gallery) ? customConfig.images.gallery[7] : null) || DEFAULT_CONFERENCE_IMAGES.gallery[7],
     ],
   };
 
@@ -389,14 +392,10 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
   }));
 
   const sampleSpeakers = [
-    { id: 's1', name: 'John Doe', roleTitle: 'Founder', company: 'Envato', avatarUrl: images.speakers[0] },
+    { id: 's1', name: 'Alica Ren', roleTitle: 'Founder', company: 'Envato', avatarUrl: images.speakers[0] },
     { id: 's2', name: 'Joanna Smith', roleTitle: 'VP Design', company: 'Apple', avatarUrl: images.speakers[1] },
     { id: 's3', name: 'Luis Gallop', roleTitle: 'Head Engineering', company: 'Dell', avatarUrl: images.speakers[2] },
-    { id: 's4', name: 'Katie Stricker', roleTitle: 'Co-founder', company: 'Blackbox', avatarUrl: images.speakers[3] },
-    { id: 's5', name: 'Espen Brunberg', roleTitle: 'Web Technologist', company: 'Independent', avatarUrl: images.speakers[4] },
-    { id: 's6', name: 'Kevin Chase', roleTitle: 'Chairman', company: 'Tesla', avatarUrl: images.speakers[5] },
-    { id: 's7', name: 'Piera Mcclure', roleTitle: 'Creative Director', company: 'Slack', avatarUrl: images.speakers[6] },
-    { id: 's8', name: 'Danielle Ahn', roleTitle: 'Co-founder', company: 'Zipcar', avatarUrl: images.speakers[7] },
+    { id: 's4', name: 'Marcus Vance', roleTitle: 'Co-founder', company: 'Blackbox', avatarUrl: images.speakers[3] },
   ];
 
   const displayedSpeakers = organizerSpeakers.length > 0 ? organizerSpeakers : sampleSpeakers;
@@ -544,7 +543,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                 className="w-10 h-10 rounded-[5px_18px_18px_18px] flex items-center justify-center font-extrabold text-black text-base group-hover:scale-105 transition-transform shrink-0"
                 style={{ backgroundColor: primaryColor }}
               >
-                <Sparkles className="w-5 h-5" />
+                {(site.name || confTitle || 'C').charAt(0).toUpperCase()}
               </div>
             )}
             <div className="flex flex-col">
@@ -567,7 +566,6 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
             <a href="#about" className="hover:text-[#A6E781] transition-colors">About</a>
             <a href="#schedules" className="hover:text-[#A6E781] transition-colors">Schedules</a>
             <a href="#speakers" className="hover:text-[#A6E781] transition-colors">Speakers</a>
-            <a href="#sponsors" className="hover:text-[#A6E781] transition-colors">Sponsors</a>
             <a href="#contact" className="hover:text-[#A6E781] transition-colors">Contact</a>
             <Link
               to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
@@ -607,7 +605,6 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
               <a href="#about" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">About</a>
               <a href="#schedules" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">Schedules</a>
               <a href="#speakers" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">Speakers</a>
-              <a href="#sponsors" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">Sponsors</a>
               <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#A6E781] py-1">Contact</a>
               <Link
                 to={site?.slug ? `/sites/${site.slug}/find-my-ticket` : '/find-my-ticket'}
@@ -634,7 +631,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
       {/* =================================================================== */}
       <section
         id="home"
-        className="relative min-h-[680px] lg:min-h-[780px] flex items-center text-white overflow-hidden bg-[#033820]"
+        className="relative flex items-start text-white overflow-hidden bg-[#033820]"
       >
         {/* Background Image with Deep Pine / Forest Scrim */}
         <div className="absolute inset-0 z-0">
@@ -653,7 +650,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
         </div>
 
         {/* Content Container */}
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-10">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 space-y-8">
           {/* Top Eyebrow & Venue Callout Row (Growkin Hero Signature) */}
           <GrowkinReveal variant="up">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/25">
@@ -775,10 +772,10 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
       {/* D. INTRODUCTION SECTION (Growkin #205234 + Leaf Image + Emerald)    */}
       {/* =================================================================== */}
       <section id="about" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#205234] text-white">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
           {/* Left Column: Visual Showcase */}
-          <GrowkinReveal variant="left" className="lg:col-span-6 relative">
-            <div className="relative rounded-[5px_36px_36px_36px] overflow-hidden border border-white/15 aspect-[4/3]">
+          <GrowkinReveal variant="left" className="lg:col-span-6 relative flex flex-col">
+            <div className="relative rounded-[5px_36px_36px_36px] overflow-hidden border border-white/15 flex-1 min-h-[340px] lg:min-h-full">
               <img
                 src={images.introImg}
                 alt="Conference Masterclass"
@@ -789,11 +786,11 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
             <div className="hidden sm:block absolute -top-5 -left-4 sm:left-4 bg-white text-[#033820] p-5 rounded-[5px_28px_28px_28px] max-w-[240px]">
               <div className="flex items-center space-x-3">
                 <div className="w-11 h-11 rounded-[5px_16px_16px_16px] bg-[#007643] text-[#A6E781] flex items-center justify-center shrink-0">
-                  <Award className="w-5 h-5" />
+                  <Users className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-bold text-sm text-[#033820]">Global Recognition</div>
-                  <div className="text-xs text-[#205234]">World-class design standards</div>
+                  <div className="font-bold text-sm text-[#033820]">Executive Network</div>
+                  <div className="text-xs text-[#205234]">Global founders &amp; industry pioneers</div>
                 </div>
               </div>
             </div>
@@ -802,7 +799,6 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
           {/* Right Column: Copy & Emerald Mission/Quote Callout */}
           <GrowkinReveal variant="right" className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.09em]" style={{ color: primaryColor }}>
-              <Sparkles className="w-4 h-4" />
               <span>{aboutTitle}</span>
             </div>
 
@@ -844,7 +840,6 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
         <div className="max-w-7xl mx-auto space-y-14">
           <GrowkinReveal variant="up" className="text-center max-w-2xl mx-auto space-y-3">
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.09em]" style={{ color: primaryColor }}>
-              <Sparkles className="w-4 h-4" />
               <span>Experience &amp; Value</span>
             </span>
             <h2 className="growkin-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
@@ -859,29 +854,41 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {featureCards.map((card, i) => (
                 <GrowkinReveal key={i} variant="up" delayMs={i * 90}>
-                  <div className="group p-7 rounded-[5px_36px_36px_36px] bg-[#205234] border border-white/10 hover:border-[#A6E781]/60 transition-all duration-300 flex flex-col justify-between h-full">
+                  <div className="group rounded-[5px_36px_36px_36px] bg-[#205234] border border-white/10 hover:border-[#A6E781]/60 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden">
                     <div>
-                      <div className="w-14 h-14 rounded-[5px_20px_20px_20px] bg-[#007643] p-2.5 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                        <img src={card.img} alt={card.title} className="w-full h-full object-contain" />
+                      <div className="relative h-48 w-full overflow-hidden bg-[#033820]">
+                        <img
+                          src={card.img}
+                          alt={card.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#205234]/80 via-transparent to-transparent" />
+                        <span
+                          className="absolute bottom-3 left-6 text-[11px] font-semibold uppercase tracking-[0.12em] px-3 py-1 rounded-full bg-[#033820]/90 backdrop-blur-sm"
+                          style={{ color: primaryColor }}
+                        >
+                          {card.badge}
+                        </span>
                       </div>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: primaryColor }}>
-                        {card.badge}
-                      </span>
-                      <h3 className="text-xl font-bold text-white mt-1.5 mb-2.5">
-                        {card.title}
-                      </h3>
-                      <p className="text-sm text-white/80 leading-relaxed">
-                        {card.desc}
-                      </p>
+                      <div className="p-6 pb-2">
+                        <h3 className="text-xl font-bold text-white mb-2.5">
+                          {card.title}
+                        </h3>
+                        <p className="text-sm text-white/80 leading-relaxed">
+                          {card.desc}
+                        </p>
+                      </div>
                     </div>
-                    <button
-                      onClick={() => setRegModalOpen(true)}
-                      className="mt-6 pt-4 border-t border-white/15 flex items-center text-xs font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform text-left"
-                      style={{ color: primaryColor }}
-                    >
-                      <span>Learn more</span>
-                      <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                    </button>
+                    <div className="px-6 pb-6">
+                      <button
+                        onClick={() => setRegModalOpen(true)}
+                        className="w-full mt-4 pt-4 border-t border-white/15 flex items-center text-xs font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform text-left"
+                        style={{ color: primaryColor }}
+                      >
+                        <span>Learn more</span>
+                        <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                      </button>
+                    </div>
                   </div>
                 </GrowkinReveal>
               ))}
@@ -1065,23 +1072,24 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {displayedSpeakers.map((sp: any, idx: number) => (
               <GrowkinReveal key={sp.id} variant="up" delayMs={idx * 70}>
-                <div className="group rounded-[5px_36px_36px_36px] overflow-hidden bg-[#033820] border border-white/10 p-6 flex flex-col items-center text-center hover:border-[#A6E781]/60 transition-all duration-300 h-full">
-                  <div className="w-36 h-36 rounded-[5px_28px_28px_28px] overflow-hidden mb-5 ring-2 ring-[#007643] group-hover:ring-[#A6E781] transition">
-                    <img
-                      src={sp.avatarUrl}
-                      alt={sp.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                <div className="group relative min-h-[340px] sm:min-h-[360px] rounded-[5px_36px_36px_36px] overflow-hidden bg-[#033820] border border-white/10 hover:border-[#A6E781]/60 transition-all duration-300 shadow-lg">
+                  <img
+                    src={sp.avatarUrl}
+                    alt={sp.name}
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#033820]/95 via-[#033820]/35 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-6 text-left z-10">
+                    <h3 className="font-bold text-lg text-white group-hover:text-[#A6E781] transition leading-snug">
+                      {sp.name}
+                    </h3>
+                    <p className="text-xs font-semibold mt-1" style={{ color: primaryColor }}>
+                      {sp.roleTitle}
+                    </p>
+                    <span className="block text-xs text-white/80 mt-0.5">
+                      {sp.company}
+                    </span>
                   </div>
-                  <h3 className="font-bold text-lg text-white group-hover:text-[#A6E781] transition">
-                    {sp.name}
-                  </h3>
-                  <p className="text-xs font-semibold mt-1" style={{ color: primaryColor }}>
-                    {sp.roleTitle}
-                  </p>
-                  <span className="text-xs text-white/70 mt-1">
-                    {sp.company}
-                  </span>
                 </div>
               </GrowkinReveal>
             ))}
@@ -1137,35 +1145,6 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
       {/* =================================================================== */}
       <section id="tickets" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#205234] text-white">
         <div className="max-w-7xl mx-auto space-y-14">
-          {/* Promotional Banner (Emerald #007643) */}
-          <GrowkinReveal variant="up">
-            <div className="rounded-[5px_36px_36px_36px] p-8 sm:p-12 bg-[#007643] border border-[#A6E781]/30 text-white text-center relative overflow-hidden">
-              <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-                <span
-                  className="text-xs font-semibold uppercase tracking-[0.12em] px-4 py-1.5 rounded-full bg-[#033820] inline-block"
-                  style={{ color: primaryColor }}
-                >
-                  Limited Availability
-                </span>
-                <h2 className="growkin-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-                  <span className="font-normal">Early Bird</span> Tickets Available!
-                </h2>
-                <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-                  Conference for creatives that focuses on community and unforgettable experiences. Reserve your delegate pass before early bird pricing closes.
-                </p>
-                <div className="pt-3">
-                  <button
-                    onClick={() => setRegModalOpen(true)}
-                    className="growkin-btn inline-flex items-center gap-2 px-8 py-3.5 text-sm font-medium"
-                  >
-                    <Ticket className="w-4 h-4" />
-                    <span>Claim Early Bird Pass</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </GrowkinReveal>
-
           {/* Ticket Tier Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -1244,9 +1223,9 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
       {/* J. CONTACT & NEWSLETTER SECTION (Growkin #033820)                   */}
       {/* =================================================================== */}
       <section id="contact" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#033820] text-white">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           {/* Left Col: Contact Form */}
-          <GrowkinReveal variant="left" className="lg:col-span-7 bg-[#205234] p-7 sm:p-10 rounded-[5px_36px_36px_36px] border border-white/10">
+          <GrowkinReveal variant="left" className="lg:col-span-7 bg-[#205234] p-7 sm:p-10 rounded-[5px_36px_36px_36px] border border-white/10 h-full flex flex-col justify-between">
             <span className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: primaryColor }}>
               Get In Touch
             </span>
@@ -1340,7 +1319,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
           </GrowkinReveal>
 
           {/* Right Col: Newsletter & Direct Details */}
-          <GrowkinReveal variant="right" className="lg:col-span-5 space-y-6">
+          <GrowkinReveal variant="right" className="lg:col-span-5 flex flex-col gap-6 h-full">
             <div className="bg-[#007643] text-white p-8 rounded-[5px_36px_36px_36px] space-y-4">
               <span className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: primaryColor }}>
                 Stay Ahead
@@ -1373,7 +1352,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
               </form>
             </div>
 
-            <div className="bg-[#205234] p-7 rounded-[5px_36px_36px_36px] border border-white/10 text-sm text-white/85 space-y-3.5">
+            <div className="bg-[#205234] p-7 rounded-[5px_36px_36px_36px] border border-white/10 text-sm text-white/85 space-y-3.5 flex-1 flex flex-col justify-center">
               <div className="font-bold text-white text-base">Direct Contact Desk</div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
@@ -1408,7 +1387,7 @@ export const Conference: React.FC<DesignConferenceProps> = ({ site = {}, isLiveP
                     className="w-9 h-9 rounded-[5px_16px_16px_16px] flex items-center justify-center font-bold text-black text-sm shrink-0"
                     style={{ backgroundColor: primaryColor }}
                   >
-                    <Sparkles className="w-4 h-4" />
+                    {(site.name || confTitle || 'C').charAt(0).toUpperCase()}
                   </div>
                 )}
                 <span className="growkin-display font-bold text-lg text-white">
