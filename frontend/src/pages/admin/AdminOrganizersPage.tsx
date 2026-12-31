@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Users,
   Search,
@@ -20,6 +20,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { adminApi, Pagination } from '../../services/adminApi';
+import { useAdminRealtime } from '../../context/AdminRealtimeContext';
 import { StatusBadge, ConfirmModal, AdminSkeleton, EmptyState } from '../../components/admin/AdminComponents';
 
 export const AdminOrganizersPage: React.FC = () => {
@@ -59,8 +60,8 @@ export const AdminOrganizersPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  const fetchOrganizers = async (page = 1) => {
-    setIsLoading(true);
+  const fetchOrganizers = async (page = 1, silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const res = await adminApi.getOrganizers({
         search: search.trim() || undefined,
@@ -76,15 +77,21 @@ export const AdminOrganizersPage: React.FC = () => {
       setPagination(res.pagination || { total: 0, page: 1, limit: 10, totalPages: 1 });
     } catch (err: any) {
       console.error('Failed to fetch organizers:', err);
-      setFeedback({ type: 'error', message: err.response?.data?.message || 'Failed to fetch organizers' });
+      if (!silent) {
+        setFeedback({ type: 'error', message: err.response?.data?.message || 'Failed to fetch organizers' });
+      }
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   };
 
   useEffect(() => {
     fetchOrganizers(1);
   }, [statusFilter, dateFrom, dateTo]);
+
+  useAdminRealtime(() => {
+    fetchOrganizers(pagination.page || 1, true);
+  });
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

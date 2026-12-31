@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Bell,
   CheckCircle2,
@@ -13,6 +13,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { adminApi, Pagination } from '../../services/adminApi';
+import { useAdminRealtime } from '../../context/AdminRealtimeContext';
 import { AdminSkeleton, EmptyState } from '../../components/admin/AdminComponents';
 
 export const AdminNotificationsPage: React.FC = () => {
@@ -22,8 +23,8 @@ export const AdminNotificationsPage: React.FC = () => {
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchNotifications = async (page = 1) => {
-    setIsLoading(true);
+  const fetchNotifications = async (page = 1, silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const res = await adminApi.getNotifications({
         page,
@@ -36,13 +37,17 @@ export const AdminNotificationsPage: React.FC = () => {
     } catch (err: any) {
       console.error('Failed to load notifications:', err);
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   };
 
   useEffect(() => {
     fetchNotifications(1);
   }, [unreadOnly]);
+
+  useAdminRealtime(() => {
+    fetchNotifications(pagination.page || 1, true);
+  });
 
   const handleMarkAsRead = async (id: string) => {
     try {

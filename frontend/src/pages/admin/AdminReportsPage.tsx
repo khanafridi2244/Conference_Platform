@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   FileBarChart,
   Download,
@@ -14,6 +14,7 @@ import {
   PieChart,
 } from 'lucide-react';
 import { adminApi } from '../../services/adminApi';
+import { useAdminRealtime } from '../../context/AdminRealtimeContext';
 import { StatCard, AdminSkeleton } from '../../components/admin/AdminComponents';
 
 export const AdminReportsPage: React.FC = () => {
@@ -21,21 +22,25 @@ export const AdminReportsPage: React.FC = () => {
   const [reportData, setReportData] = useState<any | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchReports = async () => {
-    setIsLoading(true);
+  const fetchReports = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const res = await adminApi.getReports(range);
       setReportData(res);
     } catch (err: any) {
       console.error('Failed to load reports:', err);
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   };
 
   useEffect(() => {
     fetchReports();
   }, [range]);
+
+  useAdminRealtime(() => {
+    fetchReports(true);
+  });
 
   const handlePrint = () => {
     window.print();

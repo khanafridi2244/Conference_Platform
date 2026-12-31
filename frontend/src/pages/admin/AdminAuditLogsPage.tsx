@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ShieldAlert,
   Search,
@@ -15,6 +15,7 @@ import {
   Activity,
 } from 'lucide-react';
 import { adminApi, Pagination } from '../../services/adminApi';
+import { useAdminRealtime } from '../../context/AdminRealtimeContext';
 import { AdminSkeleton, EmptyState } from '../../components/admin/AdminComponents';
 
 export const AdminAuditLogsPage: React.FC = () => {
@@ -29,8 +30,8 @@ export const AdminAuditLogsPage: React.FC = () => {
   // Selected log for raw details viewer modal
   const [selectedLog, setSelectedLog] = useState<any | null>(null);
 
-  const fetchLogs = async (page = 1) => {
-    setIsLoading(true);
+  const fetchLogs = async (page = 1, silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const res = await adminApi.getAuditLogs({
         page,
@@ -45,13 +46,17 @@ export const AdminAuditLogsPage: React.FC = () => {
     } catch (err: any) {
       console.error('Failed to load audit logs:', err);
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   };
 
   useEffect(() => {
     fetchLogs(1);
   }, [actionFilter, dateFrom, dateTo]);
+
+  useAdminRealtime(() => {
+    fetchLogs(pagination.page || 1, true);
+  });
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

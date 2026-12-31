@@ -22,12 +22,13 @@ import {
   CreditCard,
 } from 'lucide-react';
 import { adminApi } from '../../services/adminApi';
+import { AdminRealtimeProvider, useAdminRealtime } from '../../context/AdminRealtimeContext';
 
 interface AdminLayoutProps {
   children?: React.ReactNode;
 }
 
-export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
+const AdminLayoutInner: React.FC<AdminLayoutProps> = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
@@ -65,9 +66,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
   useEffect(() => {
     fetchNotificationBadge();
-    const interval = setInterval(fetchNotificationBadge, 45000);
-    return () => clearInterval(interval);
   }, []);
+
+  useAdminRealtime(() => {
+    fetchNotificationBadge();
+  });
 
   const handleLogout = async () => {
     await logout();
@@ -409,5 +412,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     </div>
   );
 };
+
+export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => (
+  <AdminRealtimeProvider>
+    <AdminLayoutInner>{children}</AdminLayoutInner>
+  </AdminRealtimeProvider>
+);
 
 export default AdminLayout;

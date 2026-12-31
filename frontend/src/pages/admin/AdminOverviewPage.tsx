@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Users,
@@ -21,6 +21,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { adminApi, OverviewMetrics } from '../../services/adminApi';
+import { useAdminRealtime } from '../../context/AdminRealtimeContext';
 import { StatCard, StatusBadge, AdminSkeleton } from '../../components/admin/AdminComponents';
 
 export const AdminOverviewPage: React.FC = () => {
@@ -29,19 +30,21 @@ export const AdminOverviewPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const fetchOverview = async (showRefresh = false) => {
+  const fetchOverview = async (showRefresh = false, silent = false) => {
     if (showRefresh) setIsRefreshing(true);
-    else setIsLoading(true);
-    setError(null);
+    else if (!silent) setIsLoading(true);
+    if (!silent) setError(null);
 
     try {
       const res = await adminApi.getOverview();
       setData(res);
     } catch (err: any) {
       console.error('Failed to load overview:', err);
-      setError(err.response?.data?.message || err.message || 'Failed to fetch platform metrics.');
+      if (!silent) {
+        setError(err.response?.data?.message || err.message || 'Failed to fetch platform metrics.');
+      }
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
       setIsRefreshing(false);
     }
   };
@@ -49,6 +52,10 @@ export const AdminOverviewPage: React.FC = () => {
   useEffect(() => {
     fetchOverview();
   }, []);
+
+  useAdminRealtime(() => {
+    fetchOverview(false, true);
+  });
 
   if (isLoading) {
     return (

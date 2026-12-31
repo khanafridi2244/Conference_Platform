@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useAdminRealtime } from '../../context/AdminRealtimeContext';
 import {
   CreditCard,
   TrendingUp,
@@ -24,8 +25,8 @@ export const AdminPaymentsPage: React.FC = () => {
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
 
-  const fetchData = async (page = 1) => {
-    setLoading(true);
+  const fetchData = async (page = 1, silent = false) => {
+    if (!silent) setLoading(true);
     try {
       const [statsRes, paymentsRes] = await Promise.all([
         getAdminPaymentStats(),
@@ -44,13 +45,17 @@ export const AdminPaymentsPage: React.FC = () => {
     } catch (err) {
       console.error('Failed to fetch admin payments:', err);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
   useEffect(() => {
     fetchData(1);
   }, [statusFilter, dateFrom, dateTo]);
+
+  useAdminRealtime(() => {
+    fetchData(pagination.page || 1, true);
+  });
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();

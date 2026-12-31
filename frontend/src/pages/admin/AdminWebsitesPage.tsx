@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Globe,
   Search,
@@ -22,6 +22,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { adminApi, Pagination } from '../../services/adminApi';
+import { useAdminRealtime } from '../../context/AdminRealtimeContext';
 import { StatusBadge, ConfirmModal, AdminSkeleton, EmptyState } from '../../components/admin/AdminComponents';
 
 export const AdminWebsitesPage: React.FC = () => {
@@ -58,8 +59,8 @@ export const AdminWebsitesPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  const fetchWebsites = async (page = 1) => {
-    setIsLoading(true);
+  const fetchWebsites = async (page = 1, silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const res = await adminApi.getWebsites({
         search: search.trim() || undefined,
@@ -74,15 +75,21 @@ export const AdminWebsitesPage: React.FC = () => {
       setPagination(res.pagination || { total: 0, page: 1, limit: 10, totalPages: 1 });
     } catch (err: any) {
       console.error('Failed to fetch websites:', err);
-      setFeedback({ type: 'error', message: err.response?.data?.message || 'Failed to fetch websites' });
+      if (!silent) {
+        setFeedback({ type: 'error', message: err.response?.data?.message || 'Failed to fetch websites' });
+      }
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   };
 
   useEffect(() => {
     fetchWebsites(1);
   }, [statusFilter, eventTypeFilter]);
+
+  useAdminRealtime(() => {
+    fetchWebsites(pagination.page || 1, true);
+  });
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

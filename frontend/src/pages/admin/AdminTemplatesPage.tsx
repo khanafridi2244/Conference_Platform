@@ -16,6 +16,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { adminApi } from '../../services/adminApi';
+import { useAdminRealtime } from '../../context/AdminRealtimeContext';
 import { ConfirmModal, AdminSkeleton, EmptyState } from '../../components/admin/AdminComponents';
 
 export const AdminTemplatesPage: React.FC = () => {
@@ -47,8 +48,8 @@ export const AdminTemplatesPage: React.FC = () => {
     name: '',
   });
 
-  const fetchTemplates = async () => {
-    setIsLoading(true);
+  const fetchTemplates = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const res = await adminApi.getTemplates({ category: selectedCategory || undefined });
       setTemplates(res.templates || []);
@@ -58,15 +59,21 @@ export const AdminTemplatesPage: React.FC = () => {
       if (cats.length > 0) setCategories(cats);
     } catch (err: any) {
       console.error('Failed to load templates:', err);
-      setFeedback({ type: 'error', message: err.response?.data?.message || 'Failed to fetch templates' });
+      if (!silent) {
+        setFeedback({ type: 'error', message: err.response?.data?.message || 'Failed to fetch templates' });
+      }
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   };
 
   useEffect(() => {
     fetchTemplates();
   }, [selectedCategory]);
+
+  useAdminRealtime(() => {
+    fetchTemplates(true);
+  });
 
   const handleOpenAdd = () => {
     setEditingTemplate(null);
