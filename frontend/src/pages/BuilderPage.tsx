@@ -49,7 +49,8 @@ import {
   Mail,
   Send,
   MessageSquare,
-  Store
+  Store,
+  MoreHorizontal
 } from 'lucide-react';
 import { Conference, DEFAULT_CONFERENCE_IMAGES } from '../templates/conference/Conference';
 import { TechAndInnovation, DEFAULT_MUSIC_FESTIVAL_IMAGES, DEFAULT_MUSIC_FESTIVAL_CONFIG } from '../templates/tech-and-innovation/TechAndInnovation';
@@ -95,6 +96,7 @@ export const BuilderPage: React.FC = () => {
   });
 
   const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const [topMenuOpen, setTopMenuOpen] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
   const [canScrollTabsLeft, setCanScrollTabsLeft] = useState(false);
   const [canScrollTabsRight, setCanScrollTabsRight] = useState(false);
@@ -1125,130 +1127,146 @@ export const BuilderPage: React.FC = () => {
       {/* ========================================================= */}
       {/* TOP STUDIO NAVIGATION & PUBLISH CONTROLS                  */}
       {/* ========================================================= */}
-      <header className="min-h-16 shrink-0 py-2 md:py-0 border-b border-[#dedee5] bg-white/95 backdrop-blur-md px-3 sm:px-4 lg:px-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-2 lg:gap-3 z-40">
-        <div className="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-1 md:flex-initial">
+      <header className="h-16 shrink-0 border-b border-slate-200 bg-white px-3 sm:px-5 flex items-center justify-between gap-3 z-40">
+        {/* Left: Back + Title · Status */}
+        <div className="flex items-center gap-3 min-w-0">
           <Link
             to="/dashboard"
-            className="p-2 rounded-xl hover:bg-[#f0f0f5] text-[#9497a9] hover:text-[#101114] transition shrink-0"
+            className="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-[#F2F6F7] text-[#0D1718] flex items-center justify-center transition shrink-0"
             title="Back to Dashboard"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <div className="min-w-0">
-            <div className="flex items-center space-x-2 min-w-0">
-              <span className="font-bold text-[#101114] text-sm truncate max-w-[140px] sm:max-w-[200px] lg:max-w-[160px] xl:max-w-[230px] 2xl:max-w-xs">{eventDetails.name || tenant.name}</span>
-              <span
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${tenant.isPublished
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : 'bg-amber-50 text-amber-700 border border-amber-200'
-                  }`}
-              >
-                {tenant.isPublished ? 'PUBLISHED' : 'DRAFT'}
-              </span>
-            </div>
-            <div className="flex items-center space-x-2 text-[11px] text-[#9497a9] font-mono min-w-0">
-              <span className="truncate max-w-[120px] sm:max-w-[180px] lg:max-w-[140px] xl:max-w-[200px]">/sites/{tenant.slug}</span>
-              <button
-                onClick={handleCopyUrl}
-                className="text-[#9497a9] hover:text-[#101114] flex items-center space-x-0.5 transition shrink-0"
-                title="Copy live site URL"
-              >
-                <Copy className="w-3 h-3" />
-                <span className="text-[10px] font-sans">{copiedUrl ? 'Copied!' : 'Copy'}</span>
-              </button>
-            </div>
+          <div className="flex items-center gap-1.5 min-w-0 text-sm">
+            <span className="font-bold text-[#0D1718] truncate max-w-[140px] sm:max-w-[220px]">
+              {eventDetails.name || tenant.name}
+            </span>
+            <span className="text-[#4F5757]">·</span>
+            <span className={`text-xs font-medium shrink-0 ${tenant.isPublished ? 'text-[#16423C]' : 'text-[#4F5757]'}`}>
+              {tenant.isPublished ? 'Published' : 'Draft'}
+            </span>
           </div>
         </div>
 
-        {/* Device Viewport switchers */}
-        <div className="hidden lg:flex items-center bg-[#f0f0f5]/80 rounded-xl p-1 border border-[#dedee5]/60 shrink-0">
+        {/* Center: Device Viewport Switcher */}
+        <div className="hidden lg:flex items-center gap-1.5 shrink-0">
           <button
             onClick={() => setViewport('desktop')}
-            className={`px-2 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 whitespace-nowrap transition ${viewport === 'desktop' ? 'bg-[#7132f5] text-white font-medium shadow' : 'text-[#9497a9] hover:text-[#101114]'
-              }`}
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+              viewport === 'desktop'
+                ? 'bg-[#16423C] text-white shadow-sm'
+                : 'bg-white border border-slate-200 text-[#0D1718] hover:bg-[#F2F6F7]'
+            }`}
           >
-            <Monitor className="w-3.5 h-3.5 shrink-0" />
-            <span>Desktop</span>
+            Desktop
           </button>
           <button
             onClick={() => setViewport('tablet')}
-            className={`px-2 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 whitespace-nowrap transition ${viewport === 'tablet' ? 'bg-[#7132f5] text-white font-medium shadow' : 'text-[#9497a9] hover:text-[#101114]'
-              }`}
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+              viewport === 'tablet'
+                ? 'bg-[#16423C] text-white shadow-sm'
+                : 'bg-white border border-slate-200 text-[#0D1718] hover:bg-[#F2F6F7]'
+            }`}
           >
-            <Tablet className="w-3.5 h-3.5 shrink-0" />
-            <span>Tablet<span className="hidden xl:inline"> (768px)</span></span>
+            Tablet
           </button>
           <button
             onClick={() => setViewport('mobile')}
-            className={`px-2 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 whitespace-nowrap transition ${viewport === 'mobile' ? 'bg-[#7132f5] text-white font-medium shadow' : 'text-[#9497a9] hover:text-[#101114]'
-              }`}
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+              viewport === 'mobile'
+                ? 'bg-[#16423C] text-white shadow-sm'
+                : 'bg-white border border-slate-200 text-[#0D1718] hover:bg-[#F2F6F7]'
+            }`}
           >
-            <Smartphone className="w-3.5 h-3.5 shrink-0" />
-            <span>Mobile<span className="hidden xl:inline"> (375px)</span></span>
+            Mobile
           </button>
         </div>
 
-        {/* Action Buttons: Save Draft, Publish, Visit */}
-        <div className="w-full sm:w-auto flex flex-wrap md:flex-nowrap items-center justify-end gap-1.5 lg:gap-2 shrink-0">
-          <button
-            onClick={() => handleSaveAll(false)}
-            disabled={saving}
-            className="hidden sm:inline-flex px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#dedee5] bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0] whitespace-nowrap transition"
-          >
-            Save Draft
-          </button>
-
-          <button
-            onClick={() => handleSaveAll(!tenant.isPublished)}
-            disabled={saving}
-            className={`px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs font-bold border whitespace-nowrap transition ${tenant.isPublished
-              ? 'border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100'
-              : 'border-emerald-500/80 bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-500/20'
-              }`}
-          >
-            {tenant.isPublished ? 'Unpublish to Draft' : 'Publish Live'}
-          </button>
-
+        {/* Right: Preview, More Menu (...), Save changes */}
+        <div className="flex items-center gap-2 shrink-0 relative">
           <Link
             to={`/sites/${tenant.slug}`}
             target="_blank"
-            className="inline-flex items-center space-x-1 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#f0f0f5] text-[#101114] hover:bg-[#e8e8f0] hover:text-[#101114] whitespace-nowrap transition"
+            className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-[#0D1718] hover:bg-[#F2F6F7] whitespace-nowrap transition"
             title="Preview Live Website"
           >
-            <Eye className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden xl:inline">Preview Live</span>
-            <span className="hidden sm:inline xl:hidden">Preview</span>
+            Preview
           </Link>
+
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setTopMenuOpen((prev) => !prev)}
+              className="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-[#F2F6F7] text-[#0D1718] flex items-center justify-center transition"
+              title="More actions"
+              aria-label="More actions"
+            >
+              <MoreHorizontal className="w-4 h-4" />
+            </button>
+
+            {topMenuOpen && (
+              <div className="absolute right-0 mt-2 w-48 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-50 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTopMenuOpen(false);
+                    handleSaveAll(false);
+                  }}
+                  disabled={saving}
+                  className="w-full text-left px-3.5 py-2 hover:bg-[#F2F6F7] text-[#0D1718] transition"
+                >
+                  Save Draft
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTopMenuOpen(false);
+                    handleSaveAll(!tenant.isPublished);
+                  }}
+                  disabled={saving}
+                  className="w-full text-left px-3.5 py-2 hover:bg-[#F2F6F7] text-[#16423C] transition"
+                >
+                  {tenant.isPublished ? 'Unpublish to Draft' : 'Publish Live'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTopMenuOpen(false);
+                    handleCopyUrl();
+                  }}
+                  className="w-full text-left px-3.5 py-2 hover:bg-[#F2F6F7] text-[#4F5757] transition"
+                >
+                  {copiedUrl ? 'Link Copied!' : 'Copy Live Link'}
+                </button>
+              </div>
+            )}
+          </div>
 
           <button
             onClick={() => handleSaveAll()}
             disabled={saving}
-            className="inline-flex items-center space-x-1.5 px-3 xl:px-4 py-1.5 rounded-xl text-xs font-bold bg-[#7132f5] hover:bg-[#6020e0] text-white shadow-md shadow-[#7132f5]/25 whitespace-nowrap transition disabled:opacity-50"
+            className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#16423C] hover:bg-[#4CA986] text-white shadow-sm whitespace-nowrap transition disabled:opacity-50"
           >
             {saveSuccess ? (
               <>
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                <CheckCircle className="w-3.5 h-3.5 text-[#9BE3C6] shrink-0" />
                 <span>Saved!</span>
               </>
             ) : (
-              <>
-                <Save className="w-3.5 h-3.5 shrink-0" />
-                <span className="xl:hidden">{saving ? 'Saving...' : 'Save'}</span>
-                <span className="hidden xl:inline">{saving ? 'Saving...' : 'Save All Changes'}</span>
-              </>
+              <span>{saving ? 'Saving...' : 'Save changes'}</span>
             )}
           </button>
         </div>
       </header>
 
       {/* Mobile Panel Switcher (Editor vs Live Preview) */}
-      <div className="md:hidden flex border-b border-[#dedee5] bg-[#fafafc] px-3 py-2 gap-2 shrink-0">
+      <div className="md:hidden flex border-b border-slate-200 bg-[#F2F6F7] px-3 py-2 gap-2 shrink-0">
         <button
           type="button"
           onClick={() => setMobilePanel('editor')}
           className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${mobilePanel === 'editor'
-              ? 'bg-[#7132f5] text-white shadow-sm'
-              : 'bg-white border border-[#dedee5] text-[#686b82]'
+              ? 'bg-[#16423C] text-white shadow-sm'
+              : 'bg-white border border-slate-200 text-[#4F5757]'
             }`}
         >
           Editor Controls
@@ -1257,8 +1275,8 @@ export const BuilderPage: React.FC = () => {
           type="button"
           onClick={() => setMobilePanel('preview')}
           className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${mobilePanel === 'preview'
-              ? 'bg-[#7132f5] text-white shadow-sm'
-              : 'bg-white border border-[#dedee5] text-[#686b82]'
+              ? 'bg-[#16423C] text-white shadow-sm'
+              : 'bg-white border border-slate-200 text-[#4F5757]'
             }`}
         >
           Live Preview
@@ -1266,20 +1284,56 @@ export const BuilderPage: React.FC = () => {
       </div>
 
       {/* ========================================================= */}
-      {/* MAIN BUILDER WORKSPACE                                    */}
+      {/* MAIN BUILDER WORKSPACE (3-PANE LAYOUT)                    */}
       {/* ========================================================= */}
       <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
-        {/* Left Side: All Editable Components */}
-        <div className={`${mobilePanel === 'editor' ? 'flex' : 'hidden md:flex'} w-full md:w-[360px] lg:w-[440px] xl:w-[520px] h-full min-h-0 bg-[#fafafc] border-r border-[#dedee5] flex-col shrink-0 overflow-hidden`}>
-          {/* Scrollable Tabs with Visual Indicators & Arrow Controls */}
-          <div className="relative border-b border-[#dedee5] bg-[#fafafc]/90 shrink-0">
+        {/* Left & Middle: Vertical Navigation Rail + Active Form Column */}
+        <div className={`${mobilePanel === 'editor' ? 'flex' : 'hidden md:flex'} w-full md:w-[390px] lg:w-[440px] xl:w-[470px] h-full min-h-0 bg-white border-r border-slate-200 flex-col md:flex-row shrink-0 overflow-hidden`}>
+          {/* Far-Left Vertical Section Rail (Desktop/Tablet) */}
+          <aside className="hidden md:flex md:w-[116px] shrink-0 border-r border-slate-200 bg-white flex-col p-2.5 gap-1.5 overflow-y-auto overscroll-contain">
+            {[
+              { id: 'details', label: 'Details' },
+              { id: 'logo', label: 'Logo' },
+              { id: 'templates', label: 'Templates' },
+              { id: 'images', label: 'Images' },
+              { id: 'style', label: 'Colors' },
+              { id: 'hero', label: 'Hero' },
+              { id: 'about', label: 'About' },
+              { id: 'features', label: 'Features' },
+              { id: 'tickets', label: 'Tickets' },
+              { id: 'speakers', label: `Speakers (${speakers.length})` },
+              { id: 'agenda', label: `Agenda (${sessions.length})` },
+              { id: 'sponsors', label: `Sponsors (${sponsors.length})` },
+              { id: 'exhibitors', label: `Exhibitors (${exhibitors.length})` },
+              { id: 'attendees', label: `Roster (${regStats.total})` },
+              { id: 'inquiries', label: `Inquiries (${unreadContactsCount > 0 ? unreadContactsCount : contactMessages.length})` },
+              { id: 'subscribers', label: `Subscribers (${subscribers.length})` },
+              { id: 'payments', label: 'Payments' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`w-full py-2.5 px-2.5 rounded-xl text-xs font-semibold text-center transition shrink-0 ${
+                  activeTab === tab.id
+                    ? 'bg-[#16423C] text-white shadow-sm'
+                    : 'bg-white border border-slate-200 text-[#0D1718] hover:bg-[#F2F6F7]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </aside>
+
+          {/* Mobile Horizontal Tab Strip */}
+          <div className="md:hidden relative border-b border-slate-200 bg-[#F2F6F7] shrink-0">
             {canScrollTabsLeft && (
-              <div className="absolute left-0 top-0 bottom-0 z-10 flex items-center bg-gradient-to-r from-[#fafafc] via-[#fafafc]/95 to-transparent pr-3 pl-1">
+              <div className="absolute left-0 top-0 bottom-0 z-10 flex items-center bg-gradient-to-r from-[#F2F6F7] via-[#F2F6F7]/95 to-transparent pr-3 pl-1">
                 <button
                   type="button"
                   onClick={() => scrollTabsBy(-180)}
                   aria-label="Scroll editor tabs left"
-                  className="p-1.5 rounded-lg bg-white border border-[#dedee5] text-[#686b82] hover:text-[#7132f5] hover:border-[#7132f5]/40 shadow-sm transition"
+                  className="p-1.5 rounded-lg bg-white border border-slate-200 text-[#4F5757] hover:text-[#16423C] shadow-sm transition"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
@@ -1289,33 +1343,26 @@ export const BuilderPage: React.FC = () => {
             <div
               ref={tabsRef}
               onScroll={updateTabsScrollState}
-              onWheel={(e) => {
-                const el = tabsRef.current;
-                if (!el || el.scrollWidth <= el.clientWidth) return;
-                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                  el.scrollLeft += e.deltaY;
-                }
-              }}
-              className="flex px-3 pt-2 overflow-x-auto scrollbar-none gap-1 scroll-smooth"
+              className="flex px-3 py-2 overflow-x-auto scrollbar-none gap-1.5 scroll-smooth"
             >
               {[
-                { id: 'details', label: 'Event Details', icon: <Calendar className="w-3.5 h-3.5" /> },
-                { id: 'logo', label: 'Logo Selection', icon: <ImageIcon className="w-3.5 h-3.5" /> },
-                { id: 'templates', label: 'Templates', icon: <Layout className="w-3.5 h-3.5" /> },
-                { id: 'images', label: 'Images', icon: <Camera className="w-3.5 h-3.5" /> },
-                { id: 'style', label: 'Style & Fonts', icon: <Palette className="w-3.5 h-3.5" /> },
-                { id: 'hero', label: 'Hero Banner', icon: <Sliders className="w-3.5 h-3.5" /> },
-                { id: 'about', label: 'About & Stats', icon: <Info className="w-3.5 h-3.5" /> },
-                { id: 'features', label: 'Value Gain', icon: <Layers className="w-3.5 h-3.5" /> },
-                { id: 'tickets', label: 'Pass Tiers', icon: <DollarSign className="w-3.5 h-3.5" /> },
-                { id: 'speakers', label: `Speakers (${speakers.length})`, icon: <Users className="w-3.5 h-3.5" /> },
-                { id: 'agenda', label: `Agenda (${sessions.length})`, icon: <Clock className="w-3.5 h-3.5" /> },
-                { id: 'sponsors', label: `Sponsors (${sponsors.length})`, icon: <Award className="w-3.5 h-3.5" /> },
-                { id: 'exhibitors', label: `Exhibitors (${exhibitorCounts.pending > 0 ? `${exhibitorCounts.pending} new` : exhibitors.length})`, icon: <Store className="w-3.5 h-3.5" /> },
-                { id: 'attendees', label: `Roster (${regStats.total})`, icon: <UserCheck className="w-3.5 h-3.5" /> },
-                { id: 'inquiries', label: `Inquiries (${unreadContactsCount > 0 ? `${unreadContactsCount} new` : contactMessages.length})`, icon: <Mail className="w-3.5 h-3.5" /> },
-                { id: 'subscribers', label: `Subscribers (${subscribers.length})`, icon: <Send className="w-3.5 h-3.5" /> },
-                { id: 'payments', label: 'Payments', icon: <CreditCard className="w-3.5 h-3.5" /> },
+                { id: 'details', label: 'Details' },
+                { id: 'logo', label: 'Logo' },
+                { id: 'templates', label: 'Templates' },
+                { id: 'images', label: 'Images' },
+                { id: 'style', label: 'Colors' },
+                { id: 'hero', label: 'Hero' },
+                { id: 'about', label: 'About' },
+                { id: 'features', label: 'Features' },
+                { id: 'tickets', label: 'Tickets' },
+                { id: 'speakers', label: `Speakers (${speakers.length})` },
+                { id: 'agenda', label: `Agenda (${sessions.length})` },
+                { id: 'sponsors', label: `Sponsors (${sponsors.length})` },
+                { id: 'exhibitors', label: `Exhibitors (${exhibitors.length})` },
+                { id: 'attendees', label: `Roster (${regStats.total})` },
+                { id: 'inquiries', label: `Inquiries (${contactMessages.length})` },
+                { id: 'subscribers', label: `Subscribers (${subscribers.length})` },
+                { id: 'payments', label: 'Payments' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -1323,24 +1370,24 @@ export const BuilderPage: React.FC = () => {
                     setActiveTab(tab.id as any);
                     e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
                   }}
-                  className={`flex items-center space-x-1.5 py-2.5 px-3 border-b-2 text-xs font-semibold whitespace-nowrap shrink-0 transition ${activeTab === tab.id
-                    ? 'border-[#7132f5] text-[#7132f5] bg-[#f5f0ff]/50'
-                    : 'border-transparent text-[#9497a9] hover:text-[#101114]'
-                    }`}
+                  className={`py-2 px-3 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition ${
+                    activeTab === tab.id
+                      ? 'bg-[#16423C] text-white shadow-sm'
+                      : 'bg-white border border-slate-200 text-[#0D1718]'
+                  }`}
                 >
-                  {tab.icon}
-                  <span>{tab.label}</span>
+                  {tab.label}
                 </button>
               ))}
             </div>
 
             {canScrollTabsRight && (
-              <div className="absolute right-0 top-0 bottom-0 z-10 flex items-center bg-gradient-to-l from-[#fafafc] via-[#fafafc]/95 to-transparent pl-3 pr-1">
+              <div className="absolute right-0 top-0 bottom-0 z-10 flex items-center bg-gradient-to-l from-[#F2F6F7] via-[#F2F6F7]/95 to-transparent pl-3 pr-1">
                 <button
                   type="button"
                   onClick={() => scrollTabsBy(180)}
                   aria-label="Scroll editor tabs right"
-                  className="p-1.5 rounded-lg bg-white border border-[#dedee5] text-[#686b82] hover:text-[#7132f5] hover:border-[#7132f5]/40 shadow-sm transition"
+                  className="p-1.5 rounded-lg bg-white border border-slate-200 text-[#4F5757] hover:text-[#16423C] shadow-sm transition"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -1349,7 +1396,7 @@ export const BuilderPage: React.FC = () => {
           </div>
 
           {/* Active Tab Form Content */}
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 sm:p-5 space-y-6">
+          <div className="flex-1 min-w-0 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-5">
             {/* 1. EVENT DETAILS TAB */}
             {activeTab === 'details' && (
               <div className="space-y-4">
@@ -1371,7 +1418,7 @@ export const BuilderPage: React.FC = () => {
                       setThemeConfig((prev: any) => ({ ...prev, eventName: name }));
                     }}
                     placeholder="e.g. Visionary Tech Conference 2026"
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#7132f5]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#4CA986]"
                   />
                 </div>
 
@@ -1384,7 +1431,7 @@ export const BuilderPage: React.FC = () => {
                       value={eventDetails.slug}
                       onChange={(e) => setEventDetails({ ...eventDetails, slug: e.target.value })}
                       placeholder="visionary-tech-conf"
-                      className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs font-mono text-[#7132f5] focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono text-[#16423C] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1395,7 +1442,7 @@ export const BuilderPage: React.FC = () => {
                     <select
                       value={eventDetails.eventType}
                       onChange={(e) => setEventDetails({ ...eventDetails, eventType: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                     >
                       <option value="CONFERENCE">Conference</option>
                       <option value="WEBINAR">Virtual Webinar</option>
@@ -1410,7 +1457,7 @@ export const BuilderPage: React.FC = () => {
                       type="number"
                       value={eventDetails.capacity}
                       onChange={(e) => setEventDetails({ ...eventDetails, capacity: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                 </div>
@@ -1422,12 +1469,12 @@ export const BuilderPage: React.FC = () => {
                     value={eventDetails.description}
                     onChange={(e) => setEventDetails({ ...eventDetails, description: e.target.value })}
                     placeholder="Provide a comprehensive summary of the event scope, key themes, and learning outcomes..."
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] leading-relaxed"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] leading-relaxed"
                   />
                 </div>
 
                 {/* Date & Time Grid */}
-                <div className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-3">
+                <div className="p-3.5 rounded-xl bg-white/60 border border-slate-200 space-y-3">
                   <div className="text-xs font-bold text-[#101114]">Date & Timing</div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
@@ -1436,7 +1483,7 @@ export const BuilderPage: React.FC = () => {
                         type="date"
                         value={eventDetails.startDate}
                         onChange={(e) => setEventDetails({ ...eventDetails, startDate: e.target.value })}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                       />
                     </div>
                     <div>
@@ -1445,7 +1492,7 @@ export const BuilderPage: React.FC = () => {
                         type="time"
                         value={eventDetails.startTime}
                         onChange={(e) => setEventDetails({ ...eventDetails, startTime: e.target.value })}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                       />
                     </div>
                   </div>
@@ -1456,7 +1503,7 @@ export const BuilderPage: React.FC = () => {
                         type="date"
                         value={eventDetails.endDate}
                         onChange={(e) => setEventDetails({ ...eventDetails, endDate: e.target.value })}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                       />
                     </div>
                     <div>
@@ -1465,14 +1512,14 @@ export const BuilderPage: React.FC = () => {
                         type="time"
                         value={eventDetails.endTime}
                         onChange={(e) => setEventDetails({ ...eventDetails, endTime: e.target.value })}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Location & Venue */}
-                <div className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-3">
+                <div className="p-3.5 rounded-xl bg-white/60 border border-slate-200 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#101114]">Event Location</span>
                     <label className="flex items-center space-x-2 text-xs text-[#686b82] cursor-pointer">
@@ -1480,7 +1527,7 @@ export const BuilderPage: React.FC = () => {
                         type="checkbox"
                         checked={eventDetails.isOnline}
                         onChange={(e) => setEventDetails({ ...eventDetails, isOnline: e.target.checked })}
-                        className="rounded border-[#dedee5] text-blue-600 focus:ring-0"
+                        className="rounded border-slate-200 text-blue-600 focus:ring-0"
                       />
                       <span>Online / Virtual Broadcast</span>
                     </label>
@@ -1495,7 +1542,7 @@ export const BuilderPage: React.FC = () => {
                           value={eventDetails.venueName}
                           onChange={(e) => setEventDetails({ ...eventDetails, venueName: e.target.value })}
                           placeholder="e.g. Moscone Convention Center"
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                         />
                       </div>
                       <div>
@@ -1505,7 +1552,7 @@ export const BuilderPage: React.FC = () => {
                           value={eventDetails.venueAddress}
                           onChange={(e) => setEventDetails({ ...eventDetails, venueAddress: e.target.value })}
                           placeholder="747 Howard St, San Francisco, CA"
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                         />
                       </div>
                     </>
@@ -1517,7 +1564,7 @@ export const BuilderPage: React.FC = () => {
                         value={eventDetails.streamUrl}
                         onChange={(e) => setEventDetails({ ...eventDetails, streamUrl: e.target.value })}
                         placeholder="https://stream.yourconference.io/live"
-                        className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                        className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                       />
                     </div>
                   )}
@@ -1536,7 +1583,7 @@ export const BuilderPage: React.FC = () => {
                 </div>
 
                 {/* Upload from Computer Box */}
-                <div className="p-4 rounded-2xl border-2 border-dashed border-[#dedee5] bg-[#f0f0f5]/40 text-center hover:border-[#dedee5] transition">
+                <div className="p-4 rounded-2xl border-2 border-dashed border-slate-200 bg-white/40 text-center hover:border-slate-200 transition">
                   <input
                     type="file"
                     ref={fileInputRef}
@@ -1550,7 +1597,7 @@ export const BuilderPage: React.FC = () => {
                       <img
                         src={themeConfig.logoUrl}
                         alt="Current Logo"
-                        className="w-16 h-16 object-contain rounded-xl bg-black/40 p-1 border border-[#dedee5] mb-3"
+                        className="w-16 h-16 object-contain rounded-xl bg-black/40 p-1 border border-slate-200 mb-3"
                       />
                       <span className="text-xs text-lime-400 font-semibold mb-2">Active Logo Loaded</span>
                       <button
@@ -1594,7 +1641,7 @@ export const BuilderPage: React.FC = () => {
                         key={sug.id}
                         className={`p-3 rounded-xl border text-center transition flex flex-col items-center justify-between ${themeConfig.logoUrl === sug.svg
                           ? 'border-lime-500 bg-lime-950/30 ring-1 ring-lime-500'
-                          : 'border-[#dedee5] bg-[#f0f0f5]/50 hover:border-[#dedee5]'
+                          : 'border-slate-200 bg-white/50 hover:border-slate-200'
                           }`}
                       >
                         <img src={sug.svg} alt={sug.name} className="w-12 h-12 mb-2" />
@@ -1621,7 +1668,7 @@ export const BuilderPage: React.FC = () => {
                     value={themeConfig.logoUrl || ''}
                     onChange={(e) => setThemeConfig({ ...themeConfig, logoUrl: e.target.value })}
                     placeholder="https://example.com/logo.png"
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] font-mono"
                   />
                 </div>
               </div>
@@ -1640,8 +1687,8 @@ export const BuilderPage: React.FC = () => {
                 {/* 1. Business (First Complete Confera Template) */}
                 <div
                   className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'design-conference'
-                      ? 'border-[#7132f5] bg-[#f5f0ff]/40 ring-2 ring-[#7132f5]/20 shadow-md'
-                      : 'border-[#dedee5] bg-white hover:border-[#7132f5]/60'
+                      ? 'border-[#16423C] bg-[#4CA986]/10 ring-2 ring-[#4CA986]/20 shadow-md'
+                      : 'border-slate-200 bg-white hover:border-[#16423C]/60'
                     }`}
                 >
                   <div className="relative h-36 rounded-xl overflow-hidden bg-slate-900 mb-3 border border-slate-200">
@@ -1651,7 +1698,7 @@ export const BuilderPage: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-2.5 left-2.5">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#7132f5] text-white shadow-sm">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#16423C] text-white shadow-sm">
                         {themeConfig.templateKey === 'design-conference' ? 'Active Template' : 'Recommended'}
                       </span>
                     </div>
@@ -1678,7 +1725,7 @@ export const BuilderPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="pt-2 border-t border-[#dedee5] flex items-center justify-between">
+                  <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
                     <span className="text-[11px] font-mono text-[#9497a9]">key: design-conference</span>
                     <button
                       type="button"
@@ -1708,7 +1755,7 @@ export const BuilderPage: React.FC = () => {
                       }}
                       className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${themeConfig.templateKey === 'design-conference'
                           ? 'bg-emerald-600 text-white cursor-default'
-                          : 'bg-[#7132f5] hover:bg-[#6020e0] text-white shadow-sm'
+                          : 'bg-[#16423C] hover:bg-[#4CA986] text-white shadow-sm'
                         }`}
                     >
                       {themeConfig.templateKey === 'design-conference' ? (
@@ -1727,7 +1774,7 @@ export const BuilderPage: React.FC = () => {
                 <div
                   className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'music-festival'
                       ? 'border-[#3D52FF] bg-[#f4f6ff] ring-2 ring-[#3D52FF]/20 shadow-md'
-                      : 'border-[#dedee5] bg-white hover:border-[#3D52FF]/60'
+                      : 'border-slate-200 bg-white hover:border-[#3D52FF]/60'
                     }`}
                 >
                   <div className="relative h-36 rounded-xl overflow-hidden bg-slate-900 mb-3 border border-slate-200">
@@ -1764,7 +1811,7 @@ export const BuilderPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="pt-2 border-t border-[#dedee5] flex items-center justify-between">
+                  <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
                     <span className="text-[11px] font-mono text-[#9497a9]">key: music-festival</span>
                     <button
                       type="button"
@@ -1810,7 +1857,7 @@ export const BuilderPage: React.FC = () => {
                 </div>
 
                 {/* 3. Academic (Production Template) */}
-                <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'education-summit' ? 'border-blue-600 ring-2 ring-blue-500/20 bg-blue-50/20' : 'border-[#dedee5] bg-white'}`}>
+                <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'education-summit' ? 'border-blue-600 ring-2 ring-blue-500/20 bg-blue-50/20' : 'border-slate-200 bg-white'}`}>
                   <div className="relative h-32 rounded-xl overflow-hidden bg-slate-100 mb-3 border border-slate-200">
                     <img
                       src="/templates/education/images/hero/hero-bg.avif"
@@ -1848,7 +1895,7 @@ export const BuilderPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="pt-2 border-t border-[#dedee5] flex items-center justify-between">
+                  <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
                     <span className="text-[11px] font-mono text-[#9497a9]">key: education-summit</span>
                     <button
                       type="button"
@@ -1894,7 +1941,7 @@ export const BuilderPage: React.FC = () => {
                 </div>
 
                 {/* 4. Health Care */}
-                <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'exhibition-trade-show' ? 'border-[#26332d] ring-2 ring-[#85fa6d]/50 bg-[#ebf9e8]/50' : 'border-[#dedee5] bg-white'}`}>
+                <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'exhibition-trade-show' ? 'border-[#26332d] ring-2 ring-[#85fa6d]/50 bg-[#ebf9e8]/50' : 'border-slate-200 bg-white'}`}>
                   <div className="relative h-32 rounded-xl overflow-hidden bg-[#26332d] mb-3 border border-[#d6e5d4]">
                     <img
                       src="/templates/healthcare/hero/photo-1616161561088-27b0e908db3d.avif"
@@ -1924,7 +1971,7 @@ export const BuilderPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="pt-2 border-t border-[#dedee5] flex items-center justify-between">
+                  <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
                     <span className="text-[11px] font-mono text-[#9497a9]">key: exhibition-trade-show</span>
                     <button
                       type="button"
@@ -1982,7 +2029,7 @@ export const BuilderPage: React.FC = () => {
                 </div>
 
                 {/* Category Sub-tabs */}
-                <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-[#f0f0f5] border border-[#dedee5]">
+                <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-white border border-slate-200">
                   {[
                     { id: 'hero', label: 'Hero Images' },
                     { id: 'features', label: 'Feature Images' },
@@ -1995,7 +2042,7 @@ export const BuilderPage: React.FC = () => {
                       type="button"
                       onClick={() => setActiveImageCategory(cat.id as any)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${activeImageCategory === cat.id
-                          ? 'bg-[#7132f5] text-white shadow-sm'
+                          ? 'bg-[#16423C] text-white shadow-sm'
                           : 'text-[#686b82] hover:text-[#101114]'
                         }`}
                     >
@@ -2014,7 +2061,7 @@ export const BuilderPage: React.FC = () => {
                 {activeImageCategory === 'hero' && (
                   <div className="space-y-4">
                     {/* Hero Background Image */}
-                    <div className="p-4 rounded-xl border border-[#dedee5] bg-white space-y-3">
+                    <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
                       <div className="flex items-center justify-between">
                         <div>
                           <h4 className="text-xs font-bold text-[#101114]">Hero Background Image</h4>
@@ -2038,7 +2085,7 @@ export const BuilderPage: React.FC = () => {
                       </div>
 
                       <div className="flex items-center justify-between pt-1">
-                        <label className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#7132f5] hover:bg-[#6020e0] text-white text-xs font-bold cursor-pointer shadow-sm transition">
+                        <label className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#16423C] hover:bg-[#4CA986] text-white text-xs font-bold cursor-pointer shadow-sm transition">
                           <Upload className="w-3.5 h-3.5" />
                           <span>Upload / Replace</span>
                           <input
@@ -2056,7 +2103,7 @@ export const BuilderPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleResetImage('heroBg', themeConfig.templateKey === 'music-festival' ? DEFAULT_MUSIC_FESTIVAL_IMAGES.heroBg : themeConfig.templateKey === 'education-summit' ? DEFAULT_EDUCATION_SUMMIT_IMAGES.heroBg : themeConfig.templateKey === 'exhibition-trade-show' ? DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.heroBg : DEFAULT_CONFERENCE_IMAGES.heroBg)}
-                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-[#dedee5] text-xs font-semibold text-[#686b82] hover:bg-slate-100 transition"
+                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-[#686b82] hover:bg-slate-100 transition"
                             title="Reset to default image"
                           >
                             <RotateCcw className="w-3 h-3" />
@@ -2075,7 +2122,7 @@ export const BuilderPage: React.FC = () => {
                     </div>
 
                     {/* Hero Secondary / Overlay Image */}
-                    <div className="p-4 rounded-xl border border-[#dedee5] bg-white space-y-3">
+                    <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
                       <div className="flex items-center justify-between">
                         <div>
                           <h4 className="text-xs font-bold text-[#101114]">
@@ -2115,7 +2162,7 @@ export const BuilderPage: React.FC = () => {
                       </div>
 
                       <div className="flex items-center justify-between pt-1">
-                        <label className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#7132f5] hover:bg-[#6020e0] text-white text-xs font-bold cursor-pointer shadow-sm transition">
+                        <label className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#16423C] hover:bg-[#4CA986] text-white text-xs font-bold cursor-pointer shadow-sm transition">
                           <Upload className="w-3.5 h-3.5" />
                           <span>Upload / Replace</span>
                           <input
@@ -2149,7 +2196,7 @@ export const BuilderPage: React.FC = () => {
                                 handleResetImage('heroSecondary', DEFAULT_CONFERENCE_IMAGES.heroSecondary);
                               }
                             }}
-                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-[#dedee5] text-xs font-semibold text-[#686b82] hover:bg-slate-100 transition"
+                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-[#686b82] hover:bg-slate-100 transition"
                           >
                             <RotateCcw className="w-3 h-3" />
                             <span>Reset</span>
@@ -2194,7 +2241,7 @@ export const BuilderPage: React.FC = () => {
                       { key: 'feature3', title: 'Feature 3: Level Up Your Skills', defaultUrl: DEFAULT_CONFERENCE_IMAGES.features[2] },
                       { key: 'feature4', title: 'Feature 4: Find Your Tribe', defaultUrl: DEFAULT_CONFERENCE_IMAGES.features[3] },
                     ]).map((feat, idx) => (
-                      <div key={feat.key} className="p-3.5 rounded-xl border border-[#dedee5] bg-white flex items-center space-x-4">
+                      <div key={feat.key} className="p-3.5 rounded-xl border border-slate-200 bg-white flex items-center space-x-4">
                         <div className="w-16 h-16 rounded-xl bg-slate-50 border border-slate-200 p-2 flex items-center justify-center shrink-0 overflow-hidden">
                           {templateImages[feat.key] ? (
                             <img src={templateImages[feat.key]} alt={feat.title} className="w-full h-full object-contain" />
@@ -2208,7 +2255,7 @@ export const BuilderPage: React.FC = () => {
                           <p className="text-[10px] text-[#9497a9] mt-0.5 truncate">{templateImages[feat.key] || 'Using default icon'}</p>
 
                           <div className="flex items-center space-x-2 mt-2">
-                            <label className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-[#7132f5] hover:bg-[#6020e0] text-white text-[11px] font-bold cursor-pointer transition">
+                            <label className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-[#16423C] hover:bg-[#4CA986] text-white text-[11px] font-bold cursor-pointer transition">
                               <Upload className="w-3 h-3" />
                               <span>Replace</span>
                               <input
@@ -2225,7 +2272,7 @@ export const BuilderPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleResetImage(feat.key, feat.defaultUrl)}
-                              className="px-2 py-1 rounded-lg border border-[#dedee5] text-[11px] font-semibold text-[#686b82] hover:bg-slate-100 transition"
+                              className="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold text-[#686b82] hover:bg-slate-100 transition"
                             >
                               Reset
                             </button>
@@ -2251,7 +2298,7 @@ export const BuilderPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setShowAddSpeaker(true)}
-                        className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-[#7132f5] text-white text-[11px] font-bold"
+                        className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-[#16423C] text-white text-[11px] font-bold"
                       >
                         <Plus className="w-3 h-3" />
                         <span>Add Speaker</span>
@@ -2259,12 +2306,12 @@ export const BuilderPage: React.FC = () => {
                     </div>
 
                     {speakers.length === 0 ? (
-                      <div className="p-8 text-center text-xs text-[#9497a9] border border-dashed border-[#dedee5] rounded-xl">
+                      <div className="p-8 text-center text-xs text-[#9497a9] border border-dashed border-slate-200 rounded-xl">
                         No speakers found. Add a speaker to manage their avatar.
                       </div>
                     ) : (
                       speakers.map((sp, idx) => (
-                        <div key={sp.id || idx} className="p-3 rounded-xl border border-[#dedee5] bg-white flex items-center justify-between gap-3">
+                        <div key={sp.id || idx} className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3">
                           <div className="flex items-center space-x-3 min-w-0">
                             <div className="w-12 h-12 rounded-full overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
                               <img
@@ -2280,7 +2327,7 @@ export const BuilderPage: React.FC = () => {
                           </div>
 
                           <div className="flex items-center space-x-1.5 shrink-0">
-                            <label className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-[#f0f0f5] hover:bg-[#e0e0ea] text-[#101114] text-[11px] font-bold cursor-pointer transition">
+                            <label className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-white hover:bg-[#e0e0ea] text-[#101114] text-[11px] font-bold cursor-pointer transition">
                               <Upload className="w-3 h-3" />
                               <span>Replace</span>
                               <input
@@ -2317,7 +2364,7 @@ export const BuilderPage: React.FC = () => {
                                   prev.map((s, i) => (i === idx ? { ...s, avatarUrl: defUrl } : s))
                                 );
                               }}
-                              className="px-2 py-1 rounded-lg border border-[#dedee5] text-[11px] font-semibold text-[#686b82] hover:bg-slate-100"
+                              className="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold text-[#686b82] hover:bg-slate-100"
                               title="Reset to default speaker photo"
                             >
                               Reset
@@ -2333,7 +2380,7 @@ export const BuilderPage: React.FC = () => {
                 {activeImageCategory === 'other' && (
                   <div className="space-y-4">
                     {/* Introduction Section Image */}
-                    <div className="p-4 rounded-xl border border-[#dedee5] bg-white space-y-3">
+                    <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
                       <div className="flex items-center justify-between">
                         <div>
                           <h4 className="text-xs font-bold text-[#101114]">
@@ -2361,7 +2408,7 @@ export const BuilderPage: React.FC = () => {
                       </div>
 
                       <div className="flex items-center justify-between pt-1">
-                        <label className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#7132f5] hover:bg-[#6020e0] text-white text-xs font-bold cursor-pointer shadow-sm transition">
+                        <label className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#16423C] hover:bg-[#4CA986] text-white text-xs font-bold cursor-pointer shadow-sm transition">
                           <Upload className="w-3.5 h-3.5" />
                           <span>Upload / Replace</span>
                           <input
@@ -2379,7 +2426,7 @@ export const BuilderPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleResetImage('introImg', themeConfig.templateKey === 'music-festival' ? DEFAULT_MUSIC_FESTIVAL_IMAGES.introImg : themeConfig.templateKey === 'education-summit' ? DEFAULT_EDUCATION_SUMMIT_IMAGES.introImg : themeConfig.templateKey === 'exhibition-trade-show' ? DEFAULT_EXHIBITION_TRADE_SHOW_IMAGES.introImg : DEFAULT_CONFERENCE_IMAGES.introImg)}
-                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-[#dedee5] text-xs font-semibold text-[#686b82] hover:bg-slate-100"
+                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-[#686b82] hover:bg-slate-100"
                           >
                             <RotateCcw className="w-3 h-3" />
                             <span>Reset</span>
@@ -2434,7 +2481,7 @@ export const BuilderPage: React.FC = () => {
                           { key: 'gallery3', title: 'Highlight 3', defaultUrl: DEFAULT_CONFERENCE_IMAGES.gallery[2] },
                           { key: 'gallery4', title: 'Highlight 4', defaultUrl: DEFAULT_CONFERENCE_IMAGES.gallery[3] },
                         ]).map((gal) => (
-                          <div key={gal.key} className="p-2.5 rounded-xl border border-[#dedee5] bg-white space-y-2">
+                          <div key={gal.key} className="p-2.5 rounded-xl border border-slate-200 bg-white space-y-2">
                             <div className="h-20 rounded-lg overflow-hidden bg-slate-100 border border-slate-200">
                               <img
                                 src={templateImages[gal.key] || gal.defaultUrl}
@@ -2445,7 +2492,7 @@ export const BuilderPage: React.FC = () => {
                             <div className="flex items-center justify-between">
                               <span className="text-[10px] font-bold text-[#101114]">{gal.title}</span>
                               <div className="flex items-center space-x-1">
-                                <label className="p-1 rounded bg-[#f0f0f5] hover:bg-[#e0e0ea] cursor-pointer text-[#7132f5]" title="Replace">
+                                <label className="p-1 rounded bg-white hover:bg-[#e0e0ea] cursor-pointer text-[#16423C]" title="Replace">
                                   <Upload className="w-3 h-3" />
                                   <input
                                     type="file"
@@ -2460,7 +2507,7 @@ export const BuilderPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleResetImage(gal.key, gal.defaultUrl)}
-                                  className="p-1 rounded bg-[#f0f0f5] hover:bg-[#e0e0ea] text-[#686b82]"
+                                  className="p-1 rounded bg-white hover:bg-[#e0e0ea] text-[#686b82]"
                                   title="Reset"
                                 >
                                   <RotateCcw className="w-3 h-3" />
@@ -2493,8 +2540,8 @@ export const BuilderPage: React.FC = () => {
                         key={preset.color}
                         onClick={() => setThemeConfig({ ...themeConfig, primaryColor: preset.color })}
                         className={`flex items-center space-x-2 p-2 rounded-xl border text-xs transition ${themeConfig.primaryColor === preset.color
-                          ? 'border-blue-400 bg-[#f0f0f5] font-semibold'
-                          : 'border-[#dedee5] hover:border-[#dedee5] text-[#9497a9]'
+                          ? 'border-blue-400 bg-white font-semibold'
+                          : 'border-slate-200 hover:border-slate-200 text-[#9497a9]'
                           }`}
                       >
                         <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: preset.color }} />
@@ -2507,24 +2554,24 @@ export const BuilderPage: React.FC = () => {
                       type="color"
                       value={themeConfig.primaryColor}
                       onChange={(e) => setThemeConfig({ ...themeConfig, primaryColor: e.target.value })}
-                      className="w-8 h-8 rounded border border-[#dedee5] bg-transparent cursor-pointer"
+                      className="w-8 h-8 rounded border border-slate-200 bg-transparent cursor-pointer"
                     />
                     <input
                       type="text"
                       value={themeConfig.primaryColor}
                       onChange={(e) => setThemeConfig({ ...themeConfig, primaryColor: e.target.value })}
-                      className="flex-1 min-w-0 max-w-[160px] px-2.5 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] font-mono text-xs text-[#101114]"
+                      className="flex-1 min-w-0 max-w-[160px] px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 font-mono text-xs text-[#101114]"
                     />
                   </div>
                 </div>
 
                 {/* Typography */}
-                <div className="border-t border-[#dedee5] pt-5">
+                <div className="border-t border-slate-200 pt-5">
                   <label className="block text-xs font-semibold text-[#686b82] mb-2">Heading Typography Font</label>
                   <select
                     value={themeConfig.fontHeading}
                     onChange={(e) => setThemeConfig({ ...themeConfig, fontHeading: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] font-medium"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] font-medium"
                   >
                     {fontOptions.map((f) => (
                       <option key={f.value} value={f.value}>{f.label}</option>
@@ -2533,7 +2580,7 @@ export const BuilderPage: React.FC = () => {
                 </div>
 
                 {/* Button Style */}
-                <div className="border-t border-[#dedee5] pt-5">
+                <div className="border-t border-slate-200 pt-5">
                   <label className="block text-xs font-semibold text-[#686b82] mb-2">Button Shape & Corners</label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {[
@@ -2546,7 +2593,7 @@ export const BuilderPage: React.FC = () => {
                         onClick={() => setThemeConfig({ ...themeConfig, buttonRadius: b.val })}
                         className={`p-2.5 border text-xs text-center transition ${themeConfig.buttonRadius === b.val
                           ? 'border-blue-500 bg-blue-950/40 text-blue-300 font-bold'
-                          : 'border-[#dedee5] bg-[#f0f0f5]/40 text-[#9497a9]'
+                          : 'border-slate-200 bg-white/40 text-[#9497a9]'
                           } ${b.val}`}
                       >
                         {b.label}
@@ -2556,7 +2603,7 @@ export const BuilderPage: React.FC = () => {
                 </div>
 
                 {/* Section Visibility Controls */}
-                <div className="border-t border-[#dedee5] pt-5 space-y-2.5">
+                <div className="border-t border-slate-200 pt-5 space-y-2.5">
                   <label className="block text-xs font-semibold text-[#686b82]">Section Visibility Toggles</label>
                   {[
                     { key: 'showHero', label: 'Hero Banner Section' },
@@ -2568,13 +2615,13 @@ export const BuilderPage: React.FC = () => {
                     { key: 'showTickets', label: 'Choose Your Ticket Pricing' },
                     { key: 'showRegistration', label: 'Registration Pass Intake' },
                   ].map((s) => (
-                    <label key={s.key} className="flex items-center justify-between p-2 rounded-lg bg-[#f0f0f5]/50 text-xs text-[#686b82] cursor-pointer">
+                    <label key={s.key} className="flex items-center justify-between p-2 rounded-lg bg-white/50 text-xs text-[#686b82] cursor-pointer">
                       <span>{s.label}</span>
                       <input
                         type="checkbox"
                         checked={themeConfig[s.key] !== false}
                         onChange={(e) => setThemeConfig({ ...themeConfig, [s.key]: e.target.checked })}
-                        className="rounded border-[#dedee5] text-blue-600 focus:ring-0"
+                        className="rounded border-slate-200 text-blue-600 focus:ring-0"
                       />
                     </label>
                   ))}
@@ -2596,7 +2643,7 @@ export const BuilderPage: React.FC = () => {
                     value={themeConfig.heroBadge || ''}
                     placeholder="25-28 November • San Francisco"
                     onChange={(e) => setThemeConfig({ ...themeConfig, heroBadge: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
                 <div>
@@ -2606,7 +2653,7 @@ export const BuilderPage: React.FC = () => {
                     value={themeConfig.heroTitle || ''}
                     placeholder="Where Visionaries Meet the Future"
                     onChange={(e) => setThemeConfig({ ...themeConfig, heroTitle: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
                 <div>
@@ -2616,7 +2663,7 @@ export const BuilderPage: React.FC = () => {
                     value={themeConfig.heroSubtitle || ''}
                     placeholder="At the intersection of artificial intelligence, biotechnology, and deep tech innovation."
                     onChange={(e) => setThemeConfig({ ...themeConfig, heroSubtitle: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -2626,7 +2673,7 @@ export const BuilderPage: React.FC = () => {
                       type="text"
                       value={themeConfig.heroCtaText || 'Get Tickets'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, heroCtaText: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                   <div>
@@ -2635,7 +2682,7 @@ export const BuilderPage: React.FC = () => {
                       type="text"
                       value={themeConfig.secondaryCtaText || 'Watch Teaser'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, secondaryCtaText: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                 </div>
@@ -2644,7 +2691,7 @@ export const BuilderPage: React.FC = () => {
                   <select
                     value={themeConfig.heroBannerUrl || '/images/conference-hero-bg.jpg'}
                     onChange={(e) => setThemeConfig({ ...themeConfig, heroBannerUrl: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                   >
                     <option value="/images/conference-hero-bg.jpg">Keynote Auditorium & Stage (Picture 1)</option>
                     <option value="/images/solutions-organizer.jpg">Corporate Convention Floor (Picture 2)</option>
@@ -2669,7 +2716,7 @@ export const BuilderPage: React.FC = () => {
                     value={themeConfig.aboutHeading || ''}
                     placeholder="The Premier Gathering for Creative Minds & Design Leaders"
                     onChange={(e) => setThemeConfig({ ...themeConfig, aboutHeading: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
                 <div>
@@ -2679,7 +2726,7 @@ export const BuilderPage: React.FC = () => {
                     value={themeConfig.aboutTitle || ''}
                     placeholder="Empowering Next-Gen Leaders & Pioneers"
                     onChange={(e) => setThemeConfig({ ...themeConfig, aboutTitle: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
                 <div>
@@ -2688,7 +2735,7 @@ export const BuilderPage: React.FC = () => {
                     rows={3}
                     value={themeConfig.aboutDescription || ''}
                     onChange={(e) => setThemeConfig({ ...themeConfig, aboutDescription: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
                 <div>
@@ -2698,7 +2745,7 @@ export const BuilderPage: React.FC = () => {
                     value={themeConfig.aboutQuote || ''}
                     placeholder='"Design creates culture. Culture shapes values..."'
                     onChange={(e) => setThemeConfig({ ...themeConfig, aboutQuote: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
                 <div>
@@ -2708,12 +2755,12 @@ export const BuilderPage: React.FC = () => {
                     value={themeConfig.aboutQuoteAuthor || ''}
                     placeholder="— Curators, Design Conference 2026"
                     onChange={(e) => setThemeConfig({ ...themeConfig, aboutQuoteAuthor: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
 
                 {/* Schedule Date Labels */}
-                <div className="pt-2 border-t border-[#dedee5]">
+                <div className="pt-2 border-t border-slate-200">
                   <label className="block text-xs font-bold text-[#686b82] mb-2 uppercase tracking-wide">Schedule Display Dates</label>
                   <div className="mb-2">
                     <label className="block text-[10px] text-[#9497a9] mb-1">Conference Date Range (shown in Hero)</label>
@@ -2722,7 +2769,7 @@ export const BuilderPage: React.FC = () => {
                       value={themeConfig.displayDates || ''}
                       placeholder="Jul 19 – 22, 2026"
                       onChange={(e) => setThemeConfig({ ...themeConfig, displayDates: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -2732,14 +2779,14 @@ export const BuilderPage: React.FC = () => {
                       { key: 'day3Date', label: 'Day 3 Date', placeholder: 'Jul 21, 2026' },
                       { key: 'day4Date', label: 'Day 4 Date', placeholder: 'Jul 22, 2026' },
                     ].map((d) => (
-                      <div key={d.key} className="p-2 rounded-lg bg-[#f0f0f5]/60 border border-[#dedee5]">
+                      <div key={d.key} className="p-2 rounded-lg bg-white/60 border border-slate-200">
                         <label className="block text-[10px] text-[#9497a9] mb-1">{d.label}</label>
                         <input
                           type="text"
                           value={themeConfig[d.key] || ''}
                           placeholder={d.placeholder}
                           onChange={(e) => setThemeConfig({ ...themeConfig, [d.key]: e.target.value })}
-                          className="w-full px-2 py-1 rounded bg-white border border-[#dedee5] text-[11px] text-[#101114]"
+                          className="w-full px-2 py-1 rounded bg-white border border-slate-200 text-[11px] text-[#101114]"
                         />
                       </div>
                     ))}
@@ -2747,7 +2794,7 @@ export const BuilderPage: React.FC = () => {
                 </div>
 
                 {/* Sponsors & Contact */}
-                <div className="pt-2 border-t border-[#dedee5]">
+                <div className="pt-2 border-t border-slate-200">
                   <label className="block text-xs font-bold text-[#686b82] mb-2 uppercase tracking-wide">Sponsors & Contact</label>
                   <div className="mb-2">
                     <label className="block text-[10px] text-[#9497a9] mb-1">Sponsors Section Tagline</label>
@@ -2756,7 +2803,7 @@ export const BuilderPage: React.FC = () => {
                       value={themeConfig.sponsorsTagline || ''}
                       placeholder="Trusted by over 150 organizations in more than 50 countries"
                       onChange={(e) => setThemeConfig({ ...themeConfig, sponsorsTagline: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                   <div className="mb-2">
@@ -2766,7 +2813,7 @@ export const BuilderPage: React.FC = () => {
                       value={themeConfig.contactHeading || ''}
                       placeholder="Contact Us"
                       onChange={(e) => setThemeConfig({ ...themeConfig, contactHeading: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                   <div className="mb-2">
@@ -2776,7 +2823,7 @@ export const BuilderPage: React.FC = () => {
                       value={themeConfig.contactSubheading || ''}
                       placeholder="We'd love to hear from you"
                       onChange={(e) => setThemeConfig({ ...themeConfig, contactSubheading: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -2787,7 +2834,7 @@ export const BuilderPage: React.FC = () => {
                         value={themeConfig.contactEmail || ''}
                         placeholder="support@confera.io"
                         onChange={(e) => setThemeConfig({ ...themeConfig, contactEmail: e.target.value })}
-                        className="w-full px-2 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] text-[#101114]"
+                        className="w-full px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] text-[#101114]"
                       />
                     </div>
                     <div>
@@ -2797,7 +2844,7 @@ export const BuilderPage: React.FC = () => {
                         value={themeConfig.contactPhone || ''}
                         placeholder="+1 (800) 555-CONF"
                         onChange={(e) => setThemeConfig({ ...themeConfig, contactPhone: e.target.value })}
-                        className="w-full px-2 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] text-[#101114]"
+                        className="w-full px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] text-[#101114]"
                       />
                     </div>
                   </div>
@@ -2808,72 +2855,72 @@ export const BuilderPage: React.FC = () => {
                       value={themeConfig.contactLocation || ''}
                       placeholder="123 Convention Ave, San Diego, CA"
                       onChange={(e) => setThemeConfig({ ...themeConfig, contactLocation: e.target.value })}
-                      className="w-full px-2 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] text-[#101114]"
+                      className="w-full px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] text-[#101114]"
                     />
                   </div>
                 </div>
 
                 {/* Stats grid */}
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#dedee5]">
+                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200">
                   <label className="col-span-2 block text-xs font-bold text-[#686b82] uppercase tracking-wide">Conference Stats</label>
-                  <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
+                  <div className="p-3 rounded-xl bg-white/60 border border-slate-200">
                     <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 01</label>
                     <input
                       type="text"
                       value={themeConfig.stat1Val || '35+'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, stat1Val: e.target.value })}
-                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#F2F6F7] border border-slate-200 text-xs font-bold text-[#101114]"
                     />
                     <input
                       type="text"
                       value={themeConfig.stat1Label || 'Keynote Speakers'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, stat1Label: e.target.value })}
-                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#F2F6F7] border border-slate-200 text-[10px] text-[#686b82]"
                     />
                   </div>
-                  <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
+                  <div className="p-3 rounded-xl bg-white/60 border border-slate-200">
                     <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 02</label>
                     <input
                       type="text"
                       value={themeConfig.stat2Val || '1,200'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, stat2Val: e.target.value })}
-                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#F2F6F7] border border-slate-200 text-xs font-bold text-[#101114]"
                     />
                     <input
                       type="text"
                       value={themeConfig.stat2Label || 'Global Delegates'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, stat2Label: e.target.value })}
-                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#F2F6F7] border border-slate-200 text-[10px] text-[#686b82]"
                     />
                   </div>
-                  <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
+                  <div className="p-3 rounded-xl bg-white/60 border border-slate-200">
                     <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 03</label>
                     <input
                       type="text"
                       value={themeConfig.stat3Val || '18'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, stat3Val: e.target.value })}
-                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#F2F6F7] border border-slate-200 text-xs font-bold text-[#101114]"
                     />
                     <input
                       type="text"
                       value={themeConfig.stat3Label || 'Masterclasses'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, stat3Label: e.target.value })}
-                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#F2F6F7] border border-slate-200 text-[10px] text-[#686b82]"
                     />
                   </div>
-                  <div className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]">
+                  <div className="p-3 rounded-xl bg-white/60 border border-slate-200">
                     <label className="block text-[10px] font-bold text-[#9497a9] uppercase">Stat 04</label>
                     <input
                       type="text"
                       value={themeConfig.stat4Val || '4'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, stat4Val: e.target.value })}
-                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114]"
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#F2F6F7] border border-slate-200 text-xs font-bold text-[#101114]"
                     />
                     <input
                       type="text"
                       value={themeConfig.stat4Label || 'Parallel Tracks'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, stat4Label: e.target.value })}
-                      className="w-full px-2 py-1 mt-1 rounded bg-[#fafafc] border border-[#dedee5] text-[10px] text-[#686b82]"
+                      className="w-full px-2 py-1 mt-1 rounded bg-[#F2F6F7] border border-slate-200 text-[10px] text-[#686b82]"
                     />
                   </div>
                 </div>
@@ -2930,20 +2977,20 @@ export const BuilderPage: React.FC = () => {
                   { num: '03', titleKey: 'feat3Title', descKey: 'feat3Desc', titleDef: 'Level-up Your Skills' },
                   { num: '04', titleKey: 'feat4Title', descKey: 'feat4Desc', titleDef: 'Find Your Tribe' },
                 ]).map((f) => (
-                  <div key={f.num} className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-2">
+                  <div key={f.num} className="p-3.5 rounded-xl bg-white/60 border border-slate-200 space-y-2">
                     <div className="font-bold text-xs text-lime-400">Card {f.num}</div>
                     <input
                       type="text"
                       value={themeConfig[f.titleKey] || ''}
                       placeholder={f.titleDef}
                       onChange={(e) => setThemeConfig({ ...themeConfig, [f.titleKey]: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                     />
                     <textarea
                       rows={2}
                       value={themeConfig[f.descKey] || ''}
                       onChange={(e) => setThemeConfig({ ...themeConfig, [f.descKey]: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-[11px] text-[#686b82]"
                     />
                   </div>
                 ))}
@@ -2958,27 +3005,27 @@ export const BuilderPage: React.FC = () => {
                   <p className="text-xs text-[#9497a9]">Configure pass tiers, pricing, and perks. Enter perks as a comma-separated list (e.g. "All 4 days, VIP lounge, Dinner invite")</p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-2">
+                <div className="p-3.5 rounded-xl bg-white/60 border border-slate-200 space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-xs text-[#686b82]">Tier 1 (Standard Pass)</span>
                     <input
                       type="text"
                       value={themeConfig.tier1Price || '$149'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, tier1Price: e.target.value })}
-                      className="w-20 px-2 py-0.5 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114] text-right"
+                      className="w-20 px-2 py-0.5 rounded bg-[#F2F6F7] border border-slate-200 text-xs font-bold text-[#101114] text-right"
                     />
                   </div>
                   <input
                     type="text"
                     value={themeConfig.tier1Name || 'Standard Pass'}
                     onChange={(e) => setThemeConfig({ ...themeConfig, tier1Name: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                   />
                   <input
                     type="text"
                     value={themeConfig.tier1Perks || ''}
                     onChange={(e) => setThemeConfig({ ...themeConfig, tier1Perks: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-[11px] text-[#686b82]"
                   />
                 </div>
 
@@ -2989,44 +3036,44 @@ export const BuilderPage: React.FC = () => {
                       type="text"
                       value={themeConfig.tier2Price || '$249'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, tier2Price: e.target.value })}
-                      className="w-20 px-2 py-0.5 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-lime-400 text-right"
+                      className="w-20 px-2 py-0.5 rounded bg-[#F2F6F7] border border-slate-200 text-xs font-bold text-lime-400 text-right"
                     />
                   </div>
                   <input
                     type="text"
                     value={themeConfig.tier2Name || 'VIP Delegate'}
                     onChange={(e) => setThemeConfig({ ...themeConfig, tier2Name: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114] font-semibold"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114] font-semibold"
                   />
                   <input
                     type="text"
                     value={themeConfig.tier2Perks || ''}
                     onChange={(e) => setThemeConfig({ ...themeConfig, tier2Perks: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-[11px] text-[#686b82]"
                   />
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5] space-y-2">
+                <div className="p-3.5 rounded-xl bg-white/60 border border-slate-200 space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-xs text-[#686b82]">Tier 3 (All-Access Executive)</span>
                     <input
                       type="text"
                       value={themeConfig.tier3Price || '$399'}
                       onChange={(e) => setThemeConfig({ ...themeConfig, tier3Price: e.target.value })}
-                      className="w-20 px-2 py-0.5 rounded bg-[#fafafc] border border-[#dedee5] text-xs font-bold text-[#101114] text-right"
+                      className="w-20 px-2 py-0.5 rounded bg-[#F2F6F7] border border-slate-200 text-xs font-bold text-[#101114] text-right"
                     />
                   </div>
                   <input
                     type="text"
                     value={themeConfig.tier3Name || 'All-Access Executive'}
                     onChange={(e) => setThemeConfig({ ...themeConfig, tier3Name: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-xs text-[#101114]"
                   />
                   <input
                     type="text"
                     value={themeConfig.tier3Perks || ''}
                     onChange={(e) => setThemeConfig({ ...themeConfig, tier3Perks: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-lg bg-[#fafafc] border border-[#dedee5] text-[11px] text-[#686b82]"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#F2F6F7] border border-slate-200 text-[11px] text-[#686b82]"
                   />
                 </div>
               </div>
@@ -3035,7 +3082,7 @@ export const BuilderPage: React.FC = () => {
             {/* 9. SPEAKERS */}
             {activeTab === 'speakers' && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <div>
                     <h3 className="text-sm font-bold text-[#101114]">Keynote Speakers</h3>
                     <p className="text-xs text-[#9497a9]">Manage speaker directory, bios, and portraits</p>
@@ -3056,7 +3103,7 @@ export const BuilderPage: React.FC = () => {
                     {speakers.map((sp: any) => (
                       <div
                         key={sp.id}
-                        className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60"
+                        className="p-3 rounded-xl bg-white/60 border border-slate-200/60"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-3">
@@ -3137,7 +3184,7 @@ export const BuilderPage: React.FC = () => {
             {/* 10. AGENDA */}
             {activeTab === 'agenda' && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <div>
                     <h3 className="text-sm font-bold text-[#101114]">Timetable & Schedule Agenda</h3>
                     <p className="text-xs text-[#9497a9]">Track numbered sessions (01, 02, 03...)</p>
@@ -3158,7 +3205,7 @@ export const BuilderPage: React.FC = () => {
                     {sessions.map((se, idx) => (
                       <div
                         key={se.id}
-                        className="p-3.5 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60 flex items-start justify-between"
+                        className="p-3.5 rounded-xl bg-white/60 border border-slate-200/60 flex items-start justify-between"
                       >
                         <div className="flex items-start space-x-3">
                           <span className="w-6 h-6 rounded bg-lime-400 text-black font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
@@ -3214,7 +3261,7 @@ export const BuilderPage: React.FC = () => {
             {/* 11. SPONSORS */}
             {activeTab === 'sponsors' && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <div>
                     <h3 className="text-sm font-bold text-[#101114]">Powered by Our Sponsors</h3>
                     <p className="text-xs text-[#9497a9]">Add corporate brand partners</p>
@@ -3235,7 +3282,7 @@ export const BuilderPage: React.FC = () => {
                     {sponsors.map((sp) => (
                       <div
                         key={sp.id}
-                        className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60 flex items-center justify-between"
+                        className="p-3 rounded-xl bg-white/60 border border-slate-200/60 flex items-center justify-between"
                       >
                         <div className="flex items-center space-x-3">
                           <div className="w-8 h-8 rounded-lg bg-[#e8e8f0] flex items-center justify-center font-bold text-xs text-[#101114]">
@@ -3264,7 +3311,7 @@ export const BuilderPage: React.FC = () => {
             {/* 11.5. EXHIBITORS & TRADE BOOTHS TAB */}
             {activeTab === 'exhibitors' && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <div>
                     <h3 className="text-sm font-bold text-[#101114]">Exhibitor Directory & Stands</h3>
                     <p className="text-xs text-[#9497a9]">
@@ -3318,7 +3365,7 @@ export const BuilderPage: React.FC = () => {
                       value={searchExhibitor}
                       onChange={(e) => setSearchExhibitor(e.target.value)}
                       placeholder="Search exhibitors by company, booth, category, rep name..."
-                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                     />
                   </div>
 
@@ -3330,7 +3377,7 @@ export const BuilderPage: React.FC = () => {
                           onClick={() => setExhibitorStatusFilter(st)}
                           className={`px-2.5 py-1 rounded-lg font-semibold transition whitespace-nowrap ${exhibitorStatusFilter === st
                             ? 'bg-[#FF6B00] text-white shadow-sm'
-                            : 'bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0]'
+                            : 'bg-white text-[#686b82] hover:bg-[#e8e8f0]'
                             }`}
                         >
                           {st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}
@@ -3342,7 +3389,7 @@ export const BuilderPage: React.FC = () => {
                     <select
                       value={exhibitorCategoryFilter}
                       onChange={(e) => setExhibitorCategoryFilter(e.target.value)}
-                      className="px-2.5 py-1 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-[11px] font-semibold text-slate-700 focus:outline-none shrink-0"
+                      className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 focus:outline-none shrink-0"
                     >
                       <option value="ALL">All Sectors</option>
                       <option value="Robotics">Robotics & Automation</option>
@@ -3470,7 +3517,7 @@ export const BuilderPage: React.FC = () => {
                                 <select
                                   value={ex.status}
                                   onChange={(e) => handleUpdateExhibitorStatus(ex.id, e.target.value)}
-                                  className="px-2 py-1 bg-[#f0f0f5] border border-slate-200 rounded-lg text-[10px] font-semibold text-slate-700 focus:outline-none"
+                                  className="px-2 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-semibold text-slate-700 focus:outline-none"
                                 >
                                   <option value="APPROVED">Approved</option>
                                   <option value="PENDING">Pending</option>
@@ -3497,7 +3544,7 @@ export const BuilderPage: React.FC = () => {
             {/* 12. ATTENDEES ROSTER */}
             {activeTab === 'attendees' && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <div>
                     <h3 className="text-sm font-bold text-[#101114]">Attendee Roster & Passes</h3>
                     <p className="text-xs text-[#9497a9]">
@@ -3506,7 +3553,7 @@ export const BuilderPage: React.FC = () => {
                   </div>
                   <button
                     onClick={handleExportCsv}
-                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#f0f0f5] hover:bg-[#e8e8f0] text-[#101114] text-xs font-semibold border border-[#dedee5]"
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#e8e8f0] text-[#101114] text-xs font-semibold border border-slate-200"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Export CSV</span>
@@ -3520,7 +3567,7 @@ export const BuilderPage: React.FC = () => {
                     value={searchAttendee}
                     onChange={(e) => setSearchAttendee(e.target.value)}
                     placeholder="Search attendee, ticket code, or email..."
-                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-slate-400 focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] placeholder-slate-400 focus:outline-none"
                   />
                 </div>
 
@@ -3531,7 +3578,7 @@ export const BuilderPage: React.FC = () => {
                     {filteredRegistrations.map((reg) => (
                       <div
                         key={reg.id}
-                        className="p-3 rounded-xl bg-[#f0f0f5]/60 border border-[#dedee5]/60 flex items-center justify-between text-xs"
+                        className="p-3 rounded-xl bg-white/60 border border-slate-200/60 flex items-center justify-between text-xs"
                       >
                         <div>
                           <div className="font-bold text-[#101114]">{reg.attendeeName}</div>
@@ -3585,7 +3632,7 @@ export const BuilderPage: React.FC = () => {
                       value={searchInquiry}
                       onChange={(e) => setSearchInquiry(e.target.value)}
                       placeholder="Search inquiries by name, email, subject..."
-                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#7132f5]"
+                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#4CA986]"
                     />
                   </div>
 
@@ -3595,8 +3642,8 @@ export const BuilderPage: React.FC = () => {
                         key={st}
                         onClick={() => setInquiryFilter(st)}
                         className={`px-2.5 py-1 rounded-lg font-semibold transition whitespace-nowrap ${inquiryFilter === st
-                          ? 'bg-[#7132f5] text-white shadow-sm'
-                          : 'bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0]'
+                          ? 'bg-[#16423C] text-white shadow-sm'
+                          : 'bg-white text-[#686b82] hover:bg-[#e8e8f0]'
                           }`}
                       >
                         {st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}
@@ -3675,7 +3722,7 @@ export const BuilderPage: React.FC = () => {
                           <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
                             <button
                               onClick={() => setSelectedMessage(msg)}
-                              className="font-semibold text-[#7132f5] hover:underline inline-flex items-center space-x-1"
+                              className="font-semibold text-[#16423C] hover:underline inline-flex items-center space-x-1"
                             >
                               <Eye className="w-3 h-3" />
                               <span>View Message</span>
@@ -3685,7 +3732,7 @@ export const BuilderPage: React.FC = () => {
                               <select
                                 value={msg.status}
                                 onChange={(e) => handleUpdateContactStatus(msg.id, e.target.value)}
-                                className="px-2 py-1 bg-[#f0f0f5] border border-slate-200 rounded-lg text-[10px] font-semibold text-slate-700 focus:outline-none"
+                                className="px-2 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-semibold text-slate-700 focus:outline-none"
                               >
                                 <option value="UNREAD">Unread</option>
                                 <option value="READ">Read</option>
@@ -3721,7 +3768,7 @@ export const BuilderPage: React.FC = () => {
                   </div>
                   <button
                     onClick={handleExportSubscribersCsv}
-                    className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f0f0f5] text-[#101114] hover:bg-[#e8e8f0] transition"
+                    className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-[#101114] hover:bg-[#e8e8f0] transition"
                     title="Download CSV of all subscribers"
                   >
                     <Download className="w-3.5 h-3.5 text-slate-600" />
@@ -3758,7 +3805,7 @@ export const BuilderPage: React.FC = () => {
                       value={searchSubscriber}
                       onChange={(e) => setSearchSubscriber(e.target.value)}
                       placeholder="Search subscribers by email..."
-                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#7132f5]"
+                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] placeholder-[#9497a9] focus:outline-none focus:ring-2 focus:ring-[#4CA986]"
                     />
                   </div>
 
@@ -3768,8 +3815,8 @@ export const BuilderPage: React.FC = () => {
                         key={st}
                         onClick={() => setSubscriberFilter(st)}
                         className={`px-2.5 py-1 rounded-lg font-semibold transition ${subscriberFilter === st
-                          ? 'bg-[#7132f5] text-white shadow-sm'
-                          : 'bg-[#f0f0f5] text-[#686b82] hover:bg-[#e8e8f0]'
+                          ? 'bg-[#16423C] text-white shadow-sm'
+                          : 'bg-white text-[#686b82] hover:bg-[#e8e8f0]'
                           }`}
                       >
                         {st === 'ALL' ? 'All' : st === 'SUBSCRIBED' ? 'Active Subscribed' : 'Unsubscribed'}
@@ -3839,9 +3886,9 @@ export const BuilderPage: React.FC = () => {
         {/* ========================================================= */}
         {/* RIGHT SIDE: INSTANT LIVE PREVIEW WITH VIEWPORT TOGGLE     */}
         {/* ========================================================= */}
-        <div className={`${mobilePanel === 'preview' ? 'flex' : 'hidden md:flex'} flex-1 h-full min-h-0 min-w-0 bg-white p-2 sm:p-4 lg:p-6 items-center justify-center overflow-hidden`}>
+        <div className={`${mobilePanel === 'preview' ? 'flex' : 'hidden md:flex'} flex-1 h-full min-h-0 min-w-0 bg-[#F2F6F7] p-2 sm:p-4 lg:p-5 items-center justify-center overflow-hidden`}>
           <div
-            className={`transition-all duration-300 rounded-2xl shadow-2xl border border-[#dedee5] overflow-hidden flex flex-col bg-white text-slate-900 max-w-full min-h-0 ${viewport === 'desktop'
+            className={`transition-all duration-300 rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col bg-white text-[#0D1718] max-w-full min-h-0 ${viewport === 'desktop'
                 ? 'w-full h-full'
                 : viewport === 'tablet'
                   ? 'w-[768px] max-w-full h-full max-h-[820px]'
@@ -3849,16 +3896,16 @@ export const BuilderPage: React.FC = () => {
               }`}
           >
             {/* Viewport Top Bezel / Address Bar */}
-            <div className="h-9 px-3 sm:px-4 flex items-center justify-between shrink-0 border-b bg-slate-100 border-slate-200 gap-2">
+            <div className="h-9 px-3 sm:px-4 flex items-center justify-between shrink-0 border-b bg-[#F2F6F7] border-slate-200 gap-2">
               <div className="flex items-center space-x-1.5 shrink-0">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#4CA986]" />
               </div>
-              <div className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] sm:text-[11px] font-mono text-[#9497a9] truncate min-w-0 flex-1 max-w-xs">
-                https://conference.io/sites/{eventDetails.slug || tenant?.slug || 'preview'}
+              <div className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] sm:text-[11px] font-mono text-[#4F5757] truncate min-w-0 flex-1 max-w-xs">
+                https://confera.io/sites/{eventDetails.slug || tenant?.slug || 'preview'}
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#f97316] shrink-0 whitespace-nowrap">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#16423C] shrink-0 whitespace-nowrap">
                 Live Preview
               </div>
             </div>
@@ -3901,7 +3948,7 @@ export const BuilderPage: React.FC = () => {
       {/* MODAL: ADD SPEAKER */}
       {showAddSpeaker && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-lg w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-[#F2F6F7] border border-slate-200 rounded-2xl max-w-lg w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
             <h3 className="text-base font-bold mb-1">Add Keynote Speaker</h3>
             <p className="text-xs text-[#9497a9] mb-4">Fill in speaker details and upload their professional photo from your computer</p>
             <form onSubmit={handleCreateSpeaker} className="space-y-3">
@@ -3927,7 +3974,7 @@ export const BuilderPage: React.FC = () => {
                   <div className="flex-1">
                     <label
                       htmlFor="new-speaker-photo"
-                      className="inline-flex items-center space-x-2 px-3 py-2 rounded-lg border border-dashed border-[#dedee5] bg-[#f0f0f5] hover:border-blue-500 hover:bg-[#e8e8f0] cursor-pointer transition text-xs text-[#686b82]"
+                      className="inline-flex items-center space-x-2 px-3 py-2 rounded-lg border border-dashed border-slate-200 bg-white hover:border-blue-500 hover:bg-[#e8e8f0] cursor-pointer transition text-xs text-[#686b82]"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       <span>Upload from Computer</span>
@@ -3970,7 +4017,7 @@ export const BuilderPage: React.FC = () => {
                   placeholder="e.g. Dr. Jane Smith"
                   value={newSpeaker.name}
                   onChange={(e) => setNewSpeaker({ ...newSpeaker, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:border-[#16423C]"
                 />
               </div>
               <div>
@@ -3981,7 +4028,7 @@ export const BuilderPage: React.FC = () => {
                   placeholder="Chief AI Scientist"
                   value={newSpeaker.roleTitle}
                   onChange={(e) => setNewSpeaker({ ...newSpeaker, roleTitle: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:border-[#16423C]"
                 />
               </div>
               <div>
@@ -3991,7 +4038,7 @@ export const BuilderPage: React.FC = () => {
                   placeholder="DeepMind Labs"
                   value={newSpeaker.company}
                   onChange={(e) => setNewSpeaker({ ...newSpeaker, company: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:border-[#16423C]"
                 />
               </div>
               <div>
@@ -4001,10 +4048,10 @@ export const BuilderPage: React.FC = () => {
                   placeholder="Brief professional background (1–2 sentences)..."
                   value={newSpeaker.bio}
                   onChange={(e) => setNewSpeaker({ ...newSpeaker, bio: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5] resize-none"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:border-[#16423C] resize-none"
                 />
               </div>
-              <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
+              <div className="flex justify-end space-x-2 pt-3 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => { setShowAddSpeaker(false); setNewSpeaker({ name: '', roleTitle: '', company: '', bio: '', avatarUrl: '/images/sarah-jenkins.jpg' }); }}
@@ -4027,7 +4074,7 @@ export const BuilderPage: React.FC = () => {
       {/* MODAL: EDIT SPEAKER */}
       {editingSpeaker && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-lg w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-[#F2F6F7] border border-slate-200 rounded-2xl max-w-lg w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
             <h3 className="text-base font-bold mb-1">Edit Speaker</h3>
             <p className="text-xs text-[#9497a9] mb-4">Update speaker details or change their photo</p>
             <form onSubmit={handleUpdateSpeaker} className="space-y-3">
@@ -4052,7 +4099,7 @@ export const BuilderPage: React.FC = () => {
                   <div className="flex-1">
                     <label
                       htmlFor="edit-speaker-photo"
-                      className="inline-flex items-center space-x-2 px-3 py-2 rounded-lg border border-dashed border-[#dedee5] bg-[#f0f0f5] hover:border-blue-500 hover:bg-[#e8e8f0] cursor-pointer transition text-xs text-[#686b82]"
+                      className="inline-flex items-center space-x-2 px-3 py-2 rounded-lg border border-dashed border-slate-200 bg-white hover:border-blue-500 hover:bg-[#e8e8f0] cursor-pointer transition text-xs text-[#686b82]"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       <span>Upload from Computer</span>
@@ -4094,7 +4141,7 @@ export const BuilderPage: React.FC = () => {
                   required
                   value={editingSpeaker.name}
                   onChange={(e) => setEditingSpeaker({ ...editingSpeaker, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:border-[#16423C]"
                 />
               </div>
               <div>
@@ -4104,7 +4151,7 @@ export const BuilderPage: React.FC = () => {
                   required
                   value={editingSpeaker.roleTitle}
                   onChange={(e) => setEditingSpeaker({ ...editingSpeaker, roleTitle: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:border-[#16423C]"
                 />
               </div>
               <div>
@@ -4113,7 +4160,7 @@ export const BuilderPage: React.FC = () => {
                   type="text"
                   value={editingSpeaker.company || ''}
                   onChange={(e) => setEditingSpeaker({ ...editingSpeaker, company: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5]"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:border-[#16423C]"
                 />
               </div>
               <div>
@@ -4122,10 +4169,10 @@ export const BuilderPage: React.FC = () => {
                   rows={2}
                   value={editingSpeaker.bio || ''}
                   onChange={(e) => setEditingSpeaker({ ...editingSpeaker, bio: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:border-[#7132f5] resize-none"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:border-[#16423C] resize-none"
                 />
               </div>
-              <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
+              <div className="flex justify-end space-x-2 pt-3 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setEditingSpeaker(null)}
@@ -4153,7 +4200,7 @@ export const BuilderPage: React.FC = () => {
           isEdit ? setEditingSession(updater) : setNewSession(updater);
         return (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-md w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="bg-[#F2F6F7] border border-slate-200 rounded-2xl max-w-md w-full p-6 text-[#101114] shadow-2xl max-h-[90vh] overflow-y-auto">
               <h3 className="text-base font-bold mb-1">{isEdit ? 'Edit Agenda Session' : 'Add Agenda Session'}</h3>
               <p className="text-xs text-[#9497a9] mb-4">Set day, time, speaker, location, and session details</p>
               <form onSubmit={isEdit ? handleUpdateSession : handleCreateSession} className="space-y-3">
@@ -4165,7 +4212,7 @@ export const BuilderPage: React.FC = () => {
                     placeholder="Keynote: The Future of Autonomous Intelligence"
                     value={sForm.title}
                     onChange={(e) => setSForm({ ...sForm, title: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -4176,7 +4223,7 @@ export const BuilderPage: React.FC = () => {
                       placeholder="Day 1"
                       value={sForm.track || ''}
                       onChange={(e) => setSForm({ ...sForm, track: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                   <div>
@@ -4186,7 +4233,7 @@ export const BuilderPage: React.FC = () => {
                       placeholder="Main Keynote Hall"
                       value={sForm.room || ''}
                       onChange={(e) => setSForm({ ...sForm, room: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                 </div>
@@ -4197,7 +4244,7 @@ export const BuilderPage: React.FC = () => {
                     placeholder="e.g. Dr. Sarah Jenkins"
                     value={sForm.speakerIds || ''}
                     onChange={(e) => setSForm({ ...sForm, speakerIds: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -4208,7 +4255,7 @@ export const BuilderPage: React.FC = () => {
                       required
                       value={sForm.startAt}
                       onChange={(e) => setSForm({ ...sForm, startAt: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                   <div>
@@ -4218,7 +4265,7 @@ export const BuilderPage: React.FC = () => {
                       required
                       value={sForm.endAt}
                       onChange={(e) => setSForm({ ...sForm, endAt: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                     />
                   </div>
                 </div>
@@ -4229,10 +4276,10 @@ export const BuilderPage: React.FC = () => {
                     placeholder="Brief summary of session topics..."
                     value={sForm.description || ''}
                     onChange={(e) => setSForm({ ...sForm, description: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] resize-none"
+                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114] resize-none"
                   />
                 </div>
-                <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
+                <div className="flex justify-end space-x-2 pt-3 border-t border-slate-200">
                   <button
                     type="button"
                     onClick={() => {
@@ -4259,7 +4306,7 @@ export const BuilderPage: React.FC = () => {
       {/* MODAL: ADD SPONSOR */}
       {showAddSponsor && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-md w-full p-6 text-[#101114] shadow-2xl">
+          <div className="bg-[#F2F6F7] border border-slate-200 rounded-2xl max-w-md w-full p-6 text-[#101114] shadow-2xl">
             <h3 className="text-base font-bold mb-1">Add Sponsor / Partner</h3>
             <p className="text-xs text-[#9497a9] mb-4">Set partner brand and tier</p>
             <form onSubmit={handleCreateSponsor} className="space-y-3">
@@ -4271,7 +4318,7 @@ export const BuilderPage: React.FC = () => {
                   placeholder="e.g. OpenAI Cloud"
                   value={newSponsor.name}
                   onChange={(e) => setNewSponsor({ ...newSponsor, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                 />
               </div>
               <div>
@@ -4279,7 +4326,7 @@ export const BuilderPage: React.FC = () => {
                 <select
                   value={newSponsor.tier}
                   onChange={(e) => setNewSponsor({ ...newSponsor, tier: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114]"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-[#101114]"
                 >
                   <option value="PLATINUM">Platinum Tier</option>
                   <option value="GOLD">Gold Tier</option>
@@ -4290,18 +4337,18 @@ export const BuilderPage: React.FC = () => {
               <div>
                 <label className="block text-xs font-semibold text-[#686b82] mb-1">Sponsor Logo (Cloudinary Upload)</label>
                 <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#f0f0f5] border border-[#dedee5] flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
                     {newSponsor.logoUrl ? (
                       <img src={newSponsor.logoUrl} alt="Sponsor logo" className="w-full h-full object-contain p-1" />
                     ) : (
                       <ImageIcon className="w-5 h-5 text-slate-400" />
                     )}
                   </div>
-                  <label className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-[#f0f0f5] hover:bg-[#e8e8f0] border border-[#dedee5] text-xs font-semibold cursor-pointer transition">
+                  <label className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-white hover:bg-[#e8e8f0] border border-slate-200 text-xs font-semibold cursor-pointer transition">
                     {uploadingImageKey === 'sponsor-logo' ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#7132f5]" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#16423C]" />
                     ) : (
-                      <Upload className="w-3.5 h-3.5 text-[#7132f5]" />
+                      <Upload className="w-3.5 h-3.5 text-[#16423C]" />
                     )}
                     <span>{uploadingImageKey === 'sponsor-logo' ? 'Uploading...' : 'Upload Logo'}</span>
                     <input
@@ -4344,7 +4391,7 @@ export const BuilderPage: React.FC = () => {
                   )}
                 </div>
               </div>
-              <div className="flex justify-end space-x-2 pt-3 border-t border-[#dedee5]">
+              <div className="flex justify-end space-x-2 pt-3 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setShowAddSponsor(false)}
@@ -4370,7 +4417,7 @@ export const BuilderPage: React.FC = () => {
           <div className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 text-slate-900 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2">
-                <MessageSquare className="w-5 h-5 text-[#7132f5]" />
+                <MessageSquare className="w-5 h-5 text-[#16423C]" />
                 <h3 className="text-base font-bold text-slate-900">Inquiry Message Details</h3>
               </div>
               <button
@@ -4391,7 +4438,7 @@ export const BuilderPage: React.FC = () => {
                   <span className="block text-[10px] uppercase font-bold text-slate-400">Email Address</span>
                   <a
                     href={`mailto:${selectedMessage.email}?subject=Re: ${encodeURIComponent(selectedMessage.subject || 'Event Inquiry')}`}
-                    className="font-semibold text-[#7132f5] hover:underline truncate block"
+                    className="font-semibold text-[#16423C] hover:underline truncate block"
                   >
                     {selectedMessage.email}
                   </a>
@@ -4452,7 +4499,7 @@ export const BuilderPage: React.FC = () => {
             <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100">
               <a
                 href={`mailto:${selectedMessage.email}?subject=Re: ${encodeURIComponent(selectedMessage.subject || 'Your Event Inquiry')}`}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#7132f5] hover:bg-[#6020e0] text-white shadow-sm transition"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#16423C] hover:bg-[#4CA986] text-white shadow-sm transition"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>Reply via Email</span>
@@ -4472,8 +4519,8 @@ export const BuilderPage: React.FC = () => {
       {/* MODAL: ADD OR EDIT EXHIBITOR */}
       {(showAddExhibitor || editingExhibitor) && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#fafafc] border border-[#dedee5] rounded-2xl max-w-lg w-full p-4 sm:p-6 text-[#101114] shadow-2xl max-h-[92vh] overflow-y-auto space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#dedee5]">
+          <div className="bg-[#F2F6F7] border border-slate-200 rounded-2xl max-w-lg w-full p-4 sm:p-6 text-[#101114] shadow-2xl max-h-[92vh] overflow-y-auto space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div className="flex items-center space-x-2">
                 <Store className="w-5 h-5 text-[#FF6B00]" />
                 <h3 className="text-base font-bold text-[#101114]">
@@ -4508,7 +4555,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, companyName: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, companyName: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   />
                 </div>
                 <div>
@@ -4522,7 +4569,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, name: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, name: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   />
                 </div>
               </div>
@@ -4539,7 +4586,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, email: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, email: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   />
                 </div>
                 <div>
@@ -4552,7 +4599,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, phone: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, phone: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   />
                 </div>
               </div>
@@ -4566,7 +4613,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, category: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, category: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   >
                     <option value="Robotics">Robotics & Automation</option>
                     <option value="CleanTech">CleanTech & Energy</option>
@@ -4587,7 +4634,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, country: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, country: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   />
                 </div>
               </div>
@@ -4603,7 +4650,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, boothNumber: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, boothNumber: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   />
                 </div>
                 <div>
@@ -4616,7 +4663,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, hall: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, hall: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   />
                 </div>
               </div>
@@ -4632,7 +4679,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, websiteUrl: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, websiteUrl: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   />
                 </div>
                 <div>
@@ -4643,7 +4690,7 @@ export const BuilderPage: React.FC = () => {
                       if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, status: e.target.value });
                       else setNewExhibitor({ ...newExhibitor, status: e.target.value });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                   >
                     <option value="APPROVED">Approved (Verified Exhibitor)</option>
                     <option value="PENDING">Pending Review</option>
@@ -4655,7 +4702,7 @@ export const BuilderPage: React.FC = () => {
               <div>
                 <label className="block text-xs font-semibold text-[#686b82] mb-1">Exhibitor / Company Logo</label>
                 <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#f0f0f5] border border-[#dedee5] flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
                     {(editingExhibitor ? editingExhibitor.logoUrl : newExhibitor.logoUrl) ? (
                       <img
                         src={editingExhibitor ? editingExhibitor.logoUrl : newExhibitor.logoUrl}
@@ -4666,7 +4713,7 @@ export const BuilderPage: React.FC = () => {
                       <Store className="w-5 h-5 text-slate-400" />
                     )}
                   </div>
-                  <label className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-[#f0f0f5] hover:bg-[#e8e8f0] border border-[#dedee5] text-xs font-semibold cursor-pointer transition">
+                  <label className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-white hover:bg-[#e8e8f0] border border-slate-200 text-xs font-semibold cursor-pointer transition">
                     {uploadingImageKey === 'exhibitor-logo' ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin text-[#FF6B00]" />
                     ) : (
@@ -4734,7 +4781,7 @@ export const BuilderPage: React.FC = () => {
                     if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, description: e.target.value });
                     else setNewExhibitor({ ...newExhibitor, description: e.target.value });
                   }}
-                  className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00] resize-none"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00] resize-none"
                 />
               </div>
 
@@ -4748,11 +4795,11 @@ export const BuilderPage: React.FC = () => {
                     if (editingExhibitor) setEditingExhibitor({ ...editingExhibitor, products: e.target.value });
                     else setNewExhibitor({ ...newExhibitor, products: e.target.value });
                   }}
-                  className="w-full px-3 py-2 rounded-xl bg-[#f0f0f5] border border-[#dedee5] text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#101114] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                 />
               </div>
 
-              <div className="flex items-center justify-end space-x-2 pt-3 border-t border-[#dedee5]">
+              <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => {
