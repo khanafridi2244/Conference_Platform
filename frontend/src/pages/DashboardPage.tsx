@@ -35,7 +35,8 @@ import {
   Send,
   Store,
   Camera,
-  User
+  User,
+  MoreHorizontal
 } from 'lucide-react';
 
 export const DashboardPage: React.FC = () => {
@@ -49,6 +50,8 @@ export const DashboardPage: React.FC = () => {
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'PUBLISHED' | 'DRAFT'>('ALL');
+  const [copiedSiteId, setCopiedSiteId] = useState<string | null>(null);
+  const [openMenuSiteId, setOpenMenuSiteId] = useState<string | null>(null);
 
   const preferredTemplate = searchParams.get('template') || sessionStorage.getItem('preferredTemplate') || 'default';
 
@@ -177,97 +180,63 @@ export const DashboardPage: React.FC = () => {
   const totalAttendees = tenants.reduce((acc, t) => acc + (t._count?.registrations || 0), 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#101114] font-sans selection:bg-[#7132f5] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F2F6F7] text-[#0D1718] font-sans selection:bg-[#4CA986] selection:text-white">
       <Navbar />
 
-      {/* Hero / Overview Header */}
-      <section className="bg-[#fafafc] border-b border-[#dedee5] py-5 sm:py-6">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-2xl">
-              {!isSuperAdmin && (
-                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-[6px] bg-[rgba(133,91,251,0.12)] text-[#7132f5] text-xs font-semibold">
-                  <span>Organizer Workspace</span>
-                </div>
+      {/* Main Content Area */}
+      <main className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-12 w-full flex-1 space-y-5">
+        {/* Top Header Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0D1718] tracking-tight">
+              {isSuperAdmin ? 'Platform control center' : 'Your conference websites'}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#4F5757] mt-1">
+              {tenants.length} {tenants.length === 1 ? 'website' : 'websites'}, {publishedCount} published, {totalAttendees} {totalAttendees === 1 ? 'registration' : 'registrations'} in total
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setShowProfileModal(true)}
+              className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0D1718] transition shadow-sm"
+              title="Profile Picture & Settings"
+            >
+              {user?.avatarUrl ? (
+                <img src={user.avatarUrl} alt={user.name} className="w-5 h-5 rounded-full object-cover" />
+              ) : (
+                <User className="w-4 h-4 text-[#16423C]" />
               )}
+              <span>Profile</span>
+            </button>
 
-              <h1 className="text-3xl sm:text-4xl font-bold text-[#101114] tracking-[-0.8px]">
-                {isSuperAdmin ? 'Platform Control Center' : 'Your Conference Websites'}
-              </h1>
-
-              <p className="text-sm sm:text-base text-[#686b82] leading-relaxed">
-                Logged in as <strong className="text-[#101114]">{user?.name || user?.email}</strong> &bull;{' '}
-                {isSuperAdmin
-                  ? 'Manage tenant websites, launch new portals, review registrations, and oversee the entire SaaS ecosystem.'
-                  : 'Design conference portals, manage keynote speaker agendas, and review attendee ticket registrations.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => setShowProfileModal(true)}
-                className="inline-flex items-center space-x-2 px-3 py-2 rounded-[10px] border border-[#dedee5] bg-white hover:bg-slate-50 text-xs font-semibold text-[#101114] transition shadow-sm"
-                title="Profile Picture & Settings"
-              >
-                {user?.avatarUrl ? (
-                  <img src={user.avatarUrl} alt={user.name} className="w-5 h-5 rounded-full object-cover" />
-                ) : (
-                  <User className="w-4 h-4 text-[#7132f5]" />
-                )}
-                <span>Profile</span>
-              </button>
-
-              {isSuperAdmin && (
-                <OutlineButton
-                  to="/admin"
-                  size="md"
-                  className="flex items-center space-x-2"
-                >
-                  <Shield className="w-4 h-4" />
-                  <span>Admin Console</span>
-                </OutlineButton>
-              )}
-
-              <PrimaryButton
-                onClick={() => setShowCreateModal(true)}
+            {isSuperAdmin && (
+              <OutlineButton
+                to="/admin"
                 size="md"
                 className="flex items-center space-x-2"
               >
-                <Plus className="w-4 h-4" />
-                <span>Create New Website</span>
-              </PrimaryButton>
-            </div>
-          </div>
+                <Shield className="w-4 h-4" />
+                <span>Admin Console</span>
+              </OutlineButton>
+            )}
 
-          {/* Quick Metrics Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-[#dedee5]">
-            <div className="p-3.5 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
-              <div className="text-xs font-medium text-[#686b82]">Total Websites</div>
-              <div className="text-2xl font-bold text-[#101114] mt-0.5">{tenants.length}</div>
-            </div>
-            <div className="p-3.5 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
-              <div className="text-xs font-medium text-[#686b82]">Published Live</div>
-              <div className="text-2xl font-bold text-[#149e61] mt-0.5">{publishedCount}</div>
-            </div>
-            <div className="p-3.5 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
-              <div className="text-xs font-medium text-[#686b82]">Draft Sites</div>
-              <div className="text-2xl font-bold text-[#686b82] mt-0.5">{draftCount}</div>
-            </div>
-            <div className="p-3.5 rounded-[12px] bg-white border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
-              <div className="text-xs font-medium text-[#686b82]">Total Registrations</div>
-              <div className="text-2xl font-bold text-[#7132f5] mt-0.5">{totalAttendees}</div>
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowCreateModal(true)}
+              className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-[#16423C] hover:bg-[#4CA986] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Create website</span>
+            </button>
           </div>
         </div>
-      </section>
 
-      {/* Main Content Area */}
-      <main className="max-w-[1240px] mx-auto px-4 sm:px-6 py-5 sm:py-6 w-full flex-1">
         {/* Global Action Feedback (Success or Error Alert) */}
         {actionFeedback && (
           <div
-            className={`mb-4 p-3.5 rounded-[14px] border flex items-center justify-between text-xs font-semibold shadow-sm transition-all animate-in fade-in duration-200 ${
+            className={`p-3.5 rounded-xl border flex items-center justify-between text-xs font-semibold shadow-sm transition-all animate-in fade-in duration-200 ${
               actionFeedback.type === 'success'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-red-50 border-red-200 text-red-800'
@@ -290,72 +259,71 @@ export const DashboardPage: React.FC = () => {
             </button>
           </div>
         )}
-        {/* Search & Filter Toolbar */}
-        <div className="bg-white rounded-[14px] border border-[#dedee5] p-3 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
-          {/* Search Box */}
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#9497a9] absolute left-3.5 top-1/2 -translate-y-1/2" />
+
+        {/* Search & Filter Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-[#798080] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search websites by name or slug..."
+              placeholder="Search by name or link"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-[12px] border border-[#dedee5] bg-white text-sm text-[#101114] placeholder-[#9497a9] focus:outline-none focus:border-[#7132f5] transition"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0D1718] placeholder-[#798080] focus:outline-none focus:border-[#4CA986] focus:ring-2 focus:ring-[#4CA986]/15 transition"
             />
           </div>
 
-          {/* Filter Tabs */}
-          <div className="flex items-center space-x-1.5 p-1 rounded-[12px] bg-[rgba(148,151,169,0.08)] self-start sm:self-auto text-xs font-semibold max-w-full overflow-x-auto">
+          <div className="flex items-center space-x-2 self-start sm:self-auto text-xs font-semibold">
             <button
               onClick={() => setStatusFilter('ALL')}
-              className={`px-3 py-1.5 rounded-[10px] transition ${
+              className={`px-4 py-2.5 rounded-xl border transition ${
                 statusFilter === 'ALL'
-                  ? 'bg-white text-[#101114] shadow-[0px_1px_4px_rgba(16,24,40,0.04)]'
-                  : 'text-[#686b82] hover:text-[#101114]'
+                  ? 'bg-[#0D1718] border-[#0D1718] text-white'
+                  : 'bg-white border-slate-200 text-[#0D1718] hover:bg-slate-50'
               }`}
             >
-              All ({tenants.length})
+              All {tenants.length}
             </button>
             <button
               onClick={() => setStatusFilter('PUBLISHED')}
-              className={`px-3 py-1.5 rounded-[10px] transition ${
+              className={`px-4 py-2.5 rounded-xl border transition ${
                 statusFilter === 'PUBLISHED'
-                  ? 'bg-white text-[#026b3f] shadow-[0px_1px_4px_rgba(16,24,40,0.04)]'
-                  : 'text-[#686b82] hover:text-[#101114]'
+                  ? 'bg-[#0D1718] border-[#0D1718] text-white'
+                  : 'bg-white border-slate-200 text-[#0D1718] hover:bg-slate-50'
               }`}
             >
-              Published ({publishedCount})
+              Published {publishedCount}
             </button>
             <button
               onClick={() => setStatusFilter('DRAFT')}
-              className={`px-3 py-1.5 rounded-[10px] transition ${
+              className={`px-4 py-2.5 rounded-xl border transition ${
                 statusFilter === 'DRAFT'
-                  ? 'bg-white text-[#101114] shadow-[0px_1px_4px_rgba(16,24,40,0.04)]'
-                  : 'text-[#686b82] hover:text-[#101114]'
+                  ? 'bg-[#0D1718] border-[#0D1718] text-white'
+                  : 'bg-white border-slate-200 text-[#0D1718] hover:bg-slate-50'
               }`}
             >
-              Drafts ({draftCount})
+              Drafts {draftCount}
             </button>
           </div>
         </div>
 
-        {/* Website Cards Grid */}
+        {/* Website Rows List */}
         {loading ? (
-          <div className="py-20 text-center text-sm text-[#686b82]">
-            <div className="w-8 h-8 border-2 border-[#7132f5] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <div className="py-20 text-center text-sm text-[#4F5757]">
+            <div className="w-8 h-8 border-2 border-[#4CA986] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
             <span>Loading conference websites...</span>
           </div>
         ) : filteredTenants.length === 0 ? (
-          <div className="bg-white rounded-[14px] p-12 sm:p-16 border border-[#dedee5] text-center shadow-[0px_4px_24px_rgba(0,0,0,0.03)]">
-            <div className="w-14 h-14 rounded-[12px] bg-[rgba(133,91,251,0.10)] text-[#7132f5] flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white rounded-2xl p-12 sm:p-16 border border-slate-200 text-center shadow-sm">
+            <div className="w-14 h-14 rounded-xl bg-[#4CA986]/15 text-[#16423C] flex items-center justify-center mx-auto mb-4">
               <Globe className="w-7 h-7" />
             </div>
-            <h3 className="text-xl font-bold text-[#101114]">
+            <h3 className="text-xl font-bold text-[#0D1718]">
               {searchQuery || statusFilter !== 'ALL'
                 ? 'No matching conference websites found'
                 : 'No conference websites created yet'}
             </h3>
-            <p className="text-sm text-[#686b82] mt-1.5 max-w-md mx-auto">
+            <p className="text-sm text-[#4F5757] mt-1.5 max-w-md mx-auto">
               {searchQuery || statusFilter !== 'ALL'
                 ? 'Try clearing your search query or reset filter to view all sites.'
                 : 'Launch your first conference, summit, or webinar in minutes with our ready-to-use starter templates.'}
@@ -373,183 +341,196 @@ export const DashboardPage: React.FC = () => {
                   Reset Filters
                 </OutlineButton>
               ) : (
-                <PrimaryButton onClick={() => setShowCreateModal(true)} size="md">
-                  <Plus className="w-4 h-4 mr-1.5" />
+                <button
+                  type="button"
+                  onClick={() => setShowCreateModal(true)}
+                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-[#16423C] hover:bg-[#4CA986] text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
                   <span>Create Your First Website</span>
-                </PrimaryButton>
+                </button>
               )}
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredTenants.map((site) => (
-              <div
-                key={site.id}
-                className="bg-white rounded-[14px] border border-[#dedee5] shadow-[0px_4px_24px_rgba(0,0,0,0.03)] hover:border-[#7132f5]/40 transition-all flex flex-col justify-between group overflow-hidden"
-              >
-                {/* Header */}
-                <div className="p-5 pb-4 border-b border-[#dedee5]">
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <span className="badge-neutral px-2.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase">
-                      {site.eventType || 'CONFERENCE'}
-                    </span>
-                    <span
-                      className={`inline-flex items-center space-x-1.5 text-[11px] px-2.5 py-0.5 rounded-[6px] font-semibold ${
-                        site.isPublished
-                          ? 'bg-[rgba(20,158,97,0.16)] text-[#026b3f]'
-                          : 'bg-[rgba(104,107,130,0.12)] text-[#484b5e]'
-                      }`}
-                    >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          site.isPublished ? 'bg-[#149e61]' : 'bg-[#686b82]'
-                        }`}
-                      />
-                      <span>{site.isPublished ? 'Published' : 'Draft'}</span>
-                    </span>
-                  </div>
+          <div className="space-y-4">
+            {filteredTenants.map((site) => {
+              const inquiriesCount = site._count?.contactMessages || 0;
+              const subscribersCount = site._count?.subscribers || 0;
+              const exhibitorsCount = site._count?.exhibitors || 0;
+              const attendeesCount = site._count?.registrations || 0;
+              const speakersCount = site._count?.speakers || 0;
+              const sessionsCount = site._count?.sessions || 0;
+              const hasEngagement = inquiriesCount > 0 || subscribersCount > 0 || exhibitorsCount > 0;
+              const canDelete = isSuperAdmin || (user?.id && site.ownerUserId === user.id);
 
-                  <h3 className="text-lg font-bold text-[#101114] tracking-tight group-hover:text-[#7132f5] transition-colors truncate">
-                    {site.name}
-                  </h3>
-                  <div className="text-xs text-[#686b82] font-mono mt-0.5 truncate">
-                    /sites/{site.slug}
-                  </div>
-                </div>
-
-                {/* Metrics */}
-                <div className="px-5 py-4 space-y-2">
-                  <div className="grid grid-cols-3 gap-2 p-3 bg-[#fafafc] rounded-[10px] border border-[#dedee5]/70 text-center">
-                    <div>
-                      <span className="block text-base font-bold text-[#101114]">
-                        {site._count?.registrations || 0}
-                      </span>
-                      <span className="text-[10px] uppercase font-semibold text-[#686b82]">
-                        Attendees
-                      </span>
+              return (
+                <div
+                  key={site.id}
+                  className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:border-[#4CA986]/60 transition-all"
+                >
+                  {/* Top Row: Title, Meta & Action Buttons */}
+                  <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                    <div className="space-y-1 min-w-0">
+                      <h3 className="text-lg font-bold text-[#0D1718] tracking-tight truncate">
+                        {site.name}
+                      </h3>
+                      <div className="text-xs text-[#4F5757]">
+                        {(site.eventType || 'Conference').charAt(0).toUpperCase() + (site.eventType || 'Conference').slice(1).toLowerCase()}
+                        {site.event?.venueName ? `, ${site.event.venueName}` : ''}
+                      </div>
+                      <div className="flex items-center space-x-1.5 text-xs font-medium pt-0.5">
+                        <span
+                          className={`w-2 h-2 rounded-full shrink-0 ${
+                            site.isPublished ? 'bg-[#4CA986]' : 'bg-slate-400'
+                          }`}
+                        />
+                        <span className={site.isPublished ? 'text-[#16423C]' : 'text-[#4F5757]'}>
+                          {site.isPublished ? 'Published at' : 'Draft at'} /sites/{site.slug}
+                        </span>
+                      </div>
                     </div>
-                    <div>
-                      <span className="block text-base font-bold text-[#101114]">
-                        {site._count?.speakers || 0}
-                      </span>
-                      <span className="text-[10px] uppercase font-semibold text-[#686b82]">
-                        Speakers
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-base font-bold text-[#101114]">
-                        {site._count?.sessions || 0}
-                      </span>
-                      <span className="text-[10px] uppercase font-semibold text-[#686b82]">
-                        Sessions
-                      </span>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-3 gap-1.5 text-center text-xs">
-                    <Link
-                      to={`/builder/${site.id}?tab=inquiries`}
-                      className="flex flex-col items-center justify-center p-1.5 rounded-lg bg-indigo-50/70 hover:bg-indigo-100/80 border border-indigo-100/80 text-indigo-700 transition"
-                      title="View Customer Messages & Inquiries"
-                    >
-                      <span className="flex items-center space-x-1 font-semibold text-[10px]">
-                        <Mail className="w-2.5 h-2.5 text-indigo-500" />
-                        <span>Inquiries</span>
-                      </span>
-                      <span className="font-bold text-[11px] text-indigo-900 mt-0.5">
-                        {site._count?.contactMessages || 0}
-                      </span>
-                    </Link>
-                    <Link
-                      to={`/builder/${site.id}?tab=subscribers`}
-                      className="flex flex-col items-center justify-center p-1.5 rounded-lg bg-orange-50/70 hover:bg-orange-100/80 border border-orange-100/80 text-orange-700 transition"
-                      title="View Newsletter Subscribers"
-                    >
-                      <span className="flex items-center space-x-1 font-semibold text-[10px]">
-                        <Send className="w-2.5 h-2.5 text-orange-500" />
-                        <span>Subscribers</span>
-                      </span>
-                      <span className="font-bold text-[11px] text-orange-900 mt-0.5">
-                        {site._count?.subscribers || 0}
-                      </span>
-                    </Link>
-                    <Link
-                      to={`/builder/${site.id}?tab=exhibitors`}
-                      className="flex flex-col items-center justify-center p-1.5 rounded-lg bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-100/80 text-emerald-700 transition"
-                      title="View Exhibitors & Trade Stands"
-                    >
-                      <span className="flex items-center space-x-1 font-semibold text-[10px]">
-                        <Store className="w-2.5 h-2.5 text-emerald-600" />
-                        <span>Exhibitors</span>
-                      </span>
-                      <span className="font-bold text-[11px] text-emerald-900 mt-0.5">
-                        {site._count?.exhibitors || 0}
-                      </span>
-                    </Link>
-                  </div>
-                </div>
 
-                {/* Actions */}
-                <div className="p-5 pt-3 border-t border-[#dedee5] space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <button
-                      onClick={() => handleTogglePublish(site.id, site.isPublished)}
-                      className={`font-semibold px-2.5 py-1 rounded-[8px] transition ${
-                        site.isPublished
-                          ? 'text-amber-700 bg-amber-50 hover:bg-amber-100'
-                          : 'text-[#026b3f] bg-emerald-50 hover:bg-emerald-100'
-                      }`}
-                    >
-                      {site.isPublished ? 'Unpublish' : 'Publish Live'}
-                    </button>
+                    {/* Right Action Buttons */}
+                    <div className="flex flex-wrap items-center gap-2 shrink-0 relative">
+                      <Link
+                        to={`/builder/${site.id}`}
+                        className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#16423C] hover:bg-[#4CA986] text-white font-semibold text-xs transition shadow-sm"
+                        title="Manage Website"
+                      >
+                        Manage
+                      </Link>
 
-                    <span className="text-[11px] font-mono text-[#9497a9]">
-                      /sites/{site.slug}
-                    </span>
-                  </div>
+                      <Link
+                        to={`/sites/${site.slug}`}
+                        target="_blank"
+                        className="inline-flex items-center justify-center px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#0D1718] font-semibold text-xs transition"
+                        title="View Live Site"
+                      >
+                        View site
+                      </Link>
 
-                  {/* Website Management Buttons: Edit, Preview, and Delete */}
-                  <div className="grid grid-cols-3 gap-2">
-                    <Link
-                      to={`/builder/${site.id}`}
-                      className="inline-flex items-center justify-center space-x-1.5 py-2 px-2.5 rounded-[10px] bg-[#7132f5] hover:bg-[#5741d8] text-white font-semibold text-xs transition shadow-sm"
-                      title="Edit Website"
-                    >
-                      <Edit3 className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">Edit</span>
-                    </Link>
-
-                    <Link
-                      to={`/sites/${site.slug}`}
-                      target="_blank"
-                      className="inline-flex items-center justify-center space-x-1.5 py-2 px-2.5 rounded-[10px] border border-[#dedee5] hover:border-[#7132f5]/50 bg-white hover:bg-slate-50 text-[#101114] font-semibold text-xs transition"
-                      title="Preview Website"
-                    >
-                      <Eye className="w-3.5 h-3.5 shrink-0 text-[#686b82]" />
-                      <span className="truncate">Preview</span>
-                    </Link>
-
-                    {(isSuperAdmin || (user?.id && site.ownerUserId === user.id)) ? (
                       <button
                         type="button"
-                        onClick={() => handleOpenDeleteModal(site)}
-                        className="inline-flex items-center justify-center space-x-1.5 py-2 px-2.5 rounded-[10px] border border-red-200 bg-red-50 hover:bg-red-100/80 text-red-600 hover:text-red-700 font-semibold text-xs transition"
-                        title="Delete Website"
+                        onClick={() => {
+                          const url = `${window.location.origin}/sites/${site.slug}`;
+                          navigator.clipboard?.writeText(url);
+                          setCopiedSiteId(site.id);
+                          setTimeout(() => setCopiedSiteId((prev) => (prev === site.id ? null : prev)), 2000);
+                        }}
+                        className="inline-flex items-center justify-center px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#0D1718] font-semibold text-xs transition"
+                        title="Copy Site Link"
                       >
-                        <Trash2 className="w-3.5 h-3.5 shrink-0" />
-                        <span className="truncate">Delete</span>
+                        {copiedSiteId === site.id ? 'Copied!' : 'Copy link'}
                       </button>
-                    ) : (
-                      <span
-                        className="inline-flex items-center justify-center py-2 px-2.5 rounded-[10px] border border-slate-200 bg-slate-50 text-slate-400 font-medium text-xs cursor-not-allowed"
-                        title="Only the website owner can delete this website"
-                      >
-                        Owner only
-                      </span>
-                    )}
+
+                      <div className="relative">
+                        <button
+                          type="button"
+                          onClick={() => setOpenMenuSiteId((prev) => (prev === site.id ? null : site.id))}
+                          className="inline-flex items-center justify-center w-9 h-8.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#0D1718] transition"
+                          title="More actions"
+                          aria-label="More actions"
+                        >
+                          <MoreHorizontal className="w-4 h-4" />
+                        </button>
+
+                        {openMenuSiteId === site.id && (
+                          <div className="absolute right-0 mt-2 w-44 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-30 text-xs font-semibold">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setOpenMenuSiteId(null);
+                                handleTogglePublish(site.id, site.isPublished);
+                              }}
+                              className="w-full text-left px-3.5 py-2 hover:bg-[#F2F6F7] text-[#0D1718] transition"
+                            >
+                              {site.isPublished ? 'Unpublish site' : 'Publish live'}
+                            </button>
+                            {canDelete && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setOpenMenuSiteId(null);
+                                  handleOpenDeleteModal(site);
+                                }}
+                                className="w-full text-left px-3.5 py-2 hover:bg-red-50 text-red-600 transition"
+                              >
+                                Delete website
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="border-t border-slate-100 my-4" />
+
+                  {/* Bottom Row: Stats & Inquiries/Subscribers/Exhibitors */}
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="flex items-center gap-8">
+                      <div>
+                        <span className="block text-xl font-bold text-[#0D1718] leading-tight">
+                          {attendeesCount}
+                        </span>
+                        <span className="text-xs text-[#4F5757]">Attendees</span>
+                      </div>
+                      <div>
+                        <span className="block text-xl font-bold text-[#0D1718] leading-tight">
+                          {speakersCount}
+                        </span>
+                        <span className="text-xs text-[#4F5757]">Speakers</span>
+                      </div>
+                      <div>
+                        <span className="block text-xl font-bold text-[#0D1718] leading-tight">
+                          {sessionsCount}
+                        </span>
+                        <span className="text-xs text-[#4F5757]">Sessions</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                      {!hasEngagement ? (
+                        <span className="text-[#4F5757]">
+                          No inquiries, subscribers or exhibitors yet.{' '}
+                          <strong className="text-[#0D1718] font-semibold">
+                            {speakersCount <= 1 && sessionsCount <= 1
+                              ? 'Next: add more speakers and sessions.'
+                              : 'Next: share your link to get sign-ups.'}
+                          </strong>
+                        </span>
+                      ) : (
+                        <>
+                          <Link
+                            to={`/builder/${site.id}?tab=inquiries`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F2F6F7] hover:bg-[#4CA986]/15 text-[#0D1718] font-semibold transition"
+                          >
+                            <Mail className="w-3.5 h-3.5 text-[#16423C]" />
+                            <span>Inquiries: {inquiriesCount}</span>
+                          </Link>
+                          <Link
+                            to={`/builder/${site.id}?tab=subscribers`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F2F6F7] hover:bg-[#4CA986]/15 text-[#0D1718] font-semibold transition"
+                          >
+                            <Send className="w-3.5 h-3.5 text-[#16423C]" />
+                            <span>Subscribers: {subscribersCount}</span>
+                          </Link>
+                          <Link
+                            to={`/builder/${site.id}?tab=exhibitors`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F2F6F7] hover:bg-[#4CA986]/15 text-[#0D1718] font-semibold transition"
+                          >
+                            <Store className="w-3.5 h-3.5 text-[#16423C]" />
+                            <span>Exhibitors: {exhibitorsCount}</span>
+                          </Link>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </main>
