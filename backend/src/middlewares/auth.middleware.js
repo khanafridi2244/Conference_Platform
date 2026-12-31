@@ -10,6 +10,8 @@ export const authenticate = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
     } else if (req.cookies && req.cookies.token) {
       token = req.cookies.token;
+    } else if (req.query && typeof req.query.token === 'string' && req.query.token.trim()) {
+      token = req.query.token.trim();
     }
 
     if (!token) {

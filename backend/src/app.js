@@ -15,6 +15,7 @@ import adminRoutes from './routes/admin.routes.js';
 import attendeeRoutes from './routes/attendee.routes.js';
 import { handlePaystackWebhook } from './controllers/payment.controller.js';
 import { errorHandler, notFoundHandler } from './middlewares/error.middleware.js';
+import { adminActivityBroadcastMiddleware } from './utils/adminEvents.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -68,6 +69,7 @@ app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));
 
 app.use(morgan(ENV.NODE_ENV === 'development' ? 'dev' : 'combined'));
+app.use(adminActivityBroadcastMiddleware);
 
 // ─── IMPORTANT: Paystack webhook needs the raw body for signature verification ───
 // Mount webhook BEFORE express.json() so we can capture the raw payload.

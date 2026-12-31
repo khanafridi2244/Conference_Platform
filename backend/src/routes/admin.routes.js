@@ -21,11 +21,15 @@ import {
 } from '../controllers/admin.controller.js';
 import { getAdminPayments, getAdminPaymentStats } from '../controllers/payment.controller.js';
 import { authenticate, requireSuperAdmin } from '../middlewares/auth.middleware.js';
+import { subscribeAdminClient } from '../utils/adminEvents.js';
 
 const router = express.Router();
 
 // Strict security: all administration routes require authentication AND SUPER_ADMIN role
 router.use(authenticate, requireSuperAdmin);
+
+// 0. Real-Time SSE Activity Stream
+router.get('/events/stream', subscribeAdminClient);
 
 // 1. Dashboard Overview
 router.get('/overview', getDashboardOverview);
