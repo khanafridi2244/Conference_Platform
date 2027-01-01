@@ -1,5 +1,6 @@
 import { prisma } from '../config/prisma.js';
 import { ApiResponse } from '../utils/apiResponse.js';
+import { syncDefaultTemplates } from '../config/defaultTemplates.js';
 
 // =============================================================================
 // 1. DASHBOARD OVERVIEW & METRICS
@@ -578,13 +579,15 @@ export const listTemplates = async (req, res, next) => {
   try {
     const { category, isActive } = req.query;
 
+    await syncDefaultTemplates(prisma);
+
     const where = { isArchived: false };
     if (category) where.category = category;
     if (isActive !== undefined) where.isActive = isActive === 'true';
 
     const templates = await prisma.template.findMany({
       where,
-      orderBy: { order: 'asc' },
+      orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
     });
 
     return ApiResponse.success(res, 'Templates retrieved', templates);

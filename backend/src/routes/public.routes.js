@@ -1,6 +1,7 @@
 import express from 'express';
 import { prisma } from '../config/prisma.js';
 import { ApiResponse } from '../utils/apiResponse.js';
+import { syncDefaultTemplates } from '../config/defaultTemplates.js';
 import {
   submitContactMessage,
   getPlatformContact,
@@ -29,6 +30,20 @@ router.get('/health', (req, res) => {
     uptime: process.uptime(),
     timestamp: new Date().toISOString()
   });
+});
+
+// Public platform starter templates (single source of truth for homepage & admin)
+router.get('/templates', async (req, res, next) => {
+  try {
+    await syncDefaultTemplates(prisma);
+    const templates = await prisma.template.findMany({
+      where: { isArchived: false, isActive: true },
+      orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
+    });
+    return ApiResponse.success(res, 'Platform templates retrieved', templates);
+  } catch (error) {
+    next(error);
+  }
 });
 
 // Public tenant site resolver endpoint
