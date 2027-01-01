@@ -228,6 +228,74 @@ export const HomePage: React.FC = () => {
     }
   ];
 
+  // Public platform templates (synced with backend single source of truth)
+  const DEFAULT_HOME_TEMPLATES = [
+    {
+      key: 'design-conference',
+      previewSlug: 'design-conference',
+      category: 'Conference',
+      title: 'Business',
+      description: 'A clean and modern template for design, tech and creative events.',
+      image: '/images/photo-1758518731706-be5d5230e5a5.avif',
+      delay: 0,
+    },
+    {
+      key: 'education-summit',
+      previewSlug: 'education-summit',
+      category: 'Education',
+      title: 'Academic',
+      description: 'A professional website for educational conferences, academic seminars, workshops, and learning events.',
+      image: '/templates/education/images/hero/hero-bg.avif',
+      delay: 80,
+    },
+    {
+      key: 'music-festival',
+      previewSlug: 'tech-and-innovation',
+      category: 'Tech And Innovation',
+      title: 'Tech And Innovation',
+      description: 'A modern technology conference website for AI, cloud computing, cybersecurity, robotics, and startup innovation.',
+      image: '/templates/tech-and-innovation/hero/photo-1581091226825-a6a2a5aee158.avif',
+      delay: 160,
+    },
+    {
+      key: 'exhibition-trade-show',
+      previewSlug: 'health-care',
+      category: 'Healthcare',
+      title: 'Health Care',
+      description: 'A modern medical conference website for clinical symposia, MedTech showcases, CME workshops, and healthcare leadership.',
+      image: '/templates/healthcare/hero/photo-1616161561088-27b0e908db3d.avif',
+      delay: 240,
+    },
+  ];
+  const [starterTemplates, setStarterTemplates] = useState<any[]>(DEFAULT_HOME_TEMPLATES);
+
+  useEffect(() => {
+    let isMounted = true;
+    api.get('/public/templates')
+      .then((res) => {
+        const list = res.data?.data;
+        if (isMounted && Array.isArray(list) && list.length > 0) {
+          setStarterTemplates(
+            list.map((tpl: any, idx: number) => ({
+              key: tpl.key,
+              previewSlug: tpl.previewUrl
+                ? tpl.previewUrl.replace(/^\/templates\//, '')
+                : tpl.key,
+              category: tpl.category || 'Conference',
+              title: tpl.name,
+              description: tpl.description || '',
+              image: tpl.thumbnailUrl || '/images/photo-1758518731706-be5d5230e5a5.avif',
+              delay: idx * 80,
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   // Official Platform Contact Info State (fetched dynamically from backend)
   const [platformContact, setPlatformContact] = useState<{
     email: string;
@@ -694,42 +762,7 @@ export const HomePage: React.FC = () => {
 
           {/* 4 Production Templates Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
-            {[
-              {
-                key: 'design-conference',
-                category: 'Conference',
-                title: 'Business',
-                description: 'A clean and modern template for design, tech and creative events.',
-                image: '/public/images/photo-1758518731706-be5d5230e5a5.avif',
-                delay: 0,
-              },
-              {
-                key: 'education-summit',
-                category: 'Education',
-                title: 'Academic',
-                description: 'A professional website for educational conferences, academic seminars, workshops, and learning events.',
-                image: '/templates/education/images/hero/hero-bg.avif',
-                delay: 80,
-              },
-              {
-                key: 'music-festival',
-                previewSlug: 'tech-and-innovation',
-                category: 'Tech And Innovation',
-                title: 'Tech And Innovation',
-                description: 'A modern technology conference website for AI, cloud computing, cybersecurity, robotics, and startup innovation.',
-                image: '/templates/tech-and-innovation/hero/photo-1581091226825-a6a2a5aee158.avif',
-                delay: 160,
-              },
-              {
-                key: 'exhibition-trade-show',
-                previewSlug: 'health-care',
-                category: 'Healthcare',
-                title: 'Health Care',
-                description: 'A modern medical conference website for clinical symposia, MedTech showcases, CME workshops, and healthcare leadership.',
-                image: '/templates/healthcare/hero/photo-1616161561088-27b0e908db3d.avif',
-                delay: 240,
-              },
-            ].map((tpl) => (
+            {starterTemplates.map((tpl) => (
               <Reveal key={tpl.key} variant="up" delayMs={tpl.delay}>
                 <div className="group relative min-h-[340px] sm:min-h-[360px] h-full rounded-[20px] overflow-hidden bg-[#0D1718] shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between p-6">
                   {/* Full-bleed template background image */}

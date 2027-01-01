@@ -52,11 +52,13 @@ export const AdminTemplatesPage: React.FC = () => {
     if (!silent) setIsLoading(true);
     try {
       const res = await adminApi.getTemplates({ category: selectedCategory || undefined });
-      setTemplates(res.templates || []);
+      const list = Array.isArray(res) ? res : (res?.templates || []);
+      setTemplates(list);
 
       // Extract unique categories
-      const cats: string[] = Array.from(new Set(res.templates.map((t: any) => t.category).filter(Boolean)));
+      const cats: string[] = Array.from(new Set(list.map((t: any) => t.category).filter(Boolean)));
       if (cats.length > 0) setCategories(cats);
+      if (!silent) setFeedback(null);
     } catch (err: any) {
       console.error('Failed to load templates:', err);
       if (!silent) {
@@ -279,11 +281,17 @@ export const AdminTemplatesPage: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {templates.map((tpl) => {
-            const features = Array.isArray(tpl.features)
-              ? tpl.features
-              : typeof tpl.features === 'string'
-              ? JSON.parse(tpl.features || '[]')
-              : [];
+            let features: string[] = [];
+            if (Array.isArray(tpl.features)) {
+              features = tpl.features;
+            } else if (typeof tpl.features === 'string' && tpl.features.trim()) {
+              try {
+                const parsed = JSON.parse(tpl.features);
+                features = Array.isArray(parsed) ? parsed : [];
+              } catch {
+                features = tpl.features.split(',').map((s: string) => s.trim()).filter(Boolean);
+              }
+            }
 
             return (
               <div
@@ -366,17 +374,15 @@ export const AdminTemplatesPage: React.FC = () => {
                   </button>
 
                   <div className="flex items-center space-x-1.5">
-                    {tpl.previewUrl && (
-                      <a
-                        href={tpl.previewUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 transition"
-                        title="Live Preview"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
+                    <a
+                      href={tpl.previewUrl || `/templates/${tpl.key}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 transition"
+                      title="Live Preview"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                     <button
                       onClick={() => handleOpenEdit(tpl)}
                       className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 transition"

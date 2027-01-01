@@ -100,7 +100,7 @@ export const AdminWebsitesPage: React.FC = () => {
     setIsLoadingDetails(true);
     try {
       const res = await adminApi.getWebsiteDetails(id);
-      setSelectedWebsite(res.website);
+      setSelectedWebsite(res?.website || res || null);
     } catch (err: any) {
       setFeedback({ type: 'error', message: 'Failed to load website details.' });
     } finally {
@@ -472,7 +472,7 @@ export const AdminWebsitesPage: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-slate-400 font-semibold block text-[10px] uppercase">Event Format</span>
-                  <span className="font-bold text-slate-800">{selectedWebsite.event?.eventType || 'EVENT'}</span>
+                  <span className="font-bold text-slate-800">{selectedWebsite.eventType || selectedWebsite.event?.eventType || 'EVENT'}</span>
                 </div>
                 <div>
                   <span className="text-slate-400 font-semibold block text-[10px] uppercase">Created</span>
@@ -507,19 +507,19 @@ export const AdminWebsitesPage: React.FC = () => {
                     <div className="p-2 bg-slate-50 rounded-xl">
                       <span className="text-[10px] uppercase text-slate-400 block font-bold">Speakers</span>
                       <span className="text-sm font-extrabold text-slate-900">
-                        {selectedWebsite.event.speakers?.length || 0}
+                        {selectedWebsite._count?.speakers ?? selectedWebsite.speakers?.length ?? 0}
                       </span>
                     </div>
                     <div className="p-2 bg-slate-50 rounded-xl">
                       <span className="text-[10px] uppercase text-slate-400 block font-bold">Sessions</span>
                       <span className="text-sm font-extrabold text-slate-900">
-                        {selectedWebsite.event.sessions?.length || 0}
+                        {selectedWebsite._count?.sessions ?? selectedWebsite.sessions?.length ?? 0}
                       </span>
                     </div>
                     <div className="p-2 bg-slate-50 rounded-xl">
                       <span className="text-[10px] uppercase text-slate-400 block font-bold">Registrations</span>
                       <span className="text-sm font-extrabold text-slate-900">
-                        {selectedWebsite.event.registrations?.length || 0}
+                        {selectedWebsite._count?.registrations ?? selectedWebsite.registrations?.length ?? 0}
                       </span>
                     </div>
                   </div>

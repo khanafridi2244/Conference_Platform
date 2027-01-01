@@ -102,7 +102,7 @@ export const AdminOrganizersPage: React.FC = () => {
     setIsLoadingDetails(true);
     try {
       const res = await adminApi.getOrganizerDetails(id);
-      setSelectedOrganizer(res.organizer);
+      setSelectedOrganizer(res?.organizer || res || null);
     } catch (err: any) {
       setFeedback({ type: 'error', message: 'Failed to load organizer profile' });
     } finally {
@@ -299,7 +299,12 @@ export const AdminOrganizersPage: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-slate-100 font-medium">
                 {organizers.map((org) => {
-                  const websiteCount = org.tenants?.length || org._count?.tenants || 0;
+                  const websiteCount =
+                    org.tenantsOwned?.length ??
+                    org._count?.tenantsOwned ??
+                    org.tenants?.length ??
+                    org._count?.tenants ??
+                    0;
                   const isSuspended = org.status === 'SUSPENDED';
 
                   return (
@@ -476,46 +481,51 @@ export const AdminOrganizersPage: React.FC = () => {
               )}
 
               {/* Created Websites */}
-              <div>
-                <h4 className="font-bold text-slate-900 mb-2 flex items-center justify-between">
-                  <span className="flex items-center space-x-1.5">
-                    <Globe className="w-4 h-4 text-purple-600" />
-                    <span>Hosted Websites ({selectedOrganizer.tenants?.length || 0})</span>
-                  </span>
-                </h4>
-                {selectedOrganizer.tenants?.length > 0 ? (
-                  <div className="space-y-2 max-h-48 overflow-y-auto">
-                    {selectedOrganizer.tenants.map((site: any) => (
-                      <div
-                        key={site.id}
-                        className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between hover:border-slate-300 transition"
-                      >
-                        <div>
-                          <div className="font-bold text-slate-900">{site.name}</div>
-                          <div className="text-[11px] text-slate-400">/{site.slug}</div>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <StatusBadge status={site.status} size="sm" />
-                          {site.status === 'PUBLISHED' && (
-                            <a
-                              href={`/sites/${site.slug}`}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="p-1 rounded-lg hover:bg-slate-100 text-blue-600 transition"
-                            >
-                              <ExternalLink className="w-3.5 h-3.5" />
-                            </a>
-                          )}
-                        </div>
+              {(() => {
+                const hostedSites = selectedOrganizer.tenantsOwned || selectedOrganizer.tenants || [];
+                return (
+                  <div>
+                    <h4 className="font-bold text-slate-900 mb-2 flex items-center justify-between">
+                      <span className="flex items-center space-x-1.5">
+                        <Globe className="w-4 h-4 text-purple-600" />
+                        <span>Hosted Websites ({hostedSites.length})</span>
+                      </span>
+                    </h4>
+                    {hostedSites.length > 0 ? (
+                      <div className="space-y-2 max-h-48 overflow-y-auto">
+                        {hostedSites.map((site: any) => (
+                          <div
+                            key={site.id}
+                            className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between hover:border-slate-300 transition"
+                          >
+                            <div>
+                              <div className="font-bold text-slate-900">{site.name}</div>
+                              <div className="text-[11px] text-slate-400">/sites/{site.slug}</div>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <StatusBadge status={site.status || (site.isPublished ? 'PUBLISHED' : 'DRAFT')} size="sm" />
+                              {(site.isPublished || site.status === 'PUBLISHED') && (
+                                <a
+                                  href={`/sites/${site.slug}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="p-1 rounded-lg hover:bg-slate-100 text-blue-600 transition"
+                                >
+                                  <ExternalLink className="w-3.5 h-3.5" />
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    ) : (
+                      <p className="text-slate-400 p-4 text-center bg-slate-50 rounded-xl">
+                        No websites created yet by this organizer.
+                      </p>
+                    )}
                   </div>
-                ) : (
-                  <p className="text-slate-400 p-4 text-center bg-slate-50 rounded-xl">
-                    No websites created yet by this organizer.
-                  </p>
-                )}
-              </div>
+                );
+              })()}
 
               {/* Recent Audit Logs */}
               {selectedOrganizer.auditLogs?.length > 0 && (
