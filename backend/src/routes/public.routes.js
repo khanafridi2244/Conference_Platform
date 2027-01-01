@@ -36,8 +36,12 @@ router.get('/health', (req, res) => {
 router.get('/templates', async (req, res, next) => {
   try {
     await syncDefaultTemplates(prisma);
+    const activeOnly = req.query.activeOnly === 'true';
     const templates = await prisma.template.findMany({
-      where: { isArchived: false, isActive: true },
+      where: {
+        isArchived: false,
+        ...(activeOnly ? { isActive: true } : {}),
+      },
       orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
     });
     return ApiResponse.success(res, 'Platform templates retrieved', templates);

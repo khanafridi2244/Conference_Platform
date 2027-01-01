@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Zap } from 'lucide-react';
+import { ArrowLeft, Zap, ShieldAlert } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { api } from '../../services/api';
 
 interface TemplatePreviewShellProps {
   templateKey: string;
@@ -20,10 +21,29 @@ export const TemplatePreviewShell: React.FC<TemplatePreviewShellProps> = ({
   children,
 }) => {
   const { isAuthenticated } = useAuth();
+  const [isAvailable, setIsAvailable] = useState<boolean | null>(null);
   const homePath = '/#templates';
   const useTemplatePath = isAuthenticated
     ? `/dashboard?template=${templateKey}`
     : `/register?template=${templateKey}`;
+
+  useEffect(() => {
+    let mounted = true;
+    api.get('/templates?activeOnly=true')
+      .then((res) => {
+        const list = res.data?.data;
+        if (mounted && Array.isArray(list)) {
+          const found = list.some((t: any) => t.key === templateKey);
+          setIsAvailable(found);
+        }
+      })
+      .catch(() => {
+        if (mounted) setIsAvailable(true);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [templateKey]);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -41,16 +61,51 @@ export const TemplatePreviewShell: React.FC<TemplatePreviewShellProps> = ({
           <strong className="text-[#9BE3C6] font-semibold">{templateName}</strong>
         </span>
 
-        <Link
-          to={useTemplatePath}
-          className="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full bg-[#4CA986] hover:bg-[#9BE3C6] text-white hover:text-[#0D1718] text-xs font-semibold shadow-sm transition-colors shrink-0"
-        >
-          <Zap className="w-3.5 h-3.5 fill-current" />
-          <span>Use This Template</span>
-        </Link>
+        {isAvailable === null ? (
+        <div className="flex-1 bg-[#F2F6F7] flex items-center justify-center p-6">
+          <div className="w-8 h-8 border-2 border-[#16423C] border-t-transparent rounded-full animate-spin" />
+        </div>
+      ) : isAvailable === false ? (
+          <span className="px-3.5 py-1.5 rounded-full bg-white/10 text-[#D7EBE4] text-xs font-semibold">
+            Disabled
+          </span>
+        ) : (
+          <Link
+            to={useTemplatePath}
+            className="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full bg-[#4CA986] hover:bg-[#9BE3C6] text-white hover:text-[#0D1718] text-xs font-semibold shadow-sm transition-colors shrink-0"
+          >
+            <Zap className="w-3.5 h-3.5 fill-current" />
+            <span>Use This Template</span>
+          </Link>
+        )}
       </div>
 
-      <div className="flex-1">{children}</div>
+      {isAvailable === null ? (
+        <div className="flex-1 bg-[#F2F6F7] flex items-center justify-center p-6">
+          <div className="w-8 h-8 border-2 border-[#16423C] border-t-transparent rounded-full animate-spin" />
+        </div>
+      ) : isAvailable === false ? (
+        <div className="flex-1 bg-[#F2F6F7] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm space-y-4">
+            <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
+              <ShieldAlert className="w-6 h-6" />
+            </div>
+            <h2 className="text-xl font-bold text-[#0D1718]">Template Currently Unavailable</h2>
+            <p className="text-sm text-[#4F5757] leading-relaxed">
+              The <strong>{templateName}</strong> template has been disabled by platform administration and is not available for new websites.
+            </p>
+            <Link
+              to={homePath}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#16423C] hover:bg-[#4CA986] text-white text-xs font-semibold transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Browse Available Templates</span>
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <div className="flex-1">{children}</div>
+      )}
     </div>
   );
 };

@@ -267,32 +267,53 @@ export const HomePage: React.FC = () => {
       delay: 240,
     },
   ];
-  const [starterTemplates, setStarterTemplates] = useState<any[]>(DEFAULT_HOME_TEMPLATES);
+  const [starterTemplates, setStarterTemplates] = useState<any[]>(
+    DEFAULT_HOME_TEMPLATES.map((t) => ({ ...t, isActive: true }))
+  );
+  const [inactiveTemplateModal, setInactiveTemplateModal] = useState<{
+    name: string;
+    action: 'preview' | 'use';
+  } | null>(null);
 
   useEffect(() => {
     let isMounted = true;
-    api.get('/public/templates')
-      .then((res) => {
-        const list = res.data?.data;
-        if (isMounted && Array.isArray(list) && list.length > 0) {
-          setStarterTemplates(
-            list.map((tpl: any, idx: number) => ({
-              key: tpl.key,
-              previewSlug: tpl.previewUrl
-                ? tpl.previewUrl.replace(/^\/templates\//, '')
-                : tpl.key,
-              category: tpl.category || 'Conference',
-              title: tpl.name,
-              description: tpl.description || '',
-              image: tpl.thumbnailUrl || '/images/photo-1758518731706-be5d5230e5a5.avif',
-              delay: idx * 80,
-            }))
-          );
-        }
-      })
-      .catch(() => {});
+    const fetchActiveTemplates = () => {
+      api.get('/templates')
+        .then((res) => {
+          const list = res.data?.data;
+          if (isMounted && Array.isArray(list)) {
+            setStarterTemplates(
+              list.map((tpl: any, idx: number) => ({
+                key: tpl.key,
+                previewSlug: tpl.previewUrl
+                  ? tpl.previewUrl.replace(/^\/templates\//, '')
+                  : tpl.key,
+                category: tpl.category || 'Conference',
+                title: tpl.name,
+                description: tpl.description || '',
+                image: tpl.thumbnailUrl || '/images/photo-1758518731706-be5d5230e5a5.avif',
+                isActive: tpl.isActive !== false,
+                delay: idx * 80,
+              }))
+            );
+          }
+        })
+        .catch(() => {});
+    };
+
+    fetchActiveTemplates();
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchActiveTemplates();
+      }
+    };
+    window.addEventListener('focus', fetchActiveTemplates);
+    document.addEventListener('visibilitychange', handleVisibility);
+
     return () => {
       isMounted = false;
+      window.removeEventListener('focus', fetchActiveTemplates);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
 
@@ -794,18 +815,39 @@ export const HomePage: React.FC = () => {
                     </p>
 
                     <div className="mt-4 grid grid-cols-2 gap-2.5">
-                      <Link
-                        to={`/templates/${(tpl as any).previewSlug || tpl.key}`}
-                        className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold transition-colors whitespace-nowrap"
-                      >
-                        Live Preview
-                      </Link>
-                      <Link
-                        to={isAuthenticated ? `/dashboard?template=${tpl.key}` : `/register?template=${tpl.key}`}
-                        className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-[#4CA986] hover:bg-[#3d9473] text-white text-xs font-semibold shadow-sm transition-colors whitespace-nowrap"
-                      >
-                        Use template
-                      </Link>
+                      {tpl.isActive === false ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => setInactiveTemplateModal({ name: tpl.title, action: 'preview' })}
+                            className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                          >
+                            Live Preview
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setInactiveTemplateModal({ name: tpl.title, action: 'use' })}
+                            className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-[#4CA986] hover:bg-[#3d9473] text-white text-xs font-semibold shadow-sm transition-colors whitespace-nowrap"
+                          >
+                            Use template
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            to={`/templates/${(tpl as any).previewSlug || tpl.key}`}
+                            className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                          >
+                            Live Preview
+                          </Link>
+                          <Link
+                            to={isAuthenticated ? `/dashboard?template=${tpl.key}` : `/register?template=${tpl.key}`}
+                            className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-[#4CA986] hover:bg-[#3d9473] text-white text-xs font-semibold shadow-sm transition-colors whitespace-nowrap"
+                          >
+                            Use template
+                          </Link>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1537,6 +1579,43 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Inactive Template Notice Dialog */}
+      {inactiveTemplateModal && (
+        <div
+          className="fixed inset-0 z-50 bg-[#0D1718]/65 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150"
+          onClick={() => setInactiveTemplateModal(null)}
+        >
+          <div
+            className="bg-white rounded-[24px] max-w-md w-full p-7 sm:p-8 shadow-2xl border border-slate-200 text-center space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-12 h-12 rounded-full bg-[#F2F6F7] border border-slate-200 text-[#16423C] flex items-center justify-center mx-auto">
+              <AlertCircle className="w-6 h-6 text-[#4CA986]" />
+            </div>
+            <div className="space-y-2">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#F2F6F7] text-[#16423C] text-[11px] font-semibold uppercase tracking-wider">
+                Template Inactive
+              </span>
+              <h3 className="text-xl font-bold text-[#0D1718] tracking-tight">
+                {inactiveTemplateModal.name} Is Currently Inactive
+              </h3>
+              <p className="text-sm text-[#4F5757] leading-relaxed">
+                This template is currently inactive and unavailable for {inactiveTemplateModal.action === 'preview' ? 'live preview' : 'new websites'} at the moment. Please try one of our other available templates.
+              </p>
+            </div>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => setInactiveTemplateModal(null)}
+                className="w-full py-3 px-5 rounded-full bg-[#16423C] hover:bg-[#4CA986] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+              >
+                Try Other Templates
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
       </div>
