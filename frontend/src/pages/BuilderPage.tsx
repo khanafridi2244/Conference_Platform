@@ -97,6 +97,18 @@ export const BuilderPage: React.FC = () => {
 
   const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [topMenuOpen, setTopMenuOpen] = useState(false);
+  const [activeTemplateKeys, setActiveTemplateKeys] = useState<Set<string> | null>(null);
+
+  useEffect(() => {
+    api.get('/templates?activeOnly=true')
+      .then((res) => {
+        const list = res.data?.data;
+        if (Array.isArray(list)) {
+          setActiveTemplateKeys(new Set(list.map((t: any) => t.key)));
+        }
+      })
+      .catch(() => {});
+  }, []);
   const tabsRef = useRef<HTMLDivElement>(null);
   const [canScrollTabsLeft, setCanScrollTabsLeft] = useState(false);
   const [canScrollTabsRight, setCanScrollTabsRight] = useState(false);
@@ -1685,6 +1697,7 @@ export const BuilderPage: React.FC = () => {
                 </div>
 
                 {/* 1. Business (First Complete Confera Template) */}
+                {(!activeTemplateKeys || activeTemplateKeys.has('design-conference')) && (
                 <div
                   className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'design-conference'
                       ? 'border-[#16423C] bg-[#4CA986]/10 ring-2 ring-[#4CA986]/20 shadow-md'
@@ -1769,8 +1782,10 @@ export const BuilderPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
+                )}
 
                 {/* 2. Tech And Innovation Template */}
+                {(!activeTemplateKeys || activeTemplateKeys.has('music-festival')) && (
                 <div
                   className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'music-festival'
                       ? 'border-[#3D52FF] bg-[#f4f6ff] ring-2 ring-[#3D52FF]/20 shadow-md'
@@ -1855,8 +1870,10 @@ export const BuilderPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
+                )}
 
                 {/* 3. Academic (Production Template) */}
+                {(!activeTemplateKeys || activeTemplateKeys.has('education-summit')) && (
                 <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'education-summit' ? 'border-blue-600 ring-2 ring-blue-500/20 bg-blue-50/20' : 'border-slate-200 bg-white'}`}>
                   <div className="relative h-32 rounded-xl overflow-hidden bg-slate-100 mb-3 border border-slate-200">
                     <img
@@ -1939,8 +1956,10 @@ export const BuilderPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
+                )}
 
                 {/* 4. Health Care */}
+                {(!activeTemplateKeys || activeTemplateKeys.has('exhibition-trade-show')) && (
                 <div className={`p-4 rounded-2xl border transition-all ${themeConfig.templateKey === 'exhibition-trade-show' ? 'border-[#26332d] ring-2 ring-[#85fa6d]/50 bg-[#ebf9e8]/50' : 'border-slate-200 bg-white'}`}>
                   <div className="relative h-32 rounded-xl overflow-hidden bg-[#26332d] mb-3 border border-[#d6e5d4]">
                     <img
@@ -2015,6 +2034,7 @@ export const BuilderPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
+                )}
               </div>
             )}
 

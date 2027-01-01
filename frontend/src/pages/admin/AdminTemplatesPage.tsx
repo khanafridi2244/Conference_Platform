@@ -259,7 +259,7 @@ export const AdminTemplatesPage: React.FC = () => {
 
       {/* TEMPLATE GRID */}
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="h-72 bg-slate-100 rounded-2xl animate-pulse" />
           ))}
@@ -279,7 +279,7 @@ export const AdminTemplatesPage: React.FC = () => {
           }
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {templates.map((tpl) => {
             let features: string[] = [];
             if (Array.isArray(tpl.features)) {
@@ -300,7 +300,7 @@ export const AdminTemplatesPage: React.FC = () => {
               >
                 <div>
                   {/* Thumbnail / Header */}
-                  <div className="h-44 bg-[#7132f5] relative overflow-hidden flex items-center justify-center">
+                  <div className="h-36 bg-[#7132f5] relative overflow-hidden flex items-center justify-center">
                     {tpl.thumbnailUrl ? (
                       <img
                         src={tpl.thumbnailUrl}
@@ -333,7 +333,7 @@ export const AdminTemplatesPage: React.FC = () => {
                   </div>
 
                   {/* Body Content */}
-                  <div className="p-4 space-y-2.5 text-xs">
+                  <div className="p-3.5 space-y-2 text-xs">
                     <div>
                       <h3 className="font-black text-sm text-slate-900">{tpl.name}</h3>
                       <p className="text-slate-500 mt-1 line-clamp-2 leading-relaxed">
@@ -363,7 +363,7 @@ export const AdminTemplatesPage: React.FC = () => {
                 </div>
 
                 {/* Footer Controls */}
-                <div className="p-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div className="px-3.5 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
                   <button
                     onClick={() => handleToggleActive(tpl)}
                     className={`text-[11px] font-bold transition ${
